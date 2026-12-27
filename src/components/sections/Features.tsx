@@ -1,239 +1,370 @@
 "use client";
 
-import SegmentedTabbar from "@/components/ui/SegmentedTabbar";
-import { useState, useMemo, Fragment } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Sparkles, CheckCircle2, Quote, ArrowRight } from "lucide-react";
+import { useState, useMemo, useRef } from "react";
+import {
+  motion,
+  AnimatePresence,
+  useScroll,
+  useMotionValueEvent,
+} from "framer-motion";
+import { Quote, ArrowRight, ArrowLeft, Compass } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import Link from "next/link";
+import Image from "next/image";
 import { getFeaturesTabs, getFeaturesContent, type TabId } from "@/data/features";
-import { useInView } from "react-intersection-observer";
 
 const FEATURE_ORDER: TabId[] = ["web", "pos", "mobile", "qr"];
 
 export default function Features() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const isRTL = i18n.dir() === "rtl";
+  const ArrowIcon = isRTL ? ArrowLeft : ArrowRight;
 
   const [activeTab, setActiveTab] = useState<TabId>("web");
-  const [mobileView, setMobileView] = useState<"text" | "visual" | "both">("text");
+  const [mobileView, setMobileView] = useState<"text" | "visual">("text");
+
+  const galleryRef = useRef<HTMLDivElement>(null);
+  const isProgrammaticScrollRef = useRef(false);
+  const scrollTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const tabs = useMemo(() => getFeaturesTabs(t), [t]);
   const contentMap = useMemo(() => getFeaturesContent(t), [t]);
+  const activeContent = contentMap[activeTab];
+  const activeTabMeta = tabs.find((tab) => tab.id === activeTab);
+  const activeIndex = FEATURE_ORDER.indexOf(activeTab);
+
+  const surfaceMeta: Record<
+    TabId,
+    { code: string; statValue: string; statLabel: string }
+  > = {
+    web: {
+      code: isRTL ? "01 / لوحة التحكم" : "01 / CLOUD COMMAND",
+      statValue: "360°",
+      statLabel: isRTL ? "رؤية شاملة للفروع" : "Multi-Branch Visibility",
+    },
+    pos: {
+      code: isRTL ? "02 / نقاط البيع" : "02 / OFFLINE POS",
+      statValue: "< 0.8s",
+      statLabel: isRTL ? "سرعة إصدار الفاتورة" : "Thermal Receipt Print",
+    },
+    mobile: {
+      code: isRTL ? "03 / تطبيق المدير" : "03 / REMOTE COMMAND",
+      statValue: "24/7",
+      statLabel: isRTL ? "تنبيهات فورية لحظية" : "Live Exception Alerts",
+    },
+    qr: {
+      code: isRTL ? "04 / منيو QR" : "04 / DIGITAL MENU",
+      statValue: "+22%",
+      statLabel: isRTL ? "زيادة متوسط الفاتورة" : "Avg. Ticket Lift",
+    },
+  };
+
+  const currentMeta = surfaceMeta[activeTab];
+
+  // Deterministic scroll-progress mapping
+  const { scrollYProgress } = useScroll({
+    target: galleryRef,
+    offset: ["start start", "end end"],
+  });
+
+  useMotionValueEvent(scrollYProgress, "change", (latest) => {
+    if (isProgrammaticScrollRef.current || typeof window === "undefined") return;
+
+    const isMobile = window.innerWidth < 1024;
+    if (isMobile) {
+      const totalSteps = FEATURE_ORDER.length * 2;
+      const step = Math.min(
+        totalSteps - 1,
+        Math.max(0, Math.floor(latest * totalSteps))
+      );
+      const nextTab = FEATURE_ORDER[Math.floor(step / 2)];
+      const nextView = step % 2 === 0 ? "text" : "visual";
+      if (nextTab !== activeTab) setActiveTab(nextTab);
+      if (nextView !== mobileView) setMobileView(nextView);
+    } else {
+      const step = Math.min(
+        FEATURE_ORDER.length - 1,
+        Math.max(0, Math.floor(latest * FEATURE_ORDER.length))
+      );
+      const nextTab = FEATURE_ORDER[step];
+      if (nextTab && nextTab !== activeTab) {
+        setActiveTab(nextTab);
+      }
+    }
+  });
 
   const scrollToTab = (id: TabId) => {
-    if (typeof window !== "undefined") {
-      const isMobile = window.innerWidth < 1024;
-      const trackId = isMobile ? `track-mobile-${id}-text` : `track-desktop-${id}`;
-      const el = document.getElementById(trackId);
-      if (el) el.scrollIntoView({ behavior: "smooth" });
-    }
+    const idx = FEATURE_ORDER.indexOf(id);
+    if (idx === -1) return;
+
+    isProgrammaticScrollRef.current = true;
+    if (scrollTimerRef.current) clearTimeout(scrollTimerRef.current);
+
     setActiveTab(id);
+
+    const container = galleryRef.current;
+    if (container && typeof window !== "undefined") {
+      const isMobile = window.innerWidth < 1024;
+      if (isMobile) setMobileView("text");
+
+      const containerTop =
+        container.getBoundingClientRect().top + window.scrollY;
+      const scrollableDistance = container.offsetHeight - window.innerHeight;
+      const targetProgress = isMobile
+        ? (idx * 2 + 0.12) / (FEATURE_ORDER.length * 2)
+        : (idx + 0.15) / FEATURE_ORDER.length;
+
+      const targetY =
+        containerTop + Math.max(0, scrollableDistance) * targetProgress;
+
+      window.scrollTo({ top: targetY, behavior: "smooth" });
+    }
+
+    scrollTimerRef.current = setTimeout(() => {
+      isProgrammaticScrollRef.current = false;
+    }, 750);
   };
 
   return (
-    <section id="features" className="bg-background relative">
-      {/* HEADER – stays above the sticky gallery */}
-      <div className="text-center max-w-3xl mx-auto px-4 py-12">
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-100/90 dark:bg-white/[0.06] border border-slate-200/90 dark:border-white/15 text-slate-800 dark:text-white text-xs font-extrabold mb-4 backdrop-blur-md uppercase tracking-widest">
-          <Sparkles size={14} className="text-primary animate-pulse" />
+    <section
+      id="features"
+      className="bg-background relative border-b border-slate-200/80 dark:border-white/10"
+    >
+      {/* CENTERED SECTION HEADER */}
+      <div className="text-center max-w-3xl mx-auto px-4 pt-16 pb-8 sm:pt-20 sm:pb-10">
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 dark:bg-white/[0.05] border border-slate-200/90 dark:border-white/10 text-xs font-extrabold uppercase tracking-[0.18em] text-primary dark:text-cyan-400 mb-4 backdrop-blur-md">
+          <Compass size={13} />
           <span>{t("features.badge")}</span>
         </div>
+
         <motion.h2
-          initial={{ opacity: 0, y: 10 }}
+          initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-4xl md:text-5xl font-black text-slate-900 dark:text-white mb-4 tracking-tight"
+          className="text-3xl sm:text-4xl md:text-5xl font-black text-slate-950 dark:text-white tracking-tight leading-[1.1] mb-4"
         >
           {t("features.title1")}{" "}
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-emerald-400">
+          <span className="text-primary dark:text-cyan-400">
             {t("features.title2")}
           </span>
         </motion.h2>
-        <p className="text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl mx-auto font-medium">
+
+        <p className="text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed max-w-2xl mx-auto font-medium">
           {t("features.desc")}
         </p>
       </div>
 
-      {/* GALLERY CONTAINER – full viewport height, sticky */}
-      <div className="grid grid-cols-1 relative">
-        {/* Layer 1: Invisible scroll tracks */}
-        <div className="col-start-1 row-start-1 z-0">
-          {FEATURE_ORDER.map((id) => (
-            <Fragment key={id}>
-              <div className="hidden lg:block">
-                <Track
-                  id={`track-desktop-${id}`}
-                  onActive={() => { setActiveTab(id); setMobileView("both"); }}
-                />
-              </div>
-              <div className="block lg:hidden">
-                <Track
-                  id={`track-mobile-${id}-text`}
-                  onActive={() => { setActiveTab(id); setMobileView("text"); }}
-                />
-                <Track
-                  id={`track-mobile-${id}-visual`}
-                  onActive={() => { setActiveTab(id); setMobileView("visual"); }}
-                />
-              </div>
-            </Fragment>
-          ))}
-        </div>
-
-        {/* Layer 2: Sticky UI – sits below navbar */}
-        <div className="col-start-1 row-start-1 z-10 pointer-events-none">
-          <div className="sticky top-0 h-[100dvh] w-full flex flex-col pointer-events-auto ">
-            {/* TAB BAR */}
-            <div className="flex-shrink-0 w-full px-4 pb-2 bg-background/80 backdrop-blur-sm z-20 pt-16 lg:pt-20">
-              <div className="max-w-2xl mx-auto">
-                <div className="hidden lg:block">
-                  <SegmentedTabbar
-                    tabs={tabs.map(t => ({ ...t, title: t.titleDesktop }))}
-                    activeTab={activeTab}
-                    onChange={scrollToTab}
-                    layoutId="desktopFeatureTab"
-                    sticky={false}
-                  />
-                </div>
-                <div className="block lg:hidden">
-                  <SegmentedTabbar
-                    tabs={tabs.map(t => ({ ...t, title: t.titleMobile }))}
-                    activeTab={activeTab}
-                    onChange={scrollToTab}
-                    layoutId="mobileFeatureTab"
-                    sticky={false}
-                  />
-                </div>
+      {/* STICKY SCROLL GALLERY */}
+      <div ref={galleryRef} className="relative h-[580dvh] lg:h-[340dvh]">
+        {/* Sticky viewport anchored cleanly BELOW the 80px (top-20) transparent Navbar */}
+        <div className="sticky top-20 h-[calc(100dvh-5rem)] w-full flex flex-col justify-between overflow-x-clip py-3 sm:py-6">
+          {/* COHESIVE BRAND-TINTED TAB BAR (Unclipped, active-only label) */}
+          <div className="flex-shrink-0 w-full px-3 sm:px-4 z-20 mb-3 sm:mb-4">
+            <div className="w-full flex justify-center">
+              <div
+                role="tablist"
+                aria-label={t("features.badge")}
+                className="inline-flex items-center gap-0.5 sm:gap-1 p-1 sm:p-1.5 rounded-full bg-white/90 dark:bg-[#091122]/90 border border-slate-200/90 dark:border-white/12 backdrop-blur-xl shadow-[0_12px_36px_-12px_rgba(15,23,42,0.12)] dark:shadow-[0_16px_40px_-12px_rgba(0,0,0,0.7)] w-fit max-w-full"
+              >
+                {tabs.map((tab) => {
+                  const isActive = activeTab === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      role="tab"
+                      type="button"
+                      aria-selected={isActive}
+                      aria-label={tab.titleDesktop}
+                      title={tab.titleDesktop}
+                      onClick={() => scrollToTab(tab.id)}
+                      className={`relative flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap transition-colors duration-200 cursor-pointer ${
+                        isActive
+                          ? "text-primary dark:text-cyan-300"
+                          : "text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white"
+                      }`}
+                    >
+                      {isActive && (
+                        <motion.span
+                          layoutId="features-brand-pill"
+                          transition={{
+                            type: "spring",
+                            stiffness: 380,
+                            damping: 32,
+                          }}
+                          className="absolute inset-0 rounded-full bg-primary/10 dark:bg-cyan-500/15 border border-primary/30 dark:border-cyan-400/35 shadow-[0_0_20px_-6px_rgba(6,182,212,0.45)] -z-0"
+                        />
+                      )}
+                      <span
+                        className={`relative z-10 [&>svg]:w-4 [&>svg]:h-4 shrink-0 ${
+                          isActive
+                            ? "text-primary dark:text-cyan-400"
+                            : "text-slate-500 dark:text-slate-400"
+                        }`}
+                      >
+                        {tab.icon}
+                      </span>
+                      {isActive && (
+                        <>
+                          <span className="relative z-10 hidden sm:inline">
+                            {tab.titleDesktop}
+                          </span>
+                          <span className="relative z-10 sm:hidden truncate max-w-[140px]">
+                            {tab.titleMobile}
+                          </span>
+                        </>
+                      )}
+                    </button>
+                  );
+                })}
               </div>
             </div>
+          </div>
 
-            {/* CONTENT – fills remaining height, centered, with overflow hidden */}
-            <div className="flex-1 w-full flex items-center justify-center overflow-hidden -mt-8">
-              <div className="w-full max-w-7xl mx-auto px-5 sm:px-6 flex-1 flex flex-col justify-center max-h-full">
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={`${activeTab}-${mobileView}`}
-                    initial={{ opacity: 0, y: 30, scale: 0.98 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: -30, scale: 0.98 }}
-                    transition={{ duration: 0.4, ease: "easeOut" }}
-                    className="flex flex-col lg:grid lg:grid-cols-2 gap-8 lg:gap-16 items-center w-full max-h-full overflow-hidden"
+          {/* STAGE CONTENT */}
+          <div className="flex-1 w-full flex items-center justify-center min-h-0">
+            <div className="w-full max-w-7xl mx-auto px-4 md:px-8">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeTab}
+                  initial={{ opacity: 0, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -14 }}
+                  transition={{ duration: 0.24, ease: "easeOut" }}
+                  className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-center"
+                >
+                  {/* Redesigned Structured Feature Module (Left Column) */}
+                  <div
+                    className={`${
+                      mobileView === "visual" ? "hidden lg:flex" : "flex"
+                    } lg:col-span-5 flex-col`}
                   >
-                    {/* Text Section */}
-                    <div className={`${mobileView === 'visual' ? 'hidden lg:flex' : 'flex'} w-full max-h-full overflow-y-auto`}>
-                      <div className="w-full max-w-lg mx-auto py-2">
-                        <FeatureText
-                          content={contentMap[activeTab]}
-                          icon={tabs.find(t => t.id === activeTab)?.icon}
-                          activeTab={activeTab}
-                          t={t}
+                    {/* Surface Icon + Title */}
+                    <div className="flex items-center gap-3 mb-3 sm:mb-4">
+                      <span className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-primary/10 dark:bg-cyan-400/15 text-primary dark:text-cyan-400 border border-primary/20 dark:border-cyan-400/20 flex items-center justify-center shrink-0 [&>svg]:w-5 [&>svg]:h-5">
+                        {activeTabMeta?.icon}
+                      </span>
+                      <h3 className="text-2xl sm:text-3xl lg:text-[34px] font-black leading-[1.12] tracking-tight text-slate-950 dark:text-white">
+                        {activeContent.title}
+                      </h3>
+                    </div>
+
+                    {/* Description */}
+                    <p className="text-slate-600 dark:text-slate-400 text-sm sm:text-[15px] leading-relaxed mb-5 font-medium">
+                      {activeContent.desc}
+                    </p>
+
+                    {/* Connected Vertical Numbered Rail (Non-clickable progression) */}
+                    <div className="relative ps-1 mb-6">
+                      {/* Vertical connecting spine */}
+                      <div
+                        aria-hidden="true"
+                        className="absolute start-[17px] top-3 bottom-3 w-px bg-gradient-to-b from-primary/50 via-cyan-400/30 to-transparent"
+                      />
+                      <ul className="space-y-3.5 relative">
+                        {activeContent.bullets.map(
+                          (bullet: string, idx: number) => (
+                            <li
+                              key={idx}
+                              className="flex items-center gap-3.5"
+                            >
+                              <span className="relative z-10 w-7 h-7 rounded-full bg-white dark:bg-[#0A1324] border border-primary/35 dark:border-cyan-400/35 shadow-sm flex items-center justify-center font-mono text-[11px] font-black text-primary dark:text-cyan-400 shrink-0 tabular-nums">
+                                0{idx + 1}
+                              </span>
+                              <span className="text-xs sm:text-sm md:text-[15px] font-bold text-slate-900 dark:text-slate-100 leading-snug">
+                                {bullet}
+                              </span>
+                            </li>
+                          )
+                        )}
+                      </ul>
+                    </div>
+
+                    {/* Surface KPI Pill + CTA Footer */}
+                    <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-200/80 dark:border-white/10">
+                      <div className="flex items-baseline gap-2.5">
+                        <span className="text-xl sm:text-2xl font-black text-slate-950 dark:text-white tabular-nums tracking-tight">
+                          {currentMeta.statValue}
+                        </span>
+                        <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+                          {currentMeta.statLabel}
+                        </span>
+                      </div>
+
+                      <Link
+                        href={`/features/${activeTab}`}
+                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-slate-950 dark:bg-white text-white dark:text-slate-950 hover:bg-primary dark:hover:bg-cyan-400 dark:hover:text-slate-950 font-black text-xs sm:text-sm transition-colors duration-200 group"
+                      >
+                        <span>{t("features.learnMore")}</span>
+                        <ArrowIcon
+                          size={15}
+                          className="transition-transform duration-200 group-hover:translate-x-1 rtl:group-hover:-translate-x-1"
+                        />
+                      </Link>
+                    </div>
+                  </div>
+
+                  {/* Visual Column (Right Column) + Floating Quote Card */}
+                  <div
+                    className={`${
+                      mobileView === "text" ? "hidden lg:flex" : "flex"
+                    } lg:col-span-7 flex-col items-center justify-center`}
+                  >
+                    <div className="relative w-full max-w-2xl flex flex-col items-center">
+                      <div
+                        aria-hidden="true"
+                        className={`pointer-events-none absolute -inset-4 ${activeContent.glowColor} blur-[80px] rounded-full opacity-40 -z-10`}
+                      />
+                      <div className="relative w-full aspect-[16/10] max-h-[36dvh] lg:max-h-[48dvh] rounded-2xl sm:rounded-3xl overflow-hidden border border-slate-200/90 dark:border-white/15 bg-white dark:bg-[#0A1324] shadow-[0_25px_70px_-20px_rgba(15,23,42,0.2)] dark:shadow-[0_30px_80px_-15px_rgba(0,0,0,0.85)]">
+                        <Image
+                          src={activeContent.image}
+                          alt={activeContent.title}
+                          fill
+                          sizes="(max-width: 1024px) 100vw, 58vw"
+                          className="object-cover"
+                          priority
                         />
                       </div>
-                    </div>
 
-                    {/* Visual Section */}
-                    <div className={`${mobileView === 'text' ? 'hidden lg:flex' : 'flex'} w-full justify-center max-h-full`}>
-                      <FeatureVisual content={contentMap[activeTab]} />
+                      {/* Floating Quote Card */}
+                      <div className="relative z-30 w-[92%] sm:w-[88%] lg:w-[80%] max-w-md -mt-5 sm:-mt-7 lg:-mt-8 bg-white/95 dark:bg-[#0c1626]/95 backdrop-blur-2xl border border-slate-200/90 dark:border-white/15 rounded-2xl p-3.5 sm:p-4 shadow-2xl">
+                        <Quote className="w-4 h-4 text-primary dark:text-cyan-400 opacity-80 mb-1.5" />
+                        <p className="text-slate-800 dark:text-slate-100 text-xs sm:text-sm leading-relaxed mb-2.5 italic font-semibold line-clamp-3 sm:line-clamp-2">
+                          {activeContent.review}
+                        </p>
+                        <div className="flex items-center gap-2.5">
+                          <div className="w-7 h-7 rounded-full bg-primary/10 dark:bg-cyan-400/15 text-primary dark:text-cyan-400 flex items-center justify-center font-black text-xs shrink-0">
+                            {activeContent.reviewer.charAt(0)}
+                          </div>
+                          <span className="text-slate-900 dark:text-white text-xs sm:text-sm font-extrabold truncate">
+                            {activeContent.reviewer}
+                          </span>
+                        </div>
+                      </div>
                     </div>
-                  </motion.div>
-                </AnimatePresence>
-              </div>
+                  </div>
+                </motion.div>
+              </AnimatePresence>
             </div>
+          </div>
+
+          {/* Subtle Step Progress Indicator */}
+          <div className="flex-shrink-0 flex items-center justify-center gap-2 pt-2">
+            {FEATURE_ORDER.map((id, idx) => (
+              <button
+                key={id}
+                type="button"
+                aria-label={id}
+                onClick={() => scrollToTab(id)}
+                className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                  idx === activeIndex
+                    ? "w-8 bg-primary dark:bg-cyan-400"
+                    : "w-2 bg-slate-300 dark:bg-white/20 hover:bg-slate-400"
+                }`}
+              />
+            ))}
           </div>
         </div>
       </div>
     </section>
-  );
-}
-
-/* ==========================================
-   SUB-COMPONENTS
-========================================== */
-
-function Track({ id, onActive }: { id: string; onActive: () => void }) {
-  const { ref } = useInView({
-    threshold: 0.5,
-    onChange: (inView) => { if (inView) onActive(); }
-  });
-  return <div id={id} ref={ref} className="h-[100dvh] w-full" aria-hidden="true" />;
-}
-
-function FeatureText({ content, icon, activeTab, t }: any) {
-  return (
-    <div className="flex flex-col relative z-20 w-full">
-      <div className="flex items-center gap-3 mb-4 sm:mb-5">
-        <span className="flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-primary/10 dark:bg-primary/20 text-primary border border-primary/20 shadow-md shrink-0 [&>svg]:w-5 [&>svg]:h-5 sm:[&>svg]:w-6 sm:[&>svg]:h-6">
-          {icon}
-        </span>
-        <h3 className="text-2xl sm:text-3xl font-black leading-tight text-slate-900 dark:text-white">
-          {content.title}
-        </h3>
-      </div>
-      <p className="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed mb-4 sm:mb-6 font-medium">
-        {content.desc}
-      </p>
-      <ul className="space-y-2 sm:space-y-3 mb-5 sm:mb-7">
-        {content.bullets.map((bullet: string, idx: number) => (
-          <motion.li
-            initial={{ opacity: 0, x: -10 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 + idx * 0.05 }}
-            key={idx}
-            className="flex items-start sm:items-center gap-3 text-slate-800 dark:text-slate-200 font-bold text-sm sm:text-base"
-          >
-            <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-full flex items-center justify-center bg-emerald-500/10 text-emerald-600 shrink-0 mt-0.5 sm:mt-0">
-              <CheckCircle2 size={14} className="sm:w-4 sm:h-4 w-3.5 h-3.5" />
-            </div>
-            <span>{bullet}</span>
-          </motion.li>
-        ))}
-      </ul>
-      <Link
-        href={`/features/${activeTab}`}
-        className="relative overflow-hidden inline-flex items-center w-fit gap-2 px-5 py-2.5 sm:px-7 sm:py-3.5 rounded-full bg-gradient-to-r from-primary to-accent hover:from-primary-dark hover:to-primary text-white font-extrabold text-sm sm:text-base transition-all hover:scale-105 shadow-md group cursor-pointer"
-      >
-        <span className="relative z-10">{t("features.learnMore")}</span>
-        <ArrowRight size={16} className="relative z-10 rtl:rotate-180 transition-transform group-hover:translate-x-1" />
-      </Link>
-    </div>
-  );
-}
-
-function FeatureVisual({ content }: any) {
-  return (
-    <div className="pt-4 relative w-full flex flex-col items-center justify-center max-w-2xl mx-auto group perspective-1000">
-      {/* Glow */}
-      <div className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-4/5 h-4/5 ${content.glowColor} blur-[70px] lg:blur-[90px] rounded-full pointer-events-none opacity-30 -z-10 transition-opacity duration-700 group-hover:opacity-50`} />
-
-      <img
-        src={content.image}
-        alt={content.title}
-        loading="lazy"
-        className="w-auto max-w-full max-h-[35vh] sm:max-h-[40vh] lg:max-h-[50vh] object-contain rounded-2xl lg:rounded-3xl border border-slate-200/80 dark:border-white/10 shadow-2xl bg-white/50 dark:bg-slate-900/50 backdrop-blur-sm transition-transform duration-700 hover:scale-[1.02] hover:shadow-primary/20"
-      />
-
-      {/* Review Card */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ delay: 0.2 }}
-        className="relative z-30 w-[95%] sm:w-[90%] lg:w-[80%] max-w-sm -mt-4 sm:-mt-6 lg:-mt-8 bg-white/95 dark:bg-[#0c1626]/95 backdrop-blur-3xl border border-slate-200/90 dark:border-white/15 rounded-xl lg:rounded-2xl p-3 lg:p-4 shadow-xl shrink-0"
-      >
-        <Quote className="w-4 h-4 lg:w-[18px] lg:h-[18px] text-primary opacity-80 mb-1 lg:mb-2" />
-        <p className="text-slate-800 dark:text-slate-100 text-xs sm:text-sm leading-relaxed mb-2 lg:mb-3 italic font-semibold line-clamp-3 sm:line-clamp-2 lg:line-clamp-none">
-          {content.review}
-        </p>
-        <div className="flex items-center gap-2 sm:gap-3">
-          <div className="w-6 h-6 lg:w-8 lg:h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center font-black text-xs sm:text-sm shrink-0">
-            {content.reviewer.charAt(0)}
-          </div>
-          <span className="text-slate-900 dark:text-white text-xs sm:text-sm font-extrabold truncate">
-            {content.reviewer}
-          </span>
-        </div>
-      </motion.div>
-    </div>
   );
 }

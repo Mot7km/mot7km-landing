@@ -195,15 +195,15 @@
   },
   "feat": {
     "mobile": {
-      "b1": "Live real‑time notifications",
-      "b2": "Track sales across all branches",
-      "b3": "Fast and lightweight interface",
-      "desc": "Lightweight app to monitor daily sales and receive instant notifications wherever you are.",
-      "longDesc": "No need to be at the restaurant all the time. The manager app puts every detail in your hands: live sales, order cancellation alerts, and shift performance tracking directly from your phone.",
+      "b1": "Instant void, refund & discount alerts",
+      "b2": "Live shift closing & cash drawer audit",
+      "b3": "Side-by-side multi-branch revenue",
+      "desc": "Run every branch from your pocket with instant operational alerts and live shift tracking.",
+      "longDesc": "Run every branch from your pocket. Get instant alerts on voided orders, discount overrides, cash drawer variances, and live shift totals—the second they happen.",
       "review": "The app saves me from being at the branches. I can see peak sales and who the best cashier is from anywhere.",
       "reviewer": "Khaled A. - Investor",
-      "short": "Execution",
-      "title": "Mobile App: Execution & Speed"
+      "short": "Manager App",
+      "title": "Manager App: Remote Command"
     },
     "pos": {
       "b1": "Offline‑first support",
