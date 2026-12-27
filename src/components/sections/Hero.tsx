@@ -1,433 +1,436 @@
 "use client";
 
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useRef } from "react";
+import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
-import { 
-  ArrowLeft, 
-  ArrowRight, 
-  MonitorPlay, 
-  Smartphone, 
-  Store, 
-  QrCode, 
-  Sparkles, 
-  Zap, 
-  ShieldCheck, 
-  TrendingUp,
-  CheckCircle2,
-  Play,
+import {
+  ArrowLeft,
+  ArrowRight,
+  Store,
+  QrCode,
+  Printer,
   WifiOff,
-  ShoppingBag,
-  BarChart3,
-  Star
+  Layers,
+  ShieldCheck,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { useMouseParallax } from "@/hooks/useMouseParallax";
+import InteractiveGrid from "@/components/ui/InteractiveGrid";
+
+const SPONSORS = [
+  { name: "Burger Hub", tag: "BURGERS & GRILL" },
+  { name: "Cafe Latte", tag: "SPECIALTY COFFEE" },
+  { name: "Steak House", tag: "FINE DINING" },
+  { name: "Roast & Co.", tag: "ROASTERY" },
+  { name: "Juice Lab", tag: "FRESH BAR" },
+  { name: "Bistro Nine", tag: "ALL-DAY DINING" },
+];
 
 export default function Hero() {
   const { t, i18n } = useTranslation();
   const isRTL = i18n.dir() === "rtl";
   const ArrowIcon = isRTL ? ArrowLeft : ArrowRight;
 
-  const [activeTab, setActiveTab] = useState<"dashboard" | "pos" | "qr" | "offline">("dashboard");
+  // Section-wide smooth mouse parallax + 3D leaning (no hitbox flicker)
+  const sectionRef = useRef<HTMLElement>(null);
+  const rawX = useMotionValue(0);
+  const rawY = useMotionValue(0);
 
-  const {
-    handleMouseMove,
-    dashboardX,
-    dashboardY,
-    posX,
-    posY,
-    mobileX,
-    mobileY,
-  } = useMouseParallax();
+  const smoothX = useSpring(rawX, { stiffness: 120, damping: 24, mass: 0.6 });
+  const smoothY = useSpring(rawY, { stiffness: 120, damping: 24, mass: 0.6 });
 
-  // Interactive Product Switcher Data
-  const productShowcases = {
-    dashboard: {
-      title: isRTL ? "لوحة التحكم السحابية 360°" : "360° Cloud Dashboard",
-      desc: isRTL ? "متابعة المبيعات فورياً، الأرباح، ونسبة استهلاك المخزون لحظة بلحظة" : "Real-time sales, profits, and inventory tracking in one screen",
-      image: "/mockups/web_dashboard.png",
-      tag: isRTL ? "تحليلات حية" : "Live Analytics",
-      metric: "+34%",
-      metricLabel: isRTL ? "نمو المبيعات" : "Sales Growth",
-      color: "text-primary bg-primary/10 border-primary/20"
-    },
-    pos: {
-      title: isRTL ? "نظام كاشير POS السريع" : "Ultra-Fast POS Terminal",
-      desc: isRTL ? "تسجيل الطلبات وإصدار الفواتير الحرارية في أقل من 0.8 ثانية" : "Record orders & print thermal receipts in under 0.8 seconds",
-      image: "/mockups/pos_terminal.png",
-      tag: isRTL ? "طباعة فورية" : "Instant Print",
-      metric: "< 0.8s",
-      metricLabel: isRTL ? "زمن الفاتورة" : "Checkout Speed",
-      color: "text-emerald-500 bg-emerald-500/10 border-emerald-500/20"
-    },
-    qr: {
-      title: isRTL ? "منيو QR التفاعلي بدون تطبيق" : "App-less Interactive QR Menu",
-      titleIcon: QrCode,
-      desc: isRTL ? "طلب مباشر ودفع إلكتروني سريعين من طاولة العميل فورياً" : "Direct table ordering & online pay without downloading apps",
-      image: "/assets/mockups/mobile_app_mockup.png",
-      tag: isRTL ? "طلب الطاولة" : "QR Table Order",
-      metric: "0%",
-      metricLabel: isRTL ? "عمولات وسطاء" : "Third-Party Fees",
-      color: "text-amber-500 bg-amber-500/10 border-amber-500/20"
-    },
-    offline: {
-      title: isRTL ? "تقنية Offline-First 100%" : "100% Offline-First POS Engine",
-      desc: isRTL ? "استمرار تسجيل الطلبات والطباعة حتى في حالة انقطاع الإنترنت التام" : "Uninterrupted POS checkout even during total internet outage",
-      image: "/mockups/pos_terminal.png",
-      tag: isRTL ? "دون انقطاع" : "Zero Outage",
-      metric: "100%",
-      metricLabel: isRTL ? "استمرارية العمل" : "Uptime Guarantee",
-      color: "text-accent bg-accent/10 border-accent/20"
-    }
+  // Showcase picture 3D leaning + subtle translation
+  const baseLeanY = isRTL ? 7 : -7;
+  const showcaseRotateY = useTransform(
+    smoothX,
+    [-0.5, 0.5],
+    [baseLeanY - 6, baseLeanY + 6]
+  );
+  const showcaseRotateX = useTransform(smoothY, [-0.5, 0.5], [6, -4]);
+  const showcaseX = useTransform(smoothX, [-0.5, 0.5], [14, -14]);
+  const showcaseY = useTransform(smoothY, [-0.5, 0.5], [10, -10]);
+
+  // Opposite-direction parallax for connected satellite nodes
+  const nodeNearX = useTransform(smoothX, [-0.5, 0.5], [-16, 16]);
+  const nodeNearY = useTransform(smoothY, [-0.5, 0.5], [-12, 12]);
+  const nodeFarX = useTransform(smoothX, [-0.5, 0.5], [18, -18]);
+  const nodeFarY = useTransform(smoothY, [-0.5, 0.5], [14, -14]);
+
+  const handleSectionPointerMove = (e: React.PointerEvent<HTMLElement>) => {
+    if (e.pointerType === "touch") return;
+    const el = sectionRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    rawX.set((e.clientX - rect.left) / rect.width - 0.5);
+    rawY.set((e.clientY - rect.top) / rect.height - 0.5);
   };
 
-  const currentShowcase = productShowcases[activeTab];
+  const handleSectionPointerLeave = () => {
+    rawX.set(0);
+    rawY.set(0);
+  };
+
+  const kpis = [
+    {
+      value: "+1,200",
+      label: isRTL ? "مطعم وكافيه" : "Active Venues",
+    },
+    {
+      value: "< 0.8s",
+      label: isRTL ? "زمن الفاتورة" : "Checkout Speed",
+    },
+    {
+      value: "100%",
+      label: isRTL ? "بدون إنترنت" : "Offline Ready",
+    },
+    {
+      value: "0%",
+      label: isRTL ? "عمولة QR" : "QR Fees",
+    },
+  ];
 
   return (
     <section
+      ref={sectionRef}
       id="product"
-      className="relative overflow-hidden"
-      onMouseMove={handleMouseMove}
+      onPointerMove={handleSectionPointerMove}
+      onPointerLeave={handleSectionPointerLeave}
+      className="relative -mt-20 pt-20 overflow-hidden bg-[#F4F6FB] dark:bg-[#040812] border-b border-slate-200/80 dark:border-white/10"
     >
-      {/* Light & Dark Adaptive Lighting Ambient Halo Orbs */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-[650px] bg-primary/10 dark:bg-primary/20 blur-[140px] rounded-[100%] pointer-events-none -z-10" />
-      <div className="absolute top-20 left-[-10%] w-[500px] h-[500px] bg-cyan-500/10 dark:bg-indigo-600/15 blur-[130px] rounded-full pointer-events-none -z-10" />
-      <div className="absolute top-40 right-[-10%] w-[600px] h-[600px] bg-accent/10 dark:bg-accent/20 blur-[130px] rounded-full pointer-events-none -z-10" />
+      {/* Interactive Canvas Grid extending seamlessly behind transparent Navbar */}
+      <InteractiveGrid />
 
-      {/* Subtle Responsive Grid Backdrop */}
-      <div 
-        className="absolute inset-0 opacity-[0.03] dark:opacity-[0.05] pointer-events-none -z-10" 
+      {/* Subtle Ambient Corner Glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 start-[-10%] w-[680px] h-[680px] rounded-full opacity-45 dark:opacity-65 blur-[130px] z-0"
         style={{
-          backgroundImage: "radial-gradient(circle, currentColor 1px, transparent 1px)",
-          backgroundSize: "28px 28px"
+          background:
+            "radial-gradient(circle, rgba(22,131,199,0.38) 0%, rgba(6,182,212,0.18) 45%, transparent 75%)",
         }}
       />
 
-      <div className="container mx-auto px-4 md:px-8 relative z-10">
-        <div className="flex flex-col lg:flex-row items-center gap-10 lg:gap-12 mb-12 lg:mb-20">
-          
-          {/* Left Hero Content Block */}
-          <div className="flex-1 text-center lg:text-start z-20">
-            
-            {/* Upgrade Senior UI/UX Glowing Pill Badge */}
+      {/* Main Hero Container */}
+      <div className="container mx-auto px-4 md:px-8 max-w-7xl relative z-10 pt-10 pb-12 sm:pt-14 sm:pb-16 lg:pt-20 lg:pb-20">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+          {/* LEFT / START: Headline, Copy, CTAs & KPIs */}
+          <div className="lg:col-span-5 flex flex-col items-center lg:items-start text-center lg:text-start">
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-slate-100/90 dark:bg-white/[0.06] backdrop-blur-md shadow-sm border border-slate-200/90 dark:border-white/15 mb-6 hover:border-primary/50 transition-all cursor-default"
+              transition={{ duration: 0.4 }}
+              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/80 dark:bg-white/[0.04] border border-slate-200/90 dark:border-white/10 backdrop-blur-md mb-6"
             >
-              <span className="relative flex h-2.5 w-2.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500" />
-              </span>
-              <span className="text-xs sm:text-sm font-extrabold text-slate-800 dark:text-white flex items-center gap-1.5">
-                <Sparkles size={14} className="text-primary animate-pulse" />
-                <span>{isRTL ? "إصدار 2026: المحرك السحابي الأسرع للمطاعم والكافيهات" : "2026 Release: Fastest Cloud POS & QR Engine"}</span>
+              <Layers size={13} className="text-primary dark:text-cyan-400" />
+              <span className="text-xs font-bold text-slate-700 dark:text-slate-300">
+                {isRTL
+                  ? "نظام التشغيل السحابي للمطاعم والكافيهات"
+                  : "Cloud Operating System for Hospitality"}
               </span>
             </motion.div>
 
-            {/* Main Headline */}
             <motion.h1
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-              className="text-3xl sm:text-5xl md:text-6xl lg:text-6xl font-black text-slate-900 dark:text-white leading-[1.12] mb-6 tracking-tight drop-shadow-sm"
+              transition={{ duration: 0.45, delay: 0.06 }}
+              className="text-4xl sm:text-5xl xl:text-[58px] font-black text-slate-950 dark:text-white leading-[1.08] tracking-tight mb-5"
             >
-              {t("hero.title1")}{" "}
-              <span className="block sm:inline text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-emerald-400">
+              <span className="block">{t("hero.title1")}</span>
+              <span className="block text-primary dark:text-cyan-400 mt-1">
                 {t("hero.title2")}
               </span>
             </motion.h1>
 
-            {/* Description */}
             <motion.p
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-              className="text-base sm:text-lg md:text-xl text-slate-600 dark:text-slate-300 mb-8 sm:mb-10 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-medium"
+              transition={{ duration: 0.45, delay: 0.12 }}
+              className="text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-lg leading-relaxed font-medium mb-8"
             >
               {t("hero.desc")}
             </motion.p>
 
-            {/* CTA Buttons */}
+            {/* CTAs */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.3 }}
-              className="flex flex-col sm:flex-row items-center gap-4 justify-center lg:justify-start"
+              transition={{ duration: 0.45, delay: 0.18 }}
+              className="flex flex-wrap items-center justify-center lg:justify-start gap-3.5 mb-10 w-full sm:w-auto"
             >
               <Link
                 href="/demo"
-                className="w-full sm:w-auto px-7 py-4 rounded-2xl bg-gradient-to-r from-primary via-accent to-primary bg-200% animate-gradient text-white font-extrabold text-base sm:text-lg transition-all duration-300 shadow-[0_0_25px_rgba(22,131,199,0.4)] hover:shadow-[0_0_35px_rgba(22,131,199,0.6)] hover:scale-[1.02] active:scale-95 flex items-center justify-center gap-2.5 group cursor-pointer"
+                className="w-full sm:w-auto px-7 py-3.5 rounded-full bg-slate-950 dark:bg-white text-white dark:text-slate-950 hover:bg-primary dark:hover:bg-cyan-400 dark:hover:text-slate-950 font-black text-sm sm:text-base transition-colors duration-200 shadow-lg shadow-slate-950/15 dark:shadow-white/10 flex items-center justify-center gap-2.5 group"
               >
                 <span>{t("hero.cta1")}</span>
-                <motion.span
-                  className="inline-block"
-                  animate={{ x: isRTL ? [0, -4, 0] : [0, 4, 0] }}
-                  transition={{ repeat: Infinity, duration: 1.5, repeatDelay: 1 }}
-                >
-                  <ArrowIcon size={20} className="group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform" />
-                </motion.span>
+                <ArrowIcon
+                  size={17}
+                  className="transition-transform duration-200 group-hover:translate-x-1 rtl:group-hover:-translate-x-1"
+                />
               </Link>
 
               <Link
                 href="#how-it-works"
-                className="w-full sm:w-auto px-7 py-4 rounded-2xl bg-slate-100/90 dark:bg-white/[0.06] backdrop-blur-md hover:bg-slate-200 dark:hover:bg-white/10 text-slate-900 dark:text-white font-extrabold text-base sm:text-lg transition-all border border-slate-200/80 dark:border-white/15 hover:border-primary/40 flex items-center justify-center gap-2 cursor-pointer shadow-sm group"
+                className="w-full sm:w-auto px-7 py-3.5 rounded-full bg-white/80 dark:bg-white/[0.04] hover:bg-white dark:hover:bg-white/[0.08] text-slate-900 dark:text-white font-bold text-sm sm:text-base transition-colors duration-200 border border-slate-200 dark:border-white/15 flex items-center justify-center"
               >
-                <div className="p-1 rounded-lg bg-primary/10 text-primary group-hover:scale-110 transition-transform">
-                  <Play size={16} fill="currentColor" />
-                </div>
                 <span>{t("hero.cta2")}</span>
               </Link>
             </motion.div>
 
-            {/* Interactive SaaS Capability Tabs (Live Showcase Switcher) */}
+            {/* 4-Item KPI Grid */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ duration: 0.5, delay: 0.4 }}
-              className="mt-10 sm:mt-12"
+              transition={{ duration: 0.5, delay: 0.25 }}
+              className="w-full pt-6 border-t border-slate-200/80 dark:border-white/10 grid grid-cols-2 sm:grid-cols-4 gap-4"
             >
-              <span className="text-[11px] font-extrabold uppercase tracking-widest text-slate-500 dark:text-slate-400 flex items-center gap-1.5 justify-center lg:justify-start mb-3.5 px-1">
-                <Zap size={14} className="text-primary animate-pulse" />
-                <span>{isRTL ? "استكشف إمكانيات المحرك السحابي:" : "Explore Engine Capabilities:"}</span>
-              </span>
-              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 text-xs sm:text-sm font-bold">
-                {[
-                  { id: "dashboard", icon: MonitorPlay, label: isRTL ? "لوحة التحكم" : "Dashboard" },
-                  { id: "pos", icon: Store, label: isRTL ? "كاشير POS" : "Fast POS" },
-                  { id: "qr", icon: QrCode, label: isRTL ? "منيو QR" : "QR Menu" },
-                  { id: "offline", icon: WifiOff, label: isRTL ? "بدون إنترنت" : "Offline POS" },
-                ].map((tab) => {
-                  const Icon = tab.icon;
-                  const isActive = activeTab === tab.id;
-                  return (
-                    <button
-                      key={tab.id}
-                      onClick={() => setActiveTab(tab.id as any)}
-                      className={`relative flex items-center gap-2 px-4 py-2.5 rounded-xl border transition-all duration-300 cursor-pointer ${
-                        isActive
-                          ? "bg-primary text-white border-primary shadow-lg shadow-primary/30 scale-105 font-black"
-                          : "bg-white/80 hover:bg-white dark:bg-white/[0.04] dark:hover:bg-white/[0.08] text-slate-700 dark:text-slate-300 border-slate-200/80 dark:border-white/10 hover:border-primary/40 shadow-sm"
-                      }`}
-                    >
-                      <Icon size={16} />
-                      <span>{tab.label}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </motion.div>
-
-          </div>
-
-          {/* Right 3D Parallax Interactive Showcase Canvas + Floating Micro-Widgets */}
-          <motion.div
-            initial={{ y: 30, scale: 0.95 }}
-            animate={{ y: 0, scale: 1 }}
-            transition={{ duration: 0.8, type: "spring", stiffness: 80 }}
-            className="hidden sm:flex flex-1 relative w-full min-h-[460px] md:h-[540px] lg:h-[620px] justify-center items-center perspective-1000 transform-gpu"
-          >
-            {/* Ambient Lighting Halo */}
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[360px] h-[360px] md:w-[500px] md:h-[500px] bg-primary/20 dark:bg-primary/25 blur-[120px] rounded-full animate-pulse-slow pointer-events-none" />
-
-            {/* Main Interactive SaaS Window Frame Mockup Card */}
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeTab}
-                initial={{ opacity: 0, y: 15, scale: 0.96 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: -15, scale: 0.96 }}
-                transition={{ duration: 0.35, ease: "easeOut" }}
-                style={{
-                  x: dashboardX,
-                  y: dashboardY,
-                  rotateY: isRTL ? 6 : -6,
-                  rotateX: 2,
-                }}
-                className="absolute left-0 lg:-left-10 top-2 w-[95%] md:w-[86%] rounded-[2rem] border border-slate-200/90 dark:border-white/20 shadow-[0_25px_60px_rgba(15,23,42,0.12)] dark:shadow-[0_30px_70px_rgba(0,0,0,0.85)] overflow-hidden bg-white dark:bg-[#091122] backdrop-blur-2xl z-10 transition-all duration-300 transform-gpu"
-              >
-                {/* Browser macOS Top Bar Control */}
-                <div className="flex items-center justify-between px-4 py-2.5 bg-slate-100/90 dark:bg-slate-900/90 border-b border-slate-200/80 dark:border-white/10 text-xs text-slate-500 font-medium select-none">
-                  <div className="flex items-center gap-1.5">
-                    <span className="w-3 h-3 rounded-full bg-rose-500/80 inline-block" />
-                    <span className="w-3 h-3 rounded-full bg-amber-500/80 inline-block" />
-                    <span className="w-3 h-3 rounded-full bg-emerald-500/80 inline-block" />
+              {kpis.map((kpi, idx) => (
+                <div key={idx} className="text-center lg:text-start">
+                  <div className="text-xl sm:text-2xl font-black text-slate-950 dark:text-white tabular-nums tracking-tight">
+                    {kpi.value}
                   </div>
-                  <div className="flex items-center gap-1 px-3 py-1 rounded-md bg-white/70 dark:bg-black/40 border border-slate-200/60 dark:border-white/10 text-[10.5px] text-slate-600 dark:text-slate-400 font-extrabold dir-ltr">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block animate-ping" />
-                    app.mot7km.store/{activeTab}
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-primary/10 text-primary">v2.4 Live</span>
+                  <div className="text-[11px] sm:text-xs font-semibold text-slate-500 dark:text-slate-400 mt-0.5">
+                    {kpi.label}
                   </div>
                 </div>
+              ))}
+            </motion.div>
+          </div>
 
-                <div className="relative w-full aspect-[16/10]">
+          {/* RIGHT / END: Connected Showcase Picture with Smooth Multi-Layer 3D Parallax */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.15 }}
+            className="lg:col-span-7 relative"
+          >
+            <div
+              className="relative py-2 sm:py-6 px-0 sm:px-4"
+              style={{ perspective: "1300px" }}
+            >
+              {/* Animated SVG Connection Lines */}
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 800 500"
+                fill="none"
+                className="hidden md:block pointer-events-none absolute inset-0 w-full h-full z-0"
+              >
+                <path
+                  d="M 130 55 C 210 55, 220 140, 290 155"
+                  stroke="url(#hero-conn-grad)"
+                  strokeWidth="1.5"
+                  strokeDasharray="5 5"
+                  className="opacity-70"
+                />
+                <path
+                  d="M 670 65 C 590 65, 580 145, 510 160"
+                  stroke="url(#hero-conn-grad)"
+                  strokeWidth="1.5"
+                  strokeDasharray="5 5"
+                  className="opacity-70"
+                />
+                <path
+                  d="M 140 445 C 220 445, 240 365, 310 350"
+                  stroke="url(#hero-conn-grad)"
+                  strokeWidth="1.5"
+                  strokeDasharray="5 5"
+                  className="opacity-70"
+                />
+                <path
+                  d="M 660 440 C 580 440, 560 365, 490 350"
+                  stroke="url(#hero-conn-grad)"
+                  strokeWidth="1.5"
+                  strokeDasharray="5 5"
+                  className="opacity-70"
+                />
+
+                <circle r="3.5" fill="#06B6D4">
+                  <animateMotion
+                    dur="3.2s"
+                    repeatCount="indefinite"
+                    path="M 130 55 C 210 55, 220 140, 290 155"
+                  />
+                </circle>
+                <circle r="3.5" fill="#1683C7">
+                  <animateMotion
+                    dur="3.6s"
+                    repeatCount="indefinite"
+                    path="M 670 65 C 590 65, 580 145, 510 160"
+                  />
+                </circle>
+                <circle r="3.5" fill="#2DD4BF">
+                  <animateMotion
+                    dur="3.4s"
+                    repeatCount="indefinite"
+                    path="M 140 445 C 220 445, 240 365, 310 350"
+                  />
+                </circle>
+                <circle r="3.5" fill="#38BDF8">
+                  <animateMotion
+                    dur="3.8s"
+                    repeatCount="indefinite"
+                    path="M 660 440 C 580 440, 560 365, 490 350"
+                  />
+                </circle>
+
+                <defs>
+                  <linearGradient
+                    id="hero-conn-grad"
+                    x1="0%"
+                    y1="0%"
+                    x2="100%"
+                    y2="100%"
+                  >
+                    <stop offset="0%" stopColor="#1683C7" stopOpacity="0.3" />
+                    <stop offset="50%" stopColor="#06B6D4" stopOpacity="0.85" />
+                    <stop offset="100%" stopColor="#2DD4BF" stopOpacity="0.3" />
+                  </linearGradient>
+                </defs>
+              </svg>
+
+              {/* Top Connected Nodes (Opposite Parallax) */}
+              <div className="hidden md:flex items-center justify-between mb-5 relative z-20 px-2">
+                <motion.div
+                  style={{ x: nodeNearX, y: nodeNearY }}
+                  className="flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-white/95 dark:bg-[#0B1528]/95 border border-slate-200/90 dark:border-white/12 shadow-lg backdrop-blur-md"
+                >
+                  <div className="w-7 h-7 rounded-lg bg-primary/10 dark:bg-cyan-400/15 text-primary dark:text-cyan-400 flex items-center justify-center">
+                    <Store size={15} />
+                  </div>
+                  <div>
+                    <div className="text-xs font-black text-slate-900 dark:text-white leading-none">
+                      {isRTL ? "كاشير POS" : "POS Cashier"}
+                    </div>
+                    <div className="text-[10px] font-medium text-slate-500 dark:text-slate-400 mt-0.5">
+                      {isRTL ? "مزامنة فورية" : "Instant Sync"}
+                    </div>
+                  </div>
+                </motion.div>
+
+                <motion.div
+                  style={{ x: nodeFarX, y: nodeNearY }}
+                  className="flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-white/95 dark:bg-[#0B1528]/95 border border-slate-200/90 dark:border-white/12 shadow-lg backdrop-blur-md"
+                >
+                  <div className="w-7 h-7 rounded-lg bg-teal-500/10 dark:bg-teal-400/15 text-teal-600 dark:text-teal-400 flex items-center justify-center">
+                    <QrCode size={15} />
+                  </div>
+                  <div>
+                    <div className="text-xs font-black text-slate-900 dark:text-white leading-none">
+                      {isRTL ? "منيو QR" : "QR Menu"}
+                    </div>
+                    <div className="text-[10px] font-medium text-slate-500 dark:text-slate-400 mt-0.5">
+                      {isRTL ? "طلب مباشر" : "Direct Table Order"}
+                    </div>
+                  </div>
+                </motion.div>
+              </div>
+
+              {/* Main Showcase Picture — Smooth Spring 3D Leaning + Parallax */}
+              <motion.div
+                style={{
+                  x: showcaseX,
+                  y: showcaseY,
+                  rotateX: showcaseRotateX,
+                  rotateY: showcaseRotateY,
+                  transformStyle: "preserve-3d",
+                }}
+                className="relative z-10 mx-auto max-w-[620px] rounded-2xl sm:rounded-3xl border border-slate-200/90 dark:border-white/15 bg-white dark:bg-[#0A1324] shadow-[0_25px_70px_-20px_rgba(15,23,42,0.22)] dark:shadow-[0_30px_80px_-15px_rgba(0,0,0,0.85)] overflow-hidden"
+              >
+                <div className="relative w-full aspect-[16/10] bg-slate-100 dark:bg-[#070D1A]">
                   <Image
-                    src={currentShowcase.image}
-                    alt={currentShowcase.title}
+                    src="/mockups/web_dashboard.png"
+                    alt={
+                      isRTL
+                        ? "لوحة تحكم متحكم السحابية"
+                        : "Mot7km Cloud Dashboard"
+                    }
                     fill
-                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 40vw"
-                    className="object-cover opacity-95 dark:opacity-90 transition-opacity"
+                    sizes="(max-width: 1024px) 100vw, 620px"
+                    className="object-cover"
                     priority
                   />
-                  
-                  {/* Top Floating Feature Header overlay */}
-                  <div className="absolute top-3 left-4 right-4 flex items-center justify-between p-2.5 rounded-xl bg-slate-900/85 dark:bg-black/75 backdrop-blur-md text-white border border-white/10 z-20 shadow-lg">
-                    <div className="flex items-center gap-2.5">
-                      <div className="p-1.5 rounded-lg bg-primary text-white shadow-sm">
-                        <Sparkles size={14} />
-                      </div>
-                      <div>
-                        <h6 className="text-xs font-black">{currentShowcase.title}</h6>
-                        <p className="text-[10px] text-slate-300 font-medium line-clamp-1">{currentShowcase.desc}</p>
-                      </div>
-                    </div>
-                    <span className="text-[10.5px] font-black px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
-                      {currentShowcase.metric} {currentShowcase.metricLabel}
-                    </span>
-                  </div>
-
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/40 via-transparent to-transparent pointer-events-none" />
                 </div>
               </motion.div>
-            </AnimatePresence>
 
-            {/* FLOATING GLASS MICRO-WIDGET 1: Live Order Status Card */}
-            <motion.div
-              style={{ x: posX, y: posY }}
-              animate={{ y: [0, -8, 0] }}
-              transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute right-0 lg:-right-4 top-8 p-3.5 rounded-2xl bg-white/95 dark:bg-[#0f192e]/95 backdrop-blur-2xl border border-slate-200/90 dark:border-white/15 shadow-[0_20px_40px_rgba(15,23,42,0.12)] dark:shadow-[0_20px_40px_rgba(0,0,0,0.6)] z-30 min-w-[210px] transform-gpu"
-            >
-              <div className="flex items-center gap-2.5 mb-2">
-                <div className="p-2 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
-                  <ShoppingBag size={16} />
-                </div>
-                <div>
-                  <div className="flex items-center gap-1.5">
-                    <span className="text-xs font-black text-slate-900 dark:text-white">
-                      {isRTL ? "طلب جديد #1042" : "New Order #1042"}
-                    </span>
-                    <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
+              {/* Bottom Connected Nodes (Opposite Parallax) */}
+              <div className="hidden md:flex items-center justify-between mt-5 relative z-20 px-2">
+                <motion.div
+                  style={{ x: nodeFarX, y: nodeFarY }}
+                  className="flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-white/95 dark:bg-[#0B1528]/95 border border-slate-200/90 dark:border-white/12 shadow-lg backdrop-blur-md"
+                >
+                  <div className="w-7 h-7 rounded-lg bg-amber-500/10 dark:bg-amber-400/15 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+                    <WifiOff size={15} />
                   </div>
-                  <span className="text-[10px] text-slate-500 dark:text-slate-400 font-bold">
-                    {isRTL ? "طاولة 4 • كافيه" : "Table 4 • Café"}
-                  </span>
-                </div>
-              </div>
-              <div className="pt-2 border-t border-slate-200/60 dark:border-white/10 flex items-center justify-between text-[11px] font-extrabold">
-                <span className="text-slate-600 dark:text-slate-300">{isRTL ? "المجموع:" : "Total:"}</span>
-                <span className="text-primary dark:text-primary-light font-black">{isRTL ? "145.00 ج.م" : "145.00 EGP"}</span>
-              </div>
-            </motion.div>
+                  <div>
+                    <div className="text-xs font-black text-slate-900 dark:text-white leading-none">
+                      {isRTL ? "وضع الأوفلاين" : "Offline Engine"}
+                    </div>
+                    <div className="text-[10px] font-medium text-slate-500 dark:text-slate-400 mt-0.5">
+                      {isRTL ? "حفظ تلقائي" : "Auto-Reconcile"}
+                    </div>
+                  </div>
+                </motion.div>
 
-            {/* FLOATING GLASS MICRO-WIDGET 2: Offline Resilience Card */}
-            <motion.div
-              style={{ x: mobileX, y: mobileY }}
-              animate={{ y: [0, 8, 0] }}
-              transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute left-2 lg:-left-2 bottom-8 p-3 rounded-2xl bg-white/95 dark:bg-[#0f192e]/95 backdrop-blur-2xl border border-slate-200/90 dark:border-white/15 shadow-[0_20px_40px_rgba(15,23,42,0.12)] dark:shadow-[0_20px_40px_rgba(0,0,0,0.6)] z-30 min-w-[200px] transform-gpu"
-            >
-              <div className="flex items-center gap-2.5">
-                <div className="p-2 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
-                  <WifiOff size={16} />
-                </div>
-                <div>
-                  <span className="text-xs font-black text-slate-900 dark:text-white flex items-center gap-1">
-                    <Zap size={13} className="text-amber-500 fill-amber-500" />
-                    <span>{isRTL ? "100% يعمل بدون إنترنت" : "100% Offline POS"}</span>
-                  </span>
-                  <span className="text-[10px] text-slate-500 dark:text-slate-400 font-medium">
-                    {isRTL ? "مزامنة سحابية تلقائية" : "Auto Cloud Syncing"}
-                  </span>
-                </div>
+                <motion.div
+                  style={{ x: nodeNearX, y: nodeFarY }}
+                  className="flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-white/95 dark:bg-[#0B1528]/95 border border-slate-200/90 dark:border-white/12 shadow-lg backdrop-blur-md"
+                >
+                  <div className="w-7 h-7 rounded-lg bg-emerald-500/10 dark:bg-emerald-400/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                    <Printer size={15} />
+                  </div>
+                  <div>
+                    <div className="text-xs font-black text-slate-900 dark:text-white leading-none">
+                      {isRTL ? "مطبخ وطابعات" : "Kitchen Print"}
+                    </div>
+                    <div className="text-[10px] font-medium text-slate-500 dark:text-slate-400 mt-0.5">
+                      {isRTL ? "أقل من 0.8 ثانية" : "< 0.8s Routing"}
+                    </div>
+                  </div>
+                </motion.div>
               </div>
-            </motion.div>
-
-            {/* FLOATING GLASS MICRO-WIDGET 3: Realtime Sales Growth Spike */}
-            <motion.div
-              animate={{ y: [0, -6, 0] }}
-              transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute right-6 sm:right-12 bottom-4 p-3 rounded-2xl bg-white/95 dark:bg-[#0f192e]/95 backdrop-blur-2xl border border-slate-200/90 dark:border-white/15 shadow-[0_20px_40px_rgba(15,23,42,0.12)] dark:shadow-[0_20px_40px_rgba(0,0,0,0.6)] z-30 transform-gpu"
-            >
-              <div className="flex items-center gap-2">
-                <div className="p-1.5 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
-                  <BarChart3 size={15} />
-                </div>
-                <div>
-                  <span className="text-[10px] text-slate-500 dark:text-slate-400 font-bold block leading-none">
-                    {isRTL ? "مبيعات اليوم" : "Today's Revenue"}
-                  </span>
-                  <span className="text-xs font-black text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
-                    <span>+28.4%</span>
-                    <TrendingUp size={13} />
-                  </span>
-                </div>
-              </div>
-            </motion.div>
-
+            </div>
           </motion.div>
+        </div>
+      </div>
 
+      {/* Moving Sponsors Marquee Divider */}
+      <div className="relative border-t border-slate-200/80 dark:border-white/10 bg-white/55 dark:bg-white/[0.015] backdrop-blur-md py-5 overflow-hidden select-none z-10">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 left-0 w-20 sm:w-36 bg-gradient-to-r from-[#F4F6FB] dark:from-[#040812] to-transparent z-20"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 right-0 w-20 sm:w-36 bg-gradient-to-l from-[#F4F6FB] dark:from-[#040812] to-transparent z-20"
+        />
+
+        <div className="container mx-auto px-4 md:px-8 max-w-7xl mb-3.5 flex items-center justify-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-slate-500 dark:text-slate-400">
+          <ShieldCheck size={13} className="text-primary dark:text-cyan-400" />
+          <span>{t("hero.trusted")}</span>
         </div>
 
-        {/* Trusted By Brands Section (Dual-Theme Adaptive Marquee Style) */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.6 }}
-          className="pt-8 sm:pt-10 md:pt-12 border-t border-slate-200/80 dark:border-white/10 mt-8 sm:mt-12"
+        <div
+          dir="ltr"
+          className="flex w-max animate-marquee hover:[animation-play-state:paused]"
         >
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mb-6">
-            <p className="text-center sm:text-start text-xs sm:text-sm font-extrabold text-slate-500 dark:text-slate-400 uppercase tracking-[0.2em] flex items-center gap-2">
-              <ShieldCheck size={16} className="text-primary" />
-              <span>{t("hero.trusted")}</span>
-            </p>
-
-            {/* Micro Rating Badge */}
-            <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/80 dark:bg-white/5 border border-slate-200/80 dark:border-white/10 text-xs font-extrabold text-slate-800 dark:text-slate-200 shadow-sm">
-              <div className="flex items-center text-amber-400 gap-0.5">
-                {[...Array(5)].map((_, idx) => (
-                  <Star key={idx} size={12} fill="currentColor" />
-                ))}
-              </div>
-              <span>4.9/5 (1,200+ {isRTL ? "مطعم وكافيه" : "Outlets"})</span>
+          {[0, 1].map((dup) => (
+            <div key={dup} className="flex items-center gap-14 px-7 shrink-0">
+              {SPONSORS.map((sponsor, idx) => (
+                <div
+                  key={`${dup}-${idx}`}
+                  className="group flex items-center gap-3 opacity-60 hover:opacity-100 transition-opacity duration-200 whitespace-nowrap"
+                >
+                  <span className="w-2 h-2 rounded-full bg-primary/70 dark:bg-cyan-400/70 group-hover:scale-125 transition-transform" />
+                  <span className="text-base sm:text-lg font-black tracking-tight text-slate-900 dark:text-white">
+                    {sponsor.name}
+                  </span>
+                  <span className="text-[10px] font-mono uppercase tracking-[0.18em] text-slate-400 dark:text-slate-500 border-s border-slate-300 dark:border-white/15 ps-2.5">
+                    {sponsor.tag}
+                  </span>
+                </div>
+              ))}
             </div>
-          </div>
-
-          <div className="flex flex-wrap justify-center items-center gap-4 sm:gap-8 md:gap-12 opacity-90 hover:opacity-100 transition-all duration-500">
-            <div className="flex items-center gap-3 font-black text-sm sm:text-base text-slate-800 dark:text-white hover:scale-105 transition-transform bg-white/90 dark:bg-white/[0.04] px-4 py-2.5 rounded-2xl border border-slate-200/80 dark:border-white/10 shadow-sm">
-              <span className="w-8 h-8 rounded-xl bg-primary flex items-center justify-center shadow-md shadow-primary/30 text-white font-bold text-xs">
-                B
-              </span>
-              <span>Burger Hub</span>
-            </div>
-
-            <div className="flex items-center gap-3 font-black text-sm sm:text-base text-slate-800 dark:text-white hover:scale-105 transition-transform bg-white/90 dark:bg-white/[0.04] px-4 py-2.5 rounded-2xl border border-slate-200/80 dark:border-white/10 shadow-sm">
-              <span className="w-8 h-8 rounded-xl bg-secondary flex items-center justify-center shadow-md shadow-secondary/30 text-white font-bold text-xs">
-                C
-              </span>
-              <span>Cafe Latte</span>
-            </div>
-
-            <div className="flex items-center gap-3 font-black text-sm sm:text-base text-slate-800 dark:text-white hover:scale-105 transition-transform bg-white/90 dark:bg-white/[0.04] px-4 py-2.5 rounded-2xl border border-slate-200/80 dark:border-white/10 shadow-sm">
-              <span className="w-8 h-8 rounded-xl bg-accent flex items-center justify-center shadow-md shadow-accent/30 text-white font-bold text-xs">
-                S
-              </span>
-              <span>Steak House</span>
-            </div>
-
-            <div className="flex items-center gap-3 font-black text-sm sm:text-base text-slate-800 dark:text-white hover:scale-105 transition-transform bg-white/90 dark:bg-white/[0.04] px-4 py-2.5 rounded-2xl border border-slate-200/80 dark:border-white/10 shadow-sm">
-              <span className="w-8 h-8 rounded-xl bg-emerald-500 flex items-center justify-center shadow-md shadow-emerald-500/30 text-white font-bold text-xs">
-                J
-              </span>
-            </div>
-          </div>
-        </motion.div>
-
+          ))}
+        </div>
       </div>
     </section>
   );
