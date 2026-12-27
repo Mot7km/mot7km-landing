@@ -18,12 +18,12 @@ import { useTranslation } from "react-i18next";
 import InteractiveGrid from "@/components/ui/InteractiveGrid";
 
 const SPONSORS = [
-  { name: "Burger Hub", tag: "BURGERS & GRILL" },
-  { name: "Cafe Latte", tag: "SPECIALTY COFFEE" },
-  { name: "Steak House", tag: "FINE DINING" },
-  { name: "Roast & Co.", tag: "ROASTERY" },
-  { name: "Juice Lab", tag: "FRESH BAR" },
-  { name: "Bistro Nine", tag: "ALL-DAY DINING" },
+  { name: "Burger Hub", tag: "BURGERS & GRILL", logo: "/sponsors/burger-hub.svg" },
+  { name: "Cafe Latte", tag: "SPECIALTY COFFEE", logo: "/sponsors/cafe-latte.svg" },
+  { name: "Steak House", tag: "FINE DINING", logo: "/sponsors/steak-house.svg" },
+  { name: "Roast & Co.", tag: "ROASTERY", logo: "/sponsors/roast-co.svg" },
+  { name: "Juice Lab", tag: "FRESH BAR", logo: "/sponsors/juice-lab.svg" },
+  { name: "Bistro Nine", tag: "ALL-DAY DINING", logo: "/sponsors/bistro-nine.svg" },
 ];
 
 export default function Hero() {
@@ -417,9 +417,15 @@ export default function Hero() {
               {SPONSORS.map((sponsor, idx) => (
                 <div
                   key={`${dup}-${idx}`}
-                  className="group flex items-center gap-3 opacity-60 hover:opacity-100 transition-opacity duration-200 whitespace-nowrap"
+                  className="group flex items-center gap-3 opacity-75 hover:opacity-100 transition-opacity duration-200 whitespace-nowrap"
                 >
-                  <span className="w-2 h-2 rounded-full bg-primary/70 dark:bg-cyan-400/70 group-hover:scale-125 transition-transform" />
+                  <Image
+                    src={sponsor.logo}
+                    alt={sponsor.name}
+                    width={32}
+                    height={32}
+                    className="rounded-lg shadow-sm group-hover:scale-105 transition-transform duration-200 shrink-0"
+                  />
                   <span className="text-base sm:text-lg font-black tracking-tight text-slate-900 dark:text-white">
                     {sponsor.name}
                   </span>
