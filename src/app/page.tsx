@@ -1,31 +1,25 @@
-  import Navbar from "@/components/layout/Navbar";
-  import Hero from "@/components/sections/Hero";
-  import Features from "@/components/sections/Features";
-  import UseCases from "@/components/sections/UseCases";
-  import ValueProp from "@/components/sections/ValueProp";
-  import Roadmap from "@/components/sections/Roadmap";
-  import Pricing from "@/components/sections/Pricing";
-  import FAQ from "@/components/sections/FAQ";
-  import Footer from "@/components/layout/Footer";
-  import SectionDivider from "@/components/ui/SectionDivider";
+import Hero from "@/components/sections/Hero";
+import ProblemSolution from "@/components/sections/ProblemSolution";
+import Features from "@/components/sections/Features";
+import TemplatesShowcase from "@/components/sections/TemplatesShowcase";
+import HowItWorks from "@/components/sections/HowItWorks";
+import Pricing from "@/components/sections/Pricing";
+import FAQ from "@/components/sections/FAQ";
+import FinalCTA from "@/components/sections/FinalCTA";
+import Footer from "@/components/layout/Footer";
 
-  export default function Home() {
-    return (
-      <main className="min-h-screen max-w-screen bg-background text-text-primary">
-        <Hero />
-        <SectionDivider titleKey="nav.features" />
-        <Features />
-        <SectionDivider titleKey="nav.useCases" />
-        <UseCases />
-        <SectionDivider titleKey="nav.howItWorks" />
-        <ValueProp />
-        <SectionDivider titleKey="nav.roadmap" />
-        <Roadmap />
-        <SectionDivider titleKey="nav.pricing" />
-        <Pricing />
-        <SectionDivider titleKey="nav.faq" />
-        <FAQ />
-        <Footer />
-      </main>
-    );
-  }
+export default function Home() {
+  return (
+    <main className="min-h-screen max-w-screen bg-transparent text-text-primary">
+      <Hero />
+      <ProblemSolution />
+      <Features />
+      <TemplatesShowcase />
+      <HowItWorks />
+      <Pricing />
+      <FAQ />
+      <FinalCTA />
+      <Footer />
+    </main>
+  );
+}

@@ -18,8 +18,8 @@ import {
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { motion, AnimatePresence } from "framer-motion";
-
-const WHATSAPP_NUMBER = "201289099780";
+import { BRAND, buildWhatsAppUrl } from "@/lib/constants";
+import { getActiveRefCode } from "@/lib/attribution";
 
 const TRIAL_MESSAGE_AR =
   "أهلاً متحكم، عايز أجرب باقة Pro Brand 14 يوم مجاناً لمنيو مطعمي";
@@ -34,37 +34,11 @@ const NAV_LINKS = [
   { href: "/blog", labelAr: "المدونة", labelEn: "Blog", icon: BookOpen, exact: false },
 ] as const;
 
-function buildWhatsAppUrl(baseMessage: string, refCode?: string | null): string {
-  const cleanRef = refCode?.trim();
-  const message = cleanRef
-    ? `${baseMessage} (Ref: ${cleanRef})`
-    : baseMessage;
-  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-}
-
-function readReferralFromClient(): string | null {
-  if (typeof window === "undefined") return null;
-  try {
-    const paramRef = new URLSearchParams(window.location.search).get("ref");
-    if (paramRef) return paramRef;
-
-    const stored = window.localStorage.getItem("mot7km_attribution");
-    if (stored) {
-      const parsed = JSON.parse(stored) as { ref?: string };
-      if (parsed?.ref) return parsed.ref;
-    }
-
-    const cookieMatch = document.cookie.match(/(?:^|;\s*)mot7km_ref=([^;]+)/);
-    if (cookieMatch?.[1]) return decodeURIComponent(cookieMatch[1]);
-  } catch {
-    return null;
-  }
-  return null;
-}
-
 export default function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isLangMenuOpen, setIsLangMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [hoveredHref, setHoveredHref] = useState<string | null>(null);
   const { i18n } = useTranslation();
   const language = i18n.language?.startsWith("en") ? "en" : "ar";
   const isRtl = language === "ar";
@@ -74,6 +48,15 @@ export default function Navbar() {
     const closeMenus = () => setIsLangMenuOpen(false);
     window.addEventListener("click", closeMenus);
     return () => window.removeEventListener("click", closeMenus);
+  }, []);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setIsScrolled(window.scrollY > 16);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   useEffect(() => {
@@ -111,9 +94,25 @@ export default function Navbar() {
     [pathname]
   );
 
+  const handleGoToHero = useCallback(
+    (event: MouseEvent<HTMLAnchorElement>) => {
+      setIsMobileMenuOpen(false);
+      setIsLangMenuOpen(false);
+
+      if (pathname === "/") {
+        event.preventDefault();
+        if (window.location.hash) {
+          window.history.replaceState(null, "", "/");
+        }
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    },
+    [pathname]
+  );
+
   const handleTrialClick = useCallback(
     (baseMessage: string) => (event: MouseEvent<HTMLAnchorElement>) => {
-      const refCode = readReferralFromClient();
+      const refCode = getActiveRefCode();
       if (refCode) {
         event.currentTarget.href = buildWhatsAppUrl(baseMessage, refCode);
       }
@@ -128,113 +127,171 @@ export default function Navbar() {
   return (
     <header
       dir={isRtl ? "rtl" : "ltr"}
-      className="fixed top-3 sm:top-4 left-0 right-0 z-50 flex justify-center px-4 sm:px-8 pointer-events-none transition-all duration-300"
+      className="fixed top-0 left-0 right-0 z-50 pt-3 sm:pt-4 px-4 sm:px-8 pointer-events-none"
     >
-      <div className="container mx-auto flex items-center justify-between pointer-events-auto relative">
-        {/* 1. BRAND LOGO & NAME (Outside pill) */}
+      {/* Subtle scroll-activated top scrim so floating logo & actions stay crystal clear */}
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none fixed top-0 inset-x-0 h-24 -z-10 transition-opacity duration-300 ${
+          isScrolled ? "opacity-100" : "opacity-0"
+        }`}
+        style={{
+          background:
+            "linear-gradient(180deg, rgba(4, 8, 19, 0.90) 0%, rgba(4, 8, 19, 0.48) 58%, transparent 100%)",
+        }}
+      />
+
+      <div className="mx-auto max-w-7xl flex items-center justify-between pointer-events-auto relative">
+        {/* 1. UNTOUCHED BRAND LOCKUP: Mot7km Logo + Name + Hover Rotate + Always Go To Hero */}
         <Link
           href="/"
-          aria-label={isRtl ? "متحكم - الصفحة الرئيسية" : "Mot7km - Home"}
-          className="flex items-center gap-3 shrink-0 group py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--mot7km-glow)] rounded-full"
+          onClick={handleGoToHero}
+          aria-label={isRtl ? `${BRAND.nameAr} - العودة للأعلى` : `${BRAND.nameEn} - Back to Hero`}
+          className="flex items-center gap-3 shrink-0 group py-1 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--mot7km-glow)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-obsidian)]"
         >
           <div className="relative flex items-center justify-center">
-            <div className="absolute inset-0 bg-[var(--brand-sky)]/25 blur-md rounded-full group-hover:bg-[var(--brand-sky)]/45 transition-all duration-500 scale-125" />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 rounded-full bg-[var(--brand-sky)]/25 blur-md scale-125 group-hover:bg-[var(--mot7km-glow)]/40 transition-all duration-500"
+            />
             <Image
               src="/assets/logo/mot7km_logo%20(2).png"
               alt="Mot7km Logo"
               width={36}
               height={36}
               priority
-              className="h-8 sm:h-9 w-8 sm:w-9 object-contain relative z-10 group-hover:rotate-12 transition-transform duration-300"
+              className="h-8 sm:h-9 w-8 sm:w-9 object-contain shrink-0 relative z-10 transition-transform duration-300 ease-out group-hover:rotate-12 group-hover:scale-105"
             />
           </div>
           <div className="flex items-center gap-1.5">
             <span
               dir="ltr"
-              className="font-display font-extrabold text-lg sm:text-xl tracking-tight text-[var(--text-primary)] group-hover:text-[var(--mot7km-glow)] transition-colors"
+              className="font-latin font-extrabold text-lg sm:text-xl tracking-tight text-[var(--text-primary)] group-hover:text-[var(--mot7km-glow)] transition-colors duration-200 [unicode-bidi:isolate]"
             >
-              Mot7km
+              {BRAND.nameEn}
             </span>
             <span className="relative flex h-2 w-2" aria-hidden="true">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[var(--color-success)] opacity-75" />
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[var(--color-success)] opacity-60" />
               <span className="relative inline-flex rounded-full h-2 w-2 bg-[var(--color-success)]" />
             </span>
           </div>
         </Link>
 
-        {/* 2. CENTER: SPECULAR DARK OBSIDIAN GLASS PILL */}
-        <nav
-          aria-label={isRtl ? "التنقل الرئيسي" : "Main navigation"}
-          className="hidden lg:flex items-center gap-0.5 p-1.5 rounded-full bg-[linear-gradient(180deg,rgba(255,255,255,0.065)_0%,rgba(11,18,38,0.84)_100%)] backdrop-blur-2xl border border-white/[0.12] shadow-[inset_0_1px_0_rgba(255,255,255,0.18),inset_0_-1px_0_rgba(255,255,255,0.04),0_18px_40px_-14px_rgba(2,6,23,0.85)] relative"
+        {/* 2. CENTER: MACHINED OBSIDIAN GLASS NAV PILL (Dedicated Pages) */}
+        <div
+          className="hidden lg:block rounded-full p-[1px] shadow-[0_16px_44px_rgba(2,6,23,0.72),0_2px_10px_rgba(2,6,23,0.5)]"
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0.06) 55%, rgba(255,255,255,0.03) 100%)",
+          }}
         >
-          {NAV_LINKS.map((item) => {
-            const active = isActiveLink(item.href, item.exact);
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                aria-current={active ? "page" : undefined}
-                className={`relative px-4 py-1.5 rounded-full text-[13.5px] tracking-normal whitespace-nowrap transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--mot7km-glow)] ${
-                  active
-                    ? "font-semibold text-[var(--text-primary)]"
-                    : "font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-white/[0.045]"
-                }`}
-              >
-                {active && (
-                  <motion.span
-                    layoutId="navbar-active-pill"
-                    transition={{ type: "spring", stiffness: 420, damping: 34 }}
-                    className="absolute inset-0 rounded-full bg-[linear-gradient(180deg,rgba(24,138,194,0.30)_0%,rgba(16,107,163,0.16)_100%)] border border-[var(--brand-sky)]/40 shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_4px_16px_-4px_rgba(24,138,194,0.48)]"
-                  >
-                    <span
-                      aria-hidden="true"
-                      className="absolute bottom-0 left-1/2 -translate-x-1/2 h-px w-6 bg-gradient-to-r from-transparent via-[var(--mot7km-glow)] to-transparent opacity-85"
-                    />
-                  </motion.span>
-                )}
-                <span className="relative z-10">
-                  {isRtl ? item.labelAr : item.labelEn}
-                </span>
-              </Link>
-            );
-          })}
-        </nav>
+          <nav
+            aria-label={isRtl ? "التنقل الرئيسي" : "Main navigation"}
+            onMouseLeave={() => setHoveredHref(null)}
+            className="relative flex items-center gap-0.5 p-1.5 rounded-full backdrop-blur-2xl"
+            style={{
+              background:
+                "linear-gradient(180deg, rgba(14,22,42,0.88) 0%, rgba(6,11,24,0.94) 100%)",
+            }}
+          >
+            {/* Top-center specular hairline sheen across the glass capsule */}
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute top-0 inset-x-10 h-px bg-gradient-to-r from-transparent via-white/25 to-transparent"
+            />
 
-        {/* 3. ACTIONS: SPECULAR LANGUAGE SWITCHER + PREMIUM CTA + MOBILE MENU */}
+            {NAV_LINKS.map((item) => {
+              const active = isActiveLink(item.href, item.exact);
+              const hovered = hoveredHref === item.href && !active;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onMouseEnter={() => setHoveredHref(item.href)}
+                  onClick={item.exact ? handleGoToHero : undefined}
+                  aria-current={active ? "page" : undefined}
+                  className={`relative px-4 py-1.5 rounded-full text-[13.5px] whitespace-nowrap transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--mot7km-glow)] ${
+                    active
+                      ? "font-semibold text-white"
+                      : "font-medium text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                  }`}
+                >
+                  {/* Magnetic hover highlight gliding across inactive items */}
+                  {hovered && (
+                    <motion.span
+                      layoutId="navbar-hover-pill"
+                      transition={{ type: "spring", stiffness: 500, damping: 38 }}
+                      className="absolute inset-0 rounded-full bg-white/[0.055]"
+                    />
+                  )}
+
+                  {/* Active illuminated glass pill + Mot7km Sky specular micro-beam */}
+                  {active && (
+                    <motion.span
+                      layoutId="navbar-active-pill"
+                      transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                      className="absolute inset-0 rounded-full overflow-hidden ring-1 ring-inset ring-white/[0.14] shadow-[inset_0_1px_0_rgba(255,255,255,0.28),inset_0_-1px_0_rgba(0,0,0,0.4),0_4px_14px_rgba(2,6,23,0.48)]"
+                      style={{
+                        background:
+                          "linear-gradient(180deg, rgba(255,255,255,0.13) 0%, rgba(255,255,255,0.045) 100%)",
+                      }}
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="absolute inset-0"
+                        style={{
+                          background:
+                            "radial-gradient(75% 95% at 50% 0%, rgba(56,189,248,0.24) 0%, transparent 75%)",
+                        }}
+                      />
+                      <span
+                        aria-hidden="true"
+                        className="absolute top-0 left-1/2 -translate-x-1/2 w-8 h-px bg-gradient-to-r from-transparent via-[#7DD3FC]/90 to-transparent"
+                      />
+                    </motion.span>
+                  )}
+
+                  <span className="relative z-10">
+                    {isRtl ? item.labelAr : item.labelEn}
+                  </span>
+                </Link>
+              );
+            })}
+          </nav>
+        </div>
+
+        {/* 3. END ACTIONS: LANGUAGE DROPDOWN + LINEAR IVORY PRIMARY CTA + MOBILE TOGGLE */}
         <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
-          {/* Language Switcher (Cohesive Specular Obsidian Glass) */}
           <div className="relative">
-            <motion.button
+            <button
               type="button"
-              whileHover={{ scale: 1.04 }}
-              whileTap={{ scale: 0.96 }}
               onClick={(e) => {
                 e.stopPropagation();
                 setIsLangMenuOpen((prev) => !prev);
               }}
-              className="flex items-center justify-center w-9 h-9 rounded-full bg-[linear-gradient(180deg,rgba(255,255,255,0.07)_0%,rgba(11,18,38,0.82)_100%)] hover:bg-[linear-gradient(180deg,rgba(255,255,255,0.12)_0%,rgba(17,25,46,0.9)_100%)] border border-white/[0.12] hover:border-[var(--brand-sky)]/40 shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_8px_20px_-8px_rgba(2,6,23,0.75)] backdrop-blur-xl text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--mot7km-glow)]"
+              className="flex items-center justify-center w-10 h-10 rounded-full bg-[linear-gradient(180deg,rgba(14,22,42,0.88)_0%,rgba(6,11,24,0.94)_100%)] hover:bg-[var(--bg-surface)] backdrop-blur-2xl border border-white/[0.12] hover:border-white/[0.22] shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_8px_24px_rgba(2,6,23,0.5)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--mot7km-glow)]"
               aria-label={isRtl ? "تغيير اللغة" : "Select Language"}
               aria-expanded={isLangMenuOpen}
             >
               <Languages size={16} aria-hidden="true" />
-            </motion.button>
+            </button>
 
             <AnimatePresence>
               {isLangMenuOpen && (
                 <motion.div
-                  initial={{ opacity: 0, y: 8, scale: 0.96 }}
+                  initial={{ opacity: 0, y: 6, scale: 0.98 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: 6, scale: 0.96 }}
-                  transition={{ duration: 0.16, ease: "easeOut" }}
+                  exit={{ opacity: 0, y: 4, scale: 0.98 }}
+                  transition={{ duration: 0.14, ease: [0.16, 1, 0.3, 1] }}
                   onClick={(e) => e.stopPropagation()}
-                  className="absolute right-0 rtl:left-0 rtl:right-auto mt-2.5 w-36 bg-[var(--bg-obsidian)]/92 backdrop-blur-2xl border border-white/[0.12] shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_20px_50px_-12px_rgba(2,6,23,0.92)] rounded-2xl p-1.5 z-50 overflow-hidden"
+                  className="absolute right-0 rtl:left-0 rtl:right-auto mt-2.5 w-36 bg-[#0A1124]/95 backdrop-blur-xl border border-white/[0.12] shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_16px_40px_rgba(2,6,23,0.72)] rounded-2xl p-1.5 z-50"
                 >
                   <button
                     type="button"
                     onClick={() => toggleLanguage("ar")}
                     className={`w-full text-start px-3 py-2 rounded-xl text-[13px] transition-colors flex items-center justify-between cursor-pointer ${
                       language === "ar"
-                        ? "bg-[var(--brand-sky)]/15 text-[var(--text-primary)] font-semibold"
+                        ? "bg-[var(--brand-ocean)]/28 text-[var(--text-primary)] font-bold"
                         : "text-[var(--text-secondary)] hover:bg-white/[0.06] hover:text-[var(--text-primary)] font-medium"
                     }`}
                   >
@@ -248,7 +305,7 @@ export default function Navbar() {
                     onClick={() => toggleLanguage("en")}
                     className={`w-full text-start px-3 py-2 rounded-xl text-[13px] transition-colors flex items-center justify-between cursor-pointer ${
                       language === "en"
-                        ? "bg-[var(--brand-sky)]/15 text-[var(--text-primary)] font-semibold"
+                        ? "bg-[var(--brand-ocean)]/28 text-[var(--text-primary)] font-bold"
                         : "text-[var(--text-secondary)] hover:bg-white/[0.06] hover:text-[var(--text-primary)] font-medium"
                     }`}
                   >
@@ -262,41 +319,38 @@ export default function Navbar() {
             </AnimatePresence>
           </div>
 
-          {/* Primary Specular Mot7km Ocean-to-Sky CTA */}
+          {/* Primary Linear Luxury CTA */}
           <a
             href={trialHref}
             target="_blank"
             rel="noopener noreferrer"
             onClick={handleTrialClick(trialMessage)}
-            className="hidden sm:inline-flex items-center gap-2 relative overflow-hidden group px-5 py-2 rounded-full bg-[linear-gradient(180deg,var(--brand-sky)_0%,var(--brand-ocean)_100%)] hover:brightness-110 border border-white/25 text-[var(--text-on-primary)] font-semibold text-[13px] tracking-normal whitespace-nowrap transition-all duration-200 shadow-[inset_0_1px_0_rgba(255,255,255,0.34),inset_0_-1px_0_rgba(2,6,23,0.22),0_1px_2px_rgba(2,6,23,0.65),0_10px_28px_-8px_rgba(24,138,194,0.58)] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.42),0_12px_32px_-8px_rgba(56,189,248,0.68)] active:scale-[0.98] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--mot7km-glow)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-obsidian)]"
+            className="hidden sm:inline-flex items-center gap-2 h-10 px-5 rounded-full btn-primary font-display font-bold text-[13px] whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--mot7km-glow)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-obsidian)]"
           >
-            {/* Subtle specular light sweep on hover */}
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-out bg-gradient-to-r from-transparent via-white/25 to-transparent"
-            />
-            <span className="relative z-10">
-              {isRtl ? "جرّب 14 يوم مجاناً" : "Try 14 Days Free"}
-            </span>
+            <span>{isRtl ? "جرّب 14 يوم مجاناً" : "Try 14 Days Free"}</span>
             <ArrowRight
               size={14}
               aria-hidden="true"
-              className="relative z-10 shrink-0 transition-transform duration-200 rtl:rotate-180 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5"
+              className="rtl:rotate-180 shrink-0"
             />
           </a>
 
           {/* Mobile Menu Toggle */}
           <button
             type="button"
-            className="lg:hidden flex items-center justify-center w-9 h-9 rounded-full bg-[linear-gradient(180deg,rgba(255,255,255,0.07)_0%,rgba(11,18,38,0.82)_100%)] border border-white/[0.12] shadow-[inset_0_1px_0_rgba(255,255,255,0.16)] backdrop-blur-xl text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--mot7km-glow)]"
+            className="lg:hidden flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[linear-gradient(180deg,rgba(14,22,42,0.88)_0%,rgba(6,11,24,0.94)_100%)] hover:bg-[var(--bg-surface)] backdrop-blur-2xl border border-white/[0.12] shadow-[inset_0_1px_0_rgba(255,255,255,0.16)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--mot7km-glow)]"
             onClick={() => {
               setIsLangMenuOpen(false);
               setIsMobileMenuOpen((prev) => !prev);
             }}
             aria-label={
               isMobileMenuOpen
-                ? isRtl ? "إغلاق القائمة" : "Close menu"
-                : isRtl ? "فتح القائمة" : "Open menu"
+                ? isRtl
+                  ? "إغلاق القائمة"
+                  : "Close menu"
+                : isRtl
+                ? "فتح القائمة"
+                : "Open menu"
             }
             aria-expanded={isMobileMenuOpen}
             aria-controls="mobile-nav-drawer"
@@ -306,7 +360,7 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Mobile Drawer (Floating Obsidian Glass rounded-3xl Card) */}
+      {/* Floating Obsidian Mobile Drawer */}
       <AnimatePresence>
         {isMobileMenuOpen && (
           <>
@@ -314,8 +368,8 @@ export default function Navbar() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.2 }}
-              className="fixed inset-0 bg-[var(--bg-void)]/75 backdrop-blur-md pointer-events-auto z-40 lg:hidden"
+              transition={{ duration: 0.18 }}
+              className="fixed inset-0 bg-[#02050E]/75 backdrop-blur-xs pointer-events-auto z-40 lg:hidden"
               onClick={() => setIsMobileMenuOpen(false)}
               aria-hidden="true"
             />
@@ -323,11 +377,11 @@ export default function Navbar() {
             <motion.nav
               id="mobile-nav-drawer"
               aria-label={isRtl ? "قائمة التنقل للموبايل" : "Mobile navigation"}
-              initial={{ opacity: 0, y: -16, scale: 0.96 }}
+              initial={{ opacity: 0, y: -10, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -12, scale: 0.96 }}
-              transition={{ duration: 0.22, ease: "easeOut" }}
-              className="lg:hidden pointer-events-auto absolute top-16 left-4 right-4 bg-[var(--bg-navy)]/95 backdrop-blur-3xl border border-white/[0.12] shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_24px_64px_-16px_rgba(2,6,23,0.95)] rounded-3xl p-4 flex flex-col gap-3 z-50 overflow-y-auto max-h-[85vh]"
+              exit={{ opacity: 0, y: -8, scale: 0.98 }}
+              transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+              className="lg:hidden pointer-events-auto absolute top-16 left-4 right-4 bg-[#0A1124]/96 backdrop-blur-xl border border-white/[0.12] shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_24px_60px_rgba(2,6,23,0.85)] rounded-[22px] p-4 flex flex-col gap-3 z-50 overflow-y-auto max-h-[82dvh]"
             >
               <div className="flex flex-col gap-1">
                 {NAV_LINKS.map((item) => {
@@ -338,16 +392,22 @@ export default function Navbar() {
                       key={item.href}
                       href={item.href}
                       aria-current={active ? "page" : undefined}
-                      onClick={() => setIsMobileMenuOpen(false)}
-                      className={`flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm transition-colors ${
+                      onClick={(e) => {
+                        if (item.exact) {
+                          handleGoToHero(e);
+                        } else {
+                          setIsMobileMenuOpen(false);
+                        }
+                      }}
+                      className={`flex items-center gap-3 min-h-[46px] px-3.5 rounded-xl text-sm transition-colors ${
                         active
-                          ? "bg-[var(--brand-sky)]/15 text-[var(--text-primary)] font-semibold border border-[var(--brand-sky)]/35 shadow-[inset_0_1px_0_rgba(255,255,255,0.14)]"
+                          ? "bg-white/[0.08] text-white font-bold border border-white/[0.14]"
                           : "text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-white/[0.05] font-medium border border-transparent"
                       }`}
                     >
                       <Icon
                         size={17}
-                        className={active ? "text-[var(--mot7km-glow)] shrink-0" : "shrink-0"}
+                        className={active ? "text-[var(--mot7km-glow)] shrink-0" : "text-[var(--text-muted)] shrink-0"}
                         aria-hidden="true"
                       />
                       <span>{isRtl ? item.labelAr : item.labelEn}</span>
@@ -356,14 +416,14 @@ export default function Navbar() {
                 })}
               </div>
 
-              <div className="h-px bg-white/10" />
+              <div className="divider-hairline" />
 
               <a
                 href={trialHref}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={handleTrialClick(trialMessage)}
-                className="w-full inline-flex items-center justify-center gap-2 py-3 rounded-2xl bg-[linear-gradient(180deg,var(--brand-sky)_0%,var(--brand-ocean)_100%)] border border-white/25 text-[var(--text-on-primary)] font-semibold text-sm shadow-[inset_0_1px_0_rgba(255,255,255,0.34),0_10px_28px_-8px_rgba(24,138,194,0.55)] cursor-pointer"
+                className="w-full min-h-[46px] inline-flex items-center justify-center gap-2 rounded-full btn-primary font-display font-bold text-sm"
               >
                 <span>{isRtl ? "جرّب 14 يوم مجاناً" : "Try 14 Days Free"}</span>
                 <ArrowRight size={15} className="rtl:rotate-180 shrink-0" aria-hidden="true" />

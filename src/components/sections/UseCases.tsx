@@ -46,7 +46,7 @@ export default function UseCases() {
   const ActiveIcon = currentCase.icon;
 
   return (
-    <section id="use-cases" className="relative bg-background">
+    <section id="use-cases" className="relative bg-transparent">
       {/* Background orbs */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none -z-10">
         <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[800px] h-[500px] bg-primary/10 dark:bg-primary/15 blur-[160px] rounded-full" />

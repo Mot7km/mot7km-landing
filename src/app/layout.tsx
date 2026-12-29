@@ -1,134 +1,175 @@
 import type { Metadata } from "next";
-import { Cairo, Roboto } from "next/font/google";
+import {
+  Alexandria,
+  IBM_Plex_Sans_Arabic,
+  Plus_Jakarta_Sans,
+  JetBrains_Mono,
+} from "next/font/google";
 import "./globals.css";
-import I18nProvider from '@/components/providers/I18nProvider';
+import I18nProvider from "@/components/providers/I18nProvider";
+import AttributionProvider from "@/components/providers/AttributionProvider";
+import Navbar from "@/components/layout/Navbar";
+import Mot7kmBackground from "@/components/ui/Mot7kmBackground";
+import ScrollProgressBar from "@/components/ui/ScrollProgressBar";
+import { BRAND } from "@/lib/constants";
 
-const cairo = Cairo({
-  variable: "--font-cairo",
+const alexandria = Alexandria({
+  variable: "--font-alexandria",
   subsets: ["arabic", "latin"],
+  weight: ["600", "700", "800"],
+  display: "swap",
 });
 
-const roboto = Roboto({
-  variable: "--font-roboto",
-  weight: ["300", "400", "500", "700"],
+const ibmPlexArabic = IBM_Plex_Sans_Arabic({
+  variable: "--font-ibm-arabic",
+  subsets: ["arabic", "latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+});
+
+const plusJakarta = Plus_Jakarta_Sans({
+  variable: "--font-jakarta",
   subsets: ["latin"],
+  weight: ["500", "600", "700", "800"],
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-jetbrains",
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://mot7km.store"),
-  title: "متحكم (Mot7km) - نظام سحابي لإدارة المطاعم والكافيهات | Smart Business Control",
-  description: "منصة متحكم (Mot7km) هي نظام سحابي متكامل لإدارة المطاعم، الكافيهات، نقاط البيع الكاشير (POS)، المنيو الإلكتروني (QR)، ومتابعة المبيعات فورياً.",
+  metadataBase: new URL(BRAND.domain),
+  title: {
+    default: "متحكم | Mot7km — حوّل منيو مطعمك لمنيو QR ذكي بالـ AI",
+    template: "%s | متحكم Mot7km",
+  },
+  description:
+    "حوّل منيو مطعمك الورقي لمنيو QR فخم بألوان اللوجو بالذكاء الاصطناعي في 3 دقايق. تعديل أسعار جماعي بضغطة، طلبات واتساب بـ 0% عمولة، بدون إعلانات.",
   keywords: [
-    "متحكم", "منصة متحكم", "نظام متحكم", "تطبيق متحكم", "برنامج متحكم", "متحكم مطاعم", "متحكم كاشير",
-    "Mot7km", "mot7km.store", "نظام مطاعم", "restaurant pos", "QR menu", "ERP", 
-    "نظام نقاط بيع", "إدارة المطاعم", "برنامج كاشير", "كاشير مطاعم", 
-    "منيو الكتروني", "نظام سحابي للمطاعم", "إدارة الكافيهات", 
-    "cloud pos", "digital menu", "restaurant management software"
+    "متحكم",
+    "Mot7km",
+    "منيو QR",
+    "منيو الكتروني",
+    "منيو ديجيتال للمطاعم",
+    "منيو مطعمك",
+    "منيو كافيهات",
+    "طلبات واتساب بدون عمولة",
+    "AI menu importer",
+    "QR menu Egypt",
+    "digital menu",
   ],
   icons: {
     icon: [
-      { url: "/favicon.ico", sizes: "any" },
-      { url: "/assets/logo/mot7km_logo%20(2).png", type: "image/png" },
+      { url: "/favicons/favicon.ico", sizes: "any" },
+      { url: "/favicons/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/favicons/icon-192.png", sizes: "192x192", type: "image/png" },
     ],
-    shortcut: "/favicon.ico",
-    apple: "/assets/logo/mot7km_logo%20(2).png",
+    shortcut: "/favicons/favicon.ico",
+    apple: "/favicons/apple-touch-icon.png",
   },
   openGraph: {
-    title: "متحكم (Mot7km) - نظام إدارة المطاعم والكافيهات الذكي",
-    description: "منصة متحكم (Mot7km) هي نظام سحابي متكامل لإدارة المطاعم والكافيهات ونقاط البيع السحابية (Cloud POS).",
-    url: "https://mot7km.store",
+    title: "متحكم | Mot7km — منيو QR ذكي لمطعمك بالـ AI في 3 دقايق",
+    description:
+      "منيو مطعمك بألوان اللوجو بالذكاء الاصطناعي، تعديل أسعار جماعي بضغطة مع Undo خلال 24 ساعة، وطلبات واتساب بـ 0% عمولة.",
+    url: BRAND.domain,
     siteName: "متحكم (Mot7km)",
     images: [
       {
-        url: "https://mot7km.store/assets/logo/mot7km_logo%20(2).png",
-        width: 800,
-        height: 800,
-        alt: "لوحة تحكم منصة متحكم Mot7km",
+        url: "/og/og-home.png",
+        width: 1200,
+        height: 630,
+        alt: "متحكم Mot7km — منيو QR ذكي للمطاعم والكافيهات",
       },
     ],
-    locale: "ar_SA",
+    locale: "ar_EG",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "متحكم (Mot7km)",
-    description: "نظام متكامل لإدارة مطعمك ونقاط البيع السحابية",
-    images: ["https://mot7km.store/assets/logo/mot7km_logo%20(2).png"],
+    title: "متحكم | Mot7km",
+    description: "حوّل منيو مطعمك لمنيو QR فخم بالذكاء الاصطناعي — 0% عمولة.",
+    images: ["/og/og-home.png"],
   },
 };
-
-import SplashScreen from "@/components/layout/SplashScreen";
-import Navbar from "@/components/layout/Navbar";
-import { ThemeProvider } from "@/config/ThemeProvider";
 
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  // JSON-LD structured data to explicitly tell Google about the brand "متحكم / Mot7km"
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "Organization",
-        "@id": "https://mot7km.store/#organization",
-        "name": "متحكم",
-        "alternateName": ["Mot7km", "منصة متحكم", "نظام متحكم"],
-        "url": "https://mot7km.store",
-        "logo": "https://mot7km.store/assets/logo/mot7km_logo%20(2).png",
-        "sameAs": [
-          "https://www.facebook.com/profile.php?id=61591358790071",
-          "https://www.instagram.com/mot7km"
-        ]
+        "@id": `${BRAND.domain}/#organization`,
+        name: BRAND.nameAr,
+        alternateName: [BRAND.nameEn, "منصة متحكم", "تطبيق متحكم"],
+        url: BRAND.domain,
+        logo: `${BRAND.domain}/brand/emblem.png`,
+        contactPoint: {
+          "@type": "ContactPoint",
+          telephone: `+${BRAND.whatsappNumber}`,
+          contactType: "sales",
+          areaServed: "EG",
+          availableLanguage: ["ar", "en"],
+        },
+        sameAs: [
+          BRAND.socials.facebook,
+          BRAND.socials.instagram,
+          BRAND.socials.tiktok,
+          BRAND.socials.linkedin,
+        ],
       },
       {
         "@type": "SoftwareApplication",
-        "@id": "https://mot7km.store/#application",
-        "name": "متحكم - Mot7km",
-        "alternateName": ["متحكم", "Mot7km", "تطبيق متحكم"],
-        "operatingSystem": "Web, iOS, Android, Windows",
-        "applicationCategory": "BusinessApplication",
-        "description": "منصة متحكم (Mot7km) هي نظام سحابي متكامل لإدارة المطاعم والكافيهات والأعمال ونقاط البيع السحابية.",
-        "url": "https://mot7km.store",
-        "logo": "https://mot7km.store/assets/logo/mot7km_logo%20(2).png",
-        "image": "https://mot7km.store/assets/logo/mot7km_logo%20(2).png",
-        "author": {
-          "@id": "https://mot7km.store/#organization"
+        "@id": `${BRAND.domain}/#application`,
+        name: "متحكم - Mot7km",
+        alternateName: [BRAND.nameAr, BRAND.nameEn],
+        operatingSystem: "Web, iOS, Android",
+        applicationCategory: "BusinessApplication",
+        description:
+          "منصة متحكم لتحويل المنيو الورقي لمنيو QR تفاعلي بألوان اللوجو بالذكاء الاصطناعي مع طلبات واتساب بـ 0% عمولة.",
+        url: BRAND.domain,
+        image: `${BRAND.domain}/og/og-home.png`,
+        author: { "@id": `${BRAND.domain}/#organization` },
+        offers: {
+          "@type": "AggregateOffer",
+          lowPrice: "0",
+          highPrice: "950",
+          priceCurrency: "EGP",
+          offerCount: "3",
         },
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "SAR"
-        }
-      }
-    ]
+      },
+    ],
   };
 
   return (
     <html
       lang="ar"
       dir="rtl"
-      className={`${cairo.variable} ${roboto.variable} h-full antialiased`}
+      className={`dark ${alexandria.variable} ${ibmPlexArabic.variable} ${plusJakarta.variable} ${jetbrainsMono.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <head>
-        <link rel="icon" href="/favicon.ico" sizes="any" />
-        <link rel="icon" type="image/png" href="/assets/logo/mot7km_logo%20(2).png" />
-        <link rel="apple-touch-icon" href="/assets/logo/mot7km_logo%20(2).png" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="min-h-full flex flex-col font-sans bg-background text-text-primary overflow-x-hidden pt-20">
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-          <I18nProvider>
-            <SplashScreen />
+      <body className="min-h-full flex flex-col font-sans bg-transparent text-text-primary overflow-x-clip pt-[72px] selection:bg-[var(--mot7km-glow)]/25 selection:text-white">
+        <ScrollProgressBar />
+        <Mot7kmBackground mode="fixed" />
+        <I18nProvider>
+          <AttributionProvider>
             <Navbar />
             {children}
-          </I18nProvider>
-        </ThemeProvider>
+          </AttributionProvider>
+        </I18nProvider>
       </body>
     </html>
   );

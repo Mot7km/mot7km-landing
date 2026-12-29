@@ -3,7 +3,53 @@
 @variant dark (&:where(.dark, .dark *));
 
 @theme inline {
-  /* Core Mot7km Brand Tokens (DESIGN.md) */
+  /* =========================================================
+     Mot7km Web v2 — Canonical Design Tokens (DESIGN.md)
+     ========================================================= */
+
+  /* Obsidian Tonal Surfaces */
+  --color-void: var(--bg-void);
+  --color-obsidian: var(--bg-obsidian);
+  --color-band: var(--bg-band);
+  --color-navy: var(--bg-navy);
+  --color-surface: var(--bg-surface);
+  --color-surface-elevated: var(--bg-surface-elevated);
+
+  /* Brand & Semantic Accents */
+  --color-ocean: var(--brand-ocean);
+  --color-sky-brand: var(--brand-sky);
+  --color-sky-glow: var(--mot7km-glow);
+  --color-sky-soft: var(--sky-soft);
+  --color-teal-growth: var(--growth-teal);
+  --color-teal-soft: var(--teal-soft);
+  --color-wa-green: var(--whatsapp-green);
+  --color-wa-soft: var(--color-whatsapp);
+  --color-gold-vip: var(--founding-gold);
+  --color-gold-deep: var(--founding-gold-deep);
+  --color-rose-pain: var(--rose-pain);
+  --color-rose-soft: var(--rose-soft);
+
+  /* Primary CTA Ivory (Linear / Vercel Luxury) */
+  --color-cta-bg: var(--cta-bg);
+  --color-cta-ink: var(--cta-ink);
+
+  /* Text Hierarchy */
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-text-subtle: var(--text-subtle);
+  --color-text-on-primary: var(--text-on-primary);
+
+  /* Borders */
+  --color-border-subtle: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+
+  /* Functional Constants */
+  --color-success: var(--color-success);
+  --color-warning: var(--color-warning);
+  --color-danger: var(--color-danger);
+
+  /* Legacy Aliases (Backwards-compatible during phased rebuild) */
   --color-brand-ocean: var(--brand-ocean);
   --color-brand-sky: var(--brand-sky);
   --color-brand-glow: var(--mot7km-glow);
@@ -17,147 +63,139 @@
   --color-founding-gold-deep: var(--founding-gold-deep);
   --color-brand-gold: var(--brand-gold);
   --color-brand-gold-soft: var(--brand-gold-soft);
-
-  /* Dark Obsidian & Midnight Command Surfaces */
-  --color-void: var(--bg-void);
-  --color-obsidian: var(--bg-obsidian);
-  --color-navy: var(--bg-navy);
   --color-navy-glow: var(--cmd-glow);
-
-  /* Functional Semantic Colors */
-  --color-success: var(--color-success);
-  --color-warning: var(--color-warning);
-  --color-danger: var(--color-danger);
-
-  /* Semantic Aliases */
   --color-primary: var(--primary);
   --color-primary-dark: var(--primary-dark);
   --color-primary-light: var(--primary-light);
-
   --color-secondary: var(--secondary);
   --color-secondary-dark: var(--secondary-dark);
   --color-secondary-light: var(--secondary-light);
-
   --color-accent: var(--accent);
   --color-accent-dark: var(--accent-dark);
   --color-accent-light: var(--accent-light);
-
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-surface: var(--surface);
   --color-card: var(--card);
   --color-elevated: var(--elevated);
 
-  --color-text-primary: var(--text-primary);
-  --color-text-secondary: var(--text-secondary);
-  --color-text-muted: var(--text-muted);
-  --color-text-on-primary: var(--text-on-primary);
-
-  /* Fonts (compatible with current layout.tsx + ready for Alexandria/IBM/Jakarta/JetBrains) */
-  --font-cairo: var(--font-cairo), sans-serif;
-  --font-roboto: var(--font-roboto), sans-serif;
-  --font-display: var(--font-alexandria, var(--font-cairo)), sans-serif;
-  --font-sans: var(--font-ibm-arabic, var(--font-cairo)), var(--font-jakarta, var(--font-roboto)), sans-serif;
-  --font-latin: var(--font-jakarta, var(--font-roboto)), sans-serif;
+  /* Bilingual Typography */
+  --font-display: var(--font-display-active);
+  --font-sans: var(--font-sans-active);
+  --font-latin: var(--font-jakarta), system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), Consolas, monospace;
 }
 
 :root,
 .dark {
-  /* Backgrounds — Dark Obsidian Luxury (Locked Primary Theme) */
+  /* Surfaces — Dark Obsidian Luxury v2 */
   --bg-void: #040813;
   --bg-obsidian: #050914;
-  --bg-navy: #0B1226;
-  --bg-surface: #11192E;
+  --bg-band: #070D1D;
+  --bg-navy: #0A1124;
+  --bg-surface: #0F1830;
+  --bg-surface-elevated: #14203E;
 
-  /* Brand Anchors (Measured from Official Mot7km Logo & DESIGN.md) */
+  /* Glass & Borders */
+  --glass-fill: rgba(255, 255, 255, 0.04);
+  --glass-fill-hover: rgba(255, 255, 255, 0.08);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --specular-top: rgba(255, 255, 255, 0.12);
+  --grid-hairline: rgba(148, 163, 184, 0.055);
+
+  /* Primary CTA: Mot7km Ocean-to-Sky Brand Signature (Unified with Pricing) */
+  --cta-bg: #106BA3;
+  --cta-bg-hover: #188AC2;
+  --cta-ink: #FFFFFF;
+
+  /* Brand Anchors (Measured from Official Mot7km Logo) */
   --brand-ocean: #106BA3;
   --brand-sky: #188AC2;
   --mot7km-ocean: #106BA3;
   --mot7km-sky: #188AC2;
   --mot7km-glow: #38BDF8;
+  --sky-soft: #7DD3FC;
   --brand-gradient: linear-gradient(135deg, #106BA3 0%, #188AC2 100%);
-  --brand-action: #2563EB;
-  --brand-action-hover: #1D4ED8;
+  --brand-action: #0D5A8A;
+  --brand-action-hover: #106BA3;
+
+  /* Semantic Accents (Strict 5% Budget) */
   --brand-teal: #0D9488;
   --brand-teal-bright: #14B8A6;
   --growth-teal: #14B8A6;
-
-  /* Restricted VIP & Seasonal Gold Accents */
-  --brand-gold: #EAB308;
-  --brand-gold-soft: #FDE047;
+  --teal-soft: #5EEAD4;
+  --whatsapp-green: #16A34A;
+  --whatsapp-green-deep: #15803D;
+  --color-whatsapp: #4ADE80;
   --founding-gold: #F3D98B;
   --founding-gold-deep: #D4AF37;
+  --brand-gold: #E5C158;
+  --brand-gold-soft: #F3D98B;
+  --rose-pain: #F43F5E;
+  --rose-soft: #FDA4AF;
 
-  /* Functional Constants (Dark Mode) */
-  --whatsapp-green: #16A34A;
-  --color-whatsapp: #22C55E;
+  /* Functional Constants */
   --color-success: #34D399;
   --color-warning: #FBBF24;
-  --color-danger: #F87171;
-  --color-shimmer: rgba(248, 250, 252, 0.08);
+  --color-danger: #F43F5E;
+  --color-shimmer: rgba(248, 250, 252, 0.06);
 
-  /* Theme 1: Midnight Command Surface & Grid Tokens */
-  --cmd-bg-deep: #0B1226;
-  --cmd-bg: #11192E;
-  --cmd-glow: #182B5B;
-  --cmd-grid: rgba(148, 163, 184, 0.06);
-  --cmd-glass: rgba(255, 255, 255, 0.055);
-  --cmd-glass-border: rgba(148, 163, 184, 0.24);
-
-  /* Typography & Glass Borders */
+  /* Text Hierarchy (WCAG 2.1 AA+) */
   --text-primary: #F8FAFC;
   --text-secondary: #CBD5E1;
   --text-muted: #94A3B8;
+  --text-subtle: #64748B;
   --text-on-primary: #FFFFFF;
-  --border-glass: rgba(255, 255, 255, 0.10);
 
-  /* Semantic Aliases */
+  /* Bilingual Active Font Stacks (Arabic Default) */
+  --font-display-active: var(--font-alexandria), var(--font-ibm-arabic), sans-serif;
+  --font-sans-active: var(--font-ibm-arabic), var(--font-jakarta), sans-serif;
+
+  /* Legacy Aliases (Preserved cleanly until remaining sections are rebuilt) */
+  --cmd-bg-deep: #050914;
+  --cmd-bg: #0A1124;
+  --cmd-surface: #0F1830;
+  --cmd-surface-elevated: #14203E;
+  --cmd-glow: #182B5B;
+  --cmd-grid: rgba(148, 163, 184, 0.055);
+  --cmd-glass: rgba(255, 255, 255, 0.04);
+  --cmd-glass-border: rgba(255, 255, 255, 0.10);
+  --border-glass: rgba(255, 255, 255, 0.08);
   --primary: #188AC2;
   --primary-dark: #106BA3;
   --primary-light: #38BDF8;
-
   --secondary: #0D9488;
   --secondary-dark: #0F766E;
   --secondary-light: #14B8A6;
-
   --accent: #14B8A6;
   --accent-dark: #0D9488;
   --accent-light: #38BDF8;
-
   --background: #050914;
   --foreground: #F8FAFC;
-  --surface: #0B1226;
-  --card: #11192E;
-  --elevated: #182B5B;
+  --surface: #0A1124;
+  --card: #0F1830;
+  --elevated: #14203E;
+  --card-border: rgba(255, 255, 255, 0.08);
+  --glass-bg: rgba(4, 8, 19, 0.82);
+  --glass-border: rgba(255, 255, 255, 0.08);
 
-  --card-border: rgba(255, 255, 255, 0.10);
-  --glass-bg: rgba(11, 18, 38, 0.78);
-  --glass-border: rgba(255, 255, 255, 0.10);
-
-  /* Shape Tokens (DESIGN.md) */
+  /* Radii & Shadows */
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 16px;
   --radius-xl: 20px;
+  --radius-2xl: 24px;
   --radius-pill: 9999px;
+  --shadow-card: 0 20px 48px rgba(2, 6, 23, 0.55);
+  --shadow-stage: 0 32px 80px rgba(2, 6, 23, 0.82);
 
   color-scheme: dark;
 }
 
-/* Pre-Launch Stealth Coming Soon Override */
-[data-campaign="coming-soon"] {
-  --cmd-bg-deep: #060B18;
-  --cmd-bg: #0B1633;
-  --cmd-glow: rgba(24, 138, 194, 0.24);
-}
-
-/* Ramadan Seasonal Override */
-[data-campaign="ramadan"] {
-  --cmd-bg-deep: #0B132B;
-  --cmd-bg: #16224A;
-  --cmd-glow: rgba(245, 158, 11, 0.18);
-  --brand-accent-seasonal: #F59E0B;
+/* English LTR Typography Override */
+html[lang="en"] {
+  --font-display-active: var(--font-jakarta), system-ui, sans-serif;
+  --font-sans-active: var(--font-jakarta), system-ui, sans-serif;
 }
 
 html {
@@ -167,102 +205,290 @@ html {
 
 html,
 body {
-  background-color: var(--bg-obsidian);
   color: var(--text-primary);
-  overflow-x: hidden;
-  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-/* Architectural 64px Blueprint Grid (DESIGN.md Theme 1: Midnight Command) */
-.bg-blueprint-grid {
+body {
+  background-color: transparent;
+}
+
+/* =========================================================
+   Pure CSS Architectural Backdrop & Film Grain
+   ========================================================= */
+
+.bg-blueprint-radial {
   background-image:
-    linear-gradient(to right, var(--cmd-grid) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--cmd-grid) 1px, transparent 1px);
-  background-size: 64px 64px;
+    linear-gradient(to right, var(--grid-hairline) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-hairline) 1px, transparent 1px);
+  background-size: 80px 80px;
+  mask-image: radial-gradient(ellipse 78% 64% at 50% 18%, #000 0%, rgba(0, 0, 0, 0.45) 55%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 78% 64% at 50% 18%, #000 0%, rgba(0, 0, 0, 0.45) 55%, transparent 100%);
 }
 
-/* Glassmorphism & Specular Dark Glass Surfaces */
-.glass-panel {
-  background: var(--glass-bg);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--border-glass);
+/* Subtle 2.5% monochrome film grain to prevent gradient banding (zero network cost) */
+.bg-film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.025;
 }
 
-.glass-card-specular {
+/* Hairline Gradient Section Divider */
+.divider-hairline {
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.09) 25%,
+    rgba(56, 189, 248, 0.16) 50%,
+    rgba(255, 255, 255, 0.09) 75%,
+    transparent 100%
+  );
+}
+
+/* =========================================================
+   Crisp Architectural Obsidian Glass Surfaces (Unified with Pricing)
+   ========================================================= */
+
+.glass-bezel {
+  padding: 1px;
   background: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.065) 0%,
-    rgba(17, 25, 46, 0.78) 100%
+    rgba(255, 255, 255, 0.19) 0%,
+    rgba(255, 255, 255, 0.12) 55%,
+    rgba(255, 255, 255, 0.10) 100%
   );
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.10);
+  box-shadow: 0 20px 52px rgba(2, 6, 23, 0.65);
+}
+
+.glass-bezel-sky {
+  padding: 1.5px;
+  background: linear-gradient(
+    180deg,
+    rgba(56, 189, 248, 0.62) 0%,
+    rgba(56, 189, 248, 0.36) 55%,
+    rgba(24, 138, 194, 0.32) 100%
+  );
   box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.16),
-    0 16px 40px -16px rgba(2, 6, 23, 0.65);
+    0 24px 64px rgba(2, 6, 23, 0.74),
+    0 0 38px -16px rgba(24, 138, 194, 0.28);
 }
 
-/* Brand Gradients (Mot7km Ocean -> Sky -> Growth Teal) */
-.bg-brand-gradient {
-  background: linear-gradient(135deg, var(--brand-ocean) 0%, var(--brand-sky) 55%, var(--growth-teal) 100%);
-}
-
-.bg-mot7km-gradient {
-  background: var(--brand-gradient);
-}
-
-.bg-primary-gradient {
-  background: linear-gradient(135deg, var(--brand-ocean), var(--brand-sky), var(--growth-teal));
-}
-
-.bg-accent-gradient {
-  background: linear-gradient(135deg, var(--growth-teal), var(--mot7km-glow));
-}
-
-.text-gradient {
-  background: linear-gradient(135deg, #38BDF8 0%, #188AC2 48%, #14B8A6 100%);
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
-}
-
-.text-gradient-gold {
-  background: linear-gradient(135deg, #F3D98B 0%, #EAB308 55%, #D4AF37 100%);
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
-}
-
-/* Comparison Cards (DESIGN.md Theme 1) */
-.comparison-card-positive {
-  background: linear-gradient(180deg, rgba(13, 148, 136, 0.20) 0%, rgba(17, 25, 46, 0.72) 100%);
-  border: 1px solid rgba(20, 184, 166, 0.45);
-}
-
-.comparison-card-negative {
-  background: linear-gradient(180deg, rgba(225, 29, 72, 0.18) 0%, rgba(17, 25, 46, 0.72) 100%);
-  border: 1px solid rgba(244, 63, 94, 0.42);
-}
-
-/* Founding 30 VIP Gold Card */
-.founding-gold-card {
-  background: linear-gradient(135deg, rgba(11, 18, 38, 0.96) 0%, rgba(17, 25, 46, 0.92) 60%, rgba(24, 43, 91, 0.55) 100%);
-  border: 1px solid rgba(212, 175, 55, 0.45);
+.glass-bezel-gold {
+  padding: 1.5px;
+  background: linear-gradient(
+    180deg,
+    rgba(243, 217, 139, 0.78) 0%,
+    rgba(229, 193, 88, 0.52) 55%,
+    rgba(212, 175, 55, 0.42) 100%
+  );
   box-shadow:
-    inset 0 1px 0 0 rgba(243, 217, 139, 0.28),
-    0 24px 60px -20px rgba(2, 6, 23, 0.85),
-    0 0 40px -15px rgba(212, 175, 55, 0.22);
+    0 24px 64px rgba(2, 6, 23, 0.78),
+    0 0 42px -16px rgba(212, 175, 55, 0.28);
 }
 
-/* Glow effects */
-.glow-primary {
-  box-shadow: 0 0 50px -10px rgba(24, 138, 194, 0.32);
+.glass-obsidian {
+  background: linear-gradient(
+    180deg,
+    rgba(13, 19, 34, 0.90) 0%,
+    rgba(7, 11, 22, 0.96) 100%
+  );
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
 }
 
-/* Tabular Numbers & Latin Eyebrows */
+.glass-obsidian-recessed {
+  background: linear-gradient(
+    180deg,
+    rgba(11, 16, 30, 0.88) 0%,
+    rgba(6, 9, 18, 0.96) 100%
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10);
+}
+
+.surface-card {
+  background: linear-gradient(
+    180deg,
+    rgba(13, 19, 34, 0.90) 0%,
+    rgba(7, 11, 22, 0.96) 100%
+  );
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    var(--shadow-card);
+  transition: border-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.surface-card-interactive:hover {
+  background-color: var(--bg-surface);
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+}
+
+.surface-card-elevated {
+  background: linear-gradient(180deg, rgba(15, 24, 48, 0.96) 0%, rgba(10, 17, 36, 0.98) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    var(--shadow-stage);
+}
+
+.surface-card-gold {
+  background: linear-gradient(180deg, rgba(20, 29, 54, 0.96) 0%, rgba(10, 17, 36, 0.99) 100%);
+  border: 1px solid rgba(243, 217, 139, 0.38);
+  box-shadow:
+    inset 0 1px 0 rgba(243, 217, 139, 0.28),
+    0 24px 60px rgba(2, 6, 23, 0.72);
+}
+
+.eyebrow-pill {
+  background: var(--glass-fill);
+  border: 1px solid var(--border-subtle);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* =========================================================
+   Buttons — Crisp SaaS Hierarchy
+   ========================================================= */
+
+/* Primary CTA: Mot7km Ocean-to-Sky Signature (Unified with Pricing Starter CTA) */
+.btn-primary,
+.btn-vip-gold,
+.btn-whatsapp-solid,
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.btn-primary::after,
+.btn-vip-gold::after,
+.btn-whatsapp-solid::after,
+.btn-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    112deg,
+    transparent 24%,
+    rgba(255, 255, 255, 0.28) 48%,
+    rgba(255, 255, 255, 0.08) 54%,
+    transparent 74%
+  );
+  transform: translateX(-125%);
+  transition: transform 620ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-primary:hover::after,
+.btn-vip-gold:hover::after,
+.btn-whatsapp-solid:hover::after,
+.btn-shimmer:hover::after {
+  transform: translateX(125%);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #0D5A8A 0%, #188AC2 100%);
+  color: #FFFFFF;
+  border: 1px solid rgba(56, 189, 248, 0.42);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 12px 28px -8px rgba(24, 138, 194, 0.52);
+  transition: filter 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-primary:hover {
+  filter: brightness(1.09);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.36),
+    0 16px 34px -8px rgba(56, 189, 248, 0.58);
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+/* Secondary Slate Glass CTA (Unified with Pricing Free CTA) */
+.btn-secondary {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: var(--text-primary);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-secondary:hover {
+  background-color: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+.btn-secondary:active {
+  transform: scale(0.98);
+}
+
+/* Solid WhatsApp CTA (Reserved strictly for Final CTA / Send Menu moments) */
+.btn-whatsapp-solid {
+  background: linear-gradient(135deg, var(--whatsapp-green) 0%, var(--whatsapp-green-deep) 100%);
+  color: #FFFFFF;
+  border: 1px solid rgba(134, 239, 172, 0.35);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 12px 30px -10px rgba(22, 163, 74, 0.55);
+  transition: filter 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-whatsapp-solid:hover {
+  filter: brightness(1.06);
+}
+
+.btn-whatsapp-solid:active {
+  transform: scale(0.98);
+}
+
+/* VIP Founding 30 Champagne Gold CTA (> 11:1 contrast) */
+.btn-vip-gold {
+  background: linear-gradient(135deg, #E5C158 0%, #F3D98B 100%);
+  color: #050914;
+  border: 1px solid rgba(255, 245, 210, 0.65);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 12px 30px -10px rgba(212, 175, 55, 0.42);
+  transition: filter 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-vip-gold:hover {
+  filter: brightness(1.05);
+}
+
+.btn-vip-gold:active {
+  transform: scale(0.98);
+}
+
+/* =========================================================
+   Typography Helpers (Tabular Display & Technical Mono)
+   ========================================================= */
+
+.num-display {
+  font-family: var(--font-latin);
+  font-variant-numeric: tabular-nums;
+}
+
 .num-mono {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
@@ -274,6 +500,136 @@ body {
   text-transform: uppercase;
 }
 
+html[lang="ar"] .eyebrow-latin {
+  font-family: var(--font-sans);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.text-accent-sky {
+  color: var(--mot7km-glow);
+  -webkit-text-fill-color: var(--mot7km-glow);
+}
+
+.heading-metallic {
+  background: linear-gradient(180deg, #FFFFFF 32%, #CFDCEB 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  padding-bottom: 0.05em;
+}
+
+.heading-metallic .inline-block:not(.text-accent-sky):not(.heading-metallic-muted) {
+  background: linear-gradient(180deg, #FFFFFF 32%, #CFDCEB 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.heading-metallic-muted {
+  color: var(--text-muted);
+  -webkit-text-fill-color: var(--text-muted);
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, #7DD3FC 0%, #38BDF8 55%, #188AC2 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.text-gradient-gold {
+  background: linear-gradient(135deg, #F8E7B2 0%, #F3D98B 50%, #D4AF37 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* =========================================================
+   Legacy Utility Compatibility (Refined to v2 Tonal Spec)
+   ========================================================= */
+
+.bg-blueprint-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-hairline) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-hairline) 1px, transparent 1px);
+  background-size: 80px 80px;
+}
+
+.glass-panel {
+  background-color: var(--bg-navy);
+  border: 1px solid var(--border-subtle);
+  box-shadow: inset 0 1px 0 var(--specular-top);
+}
+
+.glass-card-specular {
+  background-color: var(--bg-navy);
+  border: 1px solid var(--border-subtle);
+  box-shadow:
+    inset 0 1px 0 var(--specular-top),
+    var(--shadow-card);
+}
+
+.cmd-badge {
+  background: var(--glass-fill);
+  border: 1px solid var(--border-subtle);
+}
+
+.btn-action {
+  background-color: var(--cta-bg);
+  color: var(--cta-ink);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 8px 24px -10px rgba(56, 189, 248, 0.35);
+}
+
+.btn-action:hover {
+  background-color: var(--cta-bg-hover);
+}
+
+.comparison-card-positive {
+  background: linear-gradient(180deg, rgba(20, 184, 166, 0.08) 0%, var(--bg-navy) 100%);
+  border: 1px solid rgba(20, 184, 166, 0.28);
+  box-shadow: inset 0 1px 0 rgba(94, 234, 212, 0.16), var(--shadow-card);
+}
+
+.comparison-card-negative {
+  background: linear-gradient(180deg, rgba(244, 63, 94, 0.08) 0%, var(--bg-navy) 100%);
+  border: 1px solid rgba(244, 63, 94, 0.26);
+  box-shadow: inset 0 1px 0 rgba(253, 164, 175, 0.14), var(--shadow-card);
+}
+
+.founding-gold-card {
+  background: linear-gradient(180deg, rgba(20, 29, 54, 0.96) 0%, rgba(10, 17, 36, 0.99) 100%);
+  border: 1px solid rgba(243, 217, 139, 0.38);
+  box-shadow: inset 0 1px 0 rgba(243, 217, 139, 0.26), 0 24px 60px rgba(2, 6, 23, 0.7);
+}
+
+.bg-brand-gradient {
+  background: var(--brand-gradient);
+}
+
+.bg-mot7km-gradient {
+  background: var(--brand-gradient);
+}
+
+.bg-primary-gradient {
+  background: var(--brand-gradient);
+}
+
+.bg-accent-gradient {
+  background: linear-gradient(135deg, var(--growth-teal), var(--mot7km-glow));
+}
+
+.glow-primary {
+  box-shadow: 0 0 48px -12px rgba(24, 138, 194, 0.28);
+}
+
+/* =========================================================
+   Animations & Scroll Helpers
+   ========================================================= */
+
 @keyframes shimmer {
   0% { transform: translateX(-100%); }
   100% { transform: translateX(100%); }
@@ -281,15 +637,6 @@ body {
 
 .animate-shimmer {
   animation: shimmer 2.5s infinite;
-}
-
-@keyframes pulse-slow {
-  0%, 100% { opacity: 0.4; transform: scale(1); }
-  50% { opacity: 0.8; transform: scale(1.05); }
-}
-
-.animate-pulse-slow {
-  animation: pulse-slow 6s ease-in-out infinite;
 }
 
 @keyframes marquee {
@@ -301,23 +648,62 @@ body {
   animation: marquee 32s linear infinite;
 }
 
-/* Hide scrollbar for horizontal scroll containers */
 .hide-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
 .hide-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
 
-/* Safe area padding for notched phones */
 .safe-padding {
   padding-left: env(safe-area-inset-left);
   padding-right: env(safe-area-inset-right);
 }
 
-/* Horizontal scroll fade hint mask */
 .scroll-fade-mask {
   -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
   mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+/* Custom ROI Slider Thumb */
+.roi-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 2.5px solid #38bdf8;
+  box-shadow: 0 0 16px rgba(56, 189, 248, 0.7);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.roi-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+.roi-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 2.5px solid #38bdf8;
+  box-shadow: 0 0 16px rgba(56, 189, 248, 0.7);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

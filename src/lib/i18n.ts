@@ -7,11 +7,12 @@ i18n
   .use(initReactI18next)
   .init({
     resources: {
-      en: { translation: en },
       ar: { translation: ar },
+      en: { translation: en },
     },
-    fallbackLng: 'en',
-    debug: process.env.NODE_ENV === 'development',
+    lng: 'ar',
+    fallbackLng: 'ar',
+    debug: false,
     interpolation: { escapeValue: false },
   });
 

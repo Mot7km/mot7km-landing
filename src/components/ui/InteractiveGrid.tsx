@@ -18,7 +18,17 @@ interface GridBeam {
   alpha: number;
 }
 
-export default function InteractiveGrid() {
+interface InteractiveGridProps {
+  cellSize?: number;
+  maskBottomFade?: boolean;
+  forceDark?: boolean;
+}
+
+export default function InteractiveGrid({
+  cellSize = 56,
+  maskBottomFade = true,
+  forceDark = true,
+}: InteractiveGridProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -31,7 +41,6 @@ export default function InteractiveGrid() {
       "(prefers-reduced-motion: reduce)"
     ).matches;
 
-    const cellSize = 56;
     let width = 0;
     let height = 0;
     let dpr = 1;
@@ -121,7 +130,8 @@ export default function InteractiveGrid() {
         current.y += (target.y - current.y) * 0.14;
       }
 
-      const isDark = document.documentElement.classList.contains("dark");
+      const isDark =
+        forceDark || document.documentElement.classList.contains("dark");
       const cols = Math.ceil(width / cellSize) + 1;
       const rows = Math.ceil(height / cellSize) + 1;
       const accentRGB = isDark ? "56, 189, 248" : "22, 131, 199";
@@ -306,19 +316,23 @@ export default function InteractiveGrid() {
       window.removeEventListener("pointermove", handlePointerMove);
       window.removeEventListener("pointerdown", handlePointerDown);
     };
-  }, []);
+  }, [cellSize, forceDark]);
 
   return (
     <canvas
       ref={canvasRef}
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 z-0"
-      style={{
-        maskImage:
-          "linear-gradient(to bottom, #000 0%, #000 82%, transparent 100%)",
-        WebkitMaskImage:
-          "linear-gradient(to bottom, #000 0%, #000 82%, transparent 100%)",
-      }}
+      style={
+        maskBottomFade
+          ? {
+              maskImage:
+                "linear-gradient(to bottom, #000 0%, #000 82%, transparent 100%)",
+              WebkitMaskImage:
+                "linear-gradient(to bottom, #000 0%, #000 82%, transparent 100%)",
+            }
+          : undefined
+      }
     />
   );
 }

@@ -1,155 +1,327 @@
 "use client";
 
-import { useTranslation } from "react-i18next";
+import { useState, useCallback, type FormEvent } from "react";
 import { motion } from "framer-motion";
-import { Mail, Phone, MapPin, Clock, MessageSquare, ShieldCheck } from "lucide-react";
-import PageHero from "@/components/ui/PageHero";
-import ContactForm from "@/components/ui/ContactForm";
+import { useTranslation } from "react-i18next";
+import {
+  MessageCircle,
+  Clock,
+  ShieldCheck,
+  Copy,
+  Check,
+  ArrowRight,
+  Globe,
+} from "lucide-react";
+import FAQ from "@/components/sections/FAQ";
 import Footer from "@/components/layout/Footer";
+import SpotlightCard from "@/components/ui/SpotlightCard";
+import LtrNumber from "@/components/ui/LtrNumber";
+import { BRAND, buildWhatsAppUrl } from "@/lib/constants";
+import { getActiveRefCode } from "@/lib/attribution";
+
+const EASE_OUT_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 export default function ContactPage() {
-  const { t, i18n } = useTranslation();
-  const isRtl = i18n.language === "ar";
+  const { i18n } = useTranslation();
+  const isRtl = !i18n.language?.startsWith("en");
 
-  const contactInfo = [
-    {
-      icon: Mail,
-      title: isRtl ? "البريد الإلكتروني" : "Email Us",
-      value: "support@mot7km.store",
-      sub: isRtl ? "رد سريع خلال 4 ساعات" : "Average response in 4 hrs",
-      href: "mailto:support@mot7km.store",
-    },
-    {
-      icon: Phone,
-      title: isRtl ? "المبيعات والدعم" : "Phone & WhatsApp",
-      value: "+966 50 123 4567",
-      sub: isRtl ? "الأحد - الخميس (9am - 9pm)" : "Sun - Thu (9am - 9pm)",
-      href: "tel:+966501234567",
-    },
-    {
-      icon: MapPin,
-      title: isRtl ? "المقر الرئيسي" : "Head Office",
-      value: isRtl ? "الرياض، المملكة العربية السعودية" : "Riyadh, Saudi Arabia",
-      sub: isRtl ? "طريق الملك فهد، برج الأعمال" : "King Fahd Road, Business Tower",
-      href: "#",
-    },
-  ];
+  const [name, setName] = useState("");
+  const [venue, setVenue] = useState("");
+  const [message, setMessage] = useState("");
+  const [copiedInstaPay, setCopiedInstaPay] = useState(false);
 
-  const faqs = [
-    {
-      q: isRtl ? "كم من الوقت يستغرق تركيب وتشغيل النظام في المطعم؟" : "How long does setup & installation take?",
-      a: isRtl ? "يستغرق الإعداد والتطبيق الفعلي في مطعمك أقل من 5 دقائق، ويمكن الاستمرار فوراً في الكاشير والمنيو." : "Complete setup takes under 5 minutes. You can start cashiering right away.",
+  const handleCopyInstaPay = useCallback(async () => {
+    try {
+      await navigator.clipboard.writeText(BRAND.instapayNumber);
+      setCopiedInstaPay(true);
+      window.setTimeout(() => setCopiedInstaPay(false), 2000);
+    } catch {
+      // Ignore clipboard failures
+    }
+  }, []);
+
+  const handleSubmit = useCallback(
+    (e: FormEvent) => {
+      e.preventDefault();
+      const text = isRtl
+        ? `أهلاً متحكم، أنا ${name.trim()}${
+            venue.trim() ? ` من ${venue.trim()}` : ""
+          } — ${message.trim()}`
+        : `Hello Mot7km, I'm ${name.trim()}${
+            venue.trim() ? ` from ${venue.trim()}` : ""
+          } — ${message.trim()}`;
+      window.open(
+        buildWhatsAppUrl(text, getActiveRefCode()),
+        "_blank",
+        "noopener,noreferrer"
+      );
     },
-    {
-      q: isRtl ? "هل يحتاج النظام أجهزة كاشير خاصة أم يعمل على أجهزتي؟" : "Does Mot7km work on existing hardware?",
-      a: isRtl ? "يعمل على أي جهاز (آيباد، أندرويد، ويندوز، طابعات حرارية) بدون الحاجة لشراء أجهزة مكلفة." : "Yes! It runs on iPad, Android, Windows, and standard thermal printers.",
-    },
-    {
-      q: isRtl ? "ماذا يحدث عند انقطاع إنترنت المطعم؟" : "What happens if internet goes down?",
-      a: isRtl ? "النظام يعمل 100% بدون إنترنت (Offline-First) ويستمر بتسجيل الفواتير والطباعة ثم يزامن تلقائياً." : "100% Offline-First engine ensures uninterrupted orders and thermal printing.",
-    },
-  ];
+    [name, venue, message, isRtl]
+  );
 
   return (
-    <main className="min-h-screen bg-background text-text-primary overflow-hidden flex flex-col relative">
-      {/* Background Lighting Halos */}
-      <div className="absolute top-0 inset-x-0 h-screen bg-[radial-gradient(ellipse_at_top_center,rgba(var(--primary-rgb),0.12),transparent_75%)] pointer-events-none -z-10" />
-      <div className="absolute top-[20%] -left-64 w-[500px] h-[500px] bg-primary/20 rounded-full blur-[140px] opacity-40 pointer-events-none -z-10 animate-pulse" />
-      <div className="absolute top-[30%] -right-64 w-[500px] h-[500px] bg-accent/20 rounded-full blur-[140px] opacity-30 pointer-events-none -z-10 animate-pulse animation-delay-2000" />
+    <main
+      dir={isRtl ? "rtl" : "ltr"}
+      className="min-h-screen bg-transparent text-text-primary flex flex-col"
+    >
+      <section className="relative pt-14 sm:pt-20 pb-20 sm:pb-24">
+        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+          {/* Header */}
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, ease: EASE_OUT_EXPO }}
+            className="text-center max-w-3xl mx-auto mb-12"
+          >
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.035] border border-white/[0.10] mb-4">
+              <MessageCircle
+                size={13}
+                className="text-[var(--mot7km-glow)] shrink-0"
+                aria-hidden="true"
+              />
+              <span className="eyebrow-latin text-[11px] font-semibold text-[var(--text-secondary)]">
+                {isRtl ? "تواصل معنا" : "CONTACT MOT7KM"}
+              </span>
+            </div>
 
-      {/* Hero Header */}
-      <PageHero
-        badge={isRtl ? "تواصل معنا" : "Contact Us"}
-        title={isRtl ? "نحن هنا لمساعدتك في نمو" : "We are here to help grow your"}
-        gradientTitle={isRtl ? "مشروعك التجاري" : "Business"}
-        description={
-          isRtl
-            ? "هل لديك استفسار عن النظام، الأسعار، أو ترغب في دعم فني؟ فريق متحكم متواجد 24/7 لمساعدتك."
-            : "Have a question about Mot7km POS, pricing, or need technical support? Our team is available 24/7."
-        }
-      />
+            <h1
+              className={`font-display font-extrabold text-[clamp(1.85rem,3.4vw,2.85rem)] heading-metallic mb-4 ${
+                isRtl
+                  ? "leading-[1.24] tracking-normal"
+                  : "leading-[1.1] tracking-[-0.025em]"
+              }`}
+            >
+              {isRtl ? (
+                <>
+                  فريق متحكم معاك{" "}
+                  <span className="text-accent-sky">في كل خطوة</span>
+                </>
+              ) : (
+                <>
+                  Direct support for{" "}
+                  <span className="text-accent-sky">your venue</span>
+                </>
+              )}
+            </h1>
 
-      <div className="flex-1 pb-24 px-4 sm:px-6 md:px-8 max-w-[1400px] mx-auto w-full z-10">
-        
-        {/* Contact Info Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
-          {contactInfo.map((info, i) => {
-            const Icon = info.icon;
-            return (
-              <motion.a
-                key={i}
-                href={info.href}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: i * 0.1 }}
-                className="p-8 rounded-3xl bg-white/80 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/10 shadow-lg hover:border-primary/40 hover:-translate-y-1 transition-all group"
+            <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-[1.7] max-w-[54ch] mx-auto">
+              {isRtl
+                ? "سواء عايز تجهّز منيو مطعمك بالـ AI، عندك أكتر من فرعين، أو محتاج تفعيل InstaPay — بنرد عليك مباشرةً على واتساب."
+                : "Whether you need free AI menu setup, 3+ branches pricing, or InstaPay activation — reach our team directly on WhatsApp."}
+            </p>
+          </motion.div>
+
+          {/* 3 Real Egypt Contact Channels */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-12">
+            <SpotlightCard
+              variant="sky"
+              radiusClass="rounded-[22px]"
+              innerRadiusClass="rounded-[20.5px]"
+              innerClassName="p-6 flex flex-col justify-between gap-4"
+            >
+              <div className="relative z-10">
+                <span className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-[var(--whatsapp-green)]/15 border border-[var(--whatsapp-green)]/35 text-[var(--color-whatsapp)] mb-4">
+                  <MessageCircle size={18} aria-hidden="true" />
+                </span>
+                <h2 className="font-display font-bold text-base text-white mb-1">
+                  {isRtl ? "المبيعات والتجهيز (واتساب)" : "Sales & Onboarding"}
+                </h2>
+                <LtrNumber className="text-base font-bold text-[var(--sky-soft)] block mb-1">
+                  {BRAND.whatsappDisplay}
+                </LtrNumber>
+                <p className="text-xs text-[var(--text-muted)]">
+                  {isRtl
+                    ? "تجهيز المنيو مجاناً والرد السريع يومياً"
+                    : "Free menu setup & fast daily support"}
+                </p>
+              </div>
+              <a
+                href={buildWhatsAppUrl(
+                  isRtl
+                    ? "أهلاً متحكم، عايز أتواصل مع الفريق"
+                    : "Hello Mot7km, I'd like to connect with the team",
+                  getActiveRefCode()
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="relative z-10 inline-flex items-center gap-1.5 text-xs font-bold text-[var(--color-whatsapp)] hover:underline"
               >
-                <div className="w-12 h-12 rounded-2xl bg-primary/10 text-primary flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
-                  <Icon size={24} />
+                <span>{isRtl ? "افتح محادثة واتساب" : "Open WhatsApp Chat"}</span>
+                <ArrowRight size={13} className="rtl:rotate-180" aria-hidden="true" />
+              </a>
+            </SpotlightCard>
+
+            <SpotlightCard
+              variant="default"
+              radiusClass="rounded-[22px]"
+              innerRadiusClass="rounded-[21px]"
+              innerClassName="p-6 flex flex-col justify-between gap-4"
+            >
+              <div className="relative z-10">
+                <span className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-[var(--brand-ocean)]/22 border border-[#38BDF8]/35 text-[var(--sky-soft)] mb-4">
+                  <ShieldCheck size={18} aria-hidden="true" />
+                </span>
+                <h2 className="font-display font-bold text-base text-white mb-1">
+                  {isRtl ? "الاشتراكات وتفعيل InstaPay" : "InstaPay Billing"}
+                </h2>
+                <LtrNumber className="text-base font-bold text-white block mb-1">
+                  {BRAND.instapayNumber}
+                </LtrNumber>
+                <p className="text-xs text-[var(--text-muted)]">
+                  {isRtl
+                    ? "تفعيل يدوي سريع خلال 15–30 دقيقة"
+                    : "Fast manual activation in 15–30 min"}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={handleCopyInstaPay}
+                className="relative z-10 inline-flex items-center gap-1.5 text-xs font-bold text-[var(--sky-soft)] hover:text-white cursor-pointer self-start"
+              >
+                {copiedInstaPay ? (
+                  <>
+                    <Check size={13} className="text-[var(--teal-soft)]" />
+                    <span className="text-[var(--teal-soft)]">
+                      {isRtl ? "تم نسخ رقم InstaPay" : "InstaPay number copied"}
+                    </span>
+                  </>
+                ) : (
+                  <>
+                    <Copy size={13} />
+                    <span>{isRtl ? "نسخ رقم InstaPay" : "Copy InstaPay number"}</span>
+                  </>
+                )}
+              </button>
+            </SpotlightCard>
+
+            <SpotlightCard
+              variant="default"
+              radiusClass="rounded-[22px]"
+              innerRadiusClass="rounded-[21px]"
+              innerClassName="p-6 flex flex-col justify-between gap-4"
+            >
+              <div className="relative z-10">
+                <span className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-white/[0.06] border border-white/[0.12] text-[var(--sky-soft)] mb-4">
+                  <Globe size={18} aria-hidden="true" />
+                </span>
+                <h2 className="font-display font-bold text-base text-white mb-1">
+                  {isRtl ? "السوق والتغطية" : "Market & Hours"}
+                </h2>
+                <div className="text-sm font-bold text-white mb-1">
+                  {isRtl ? "مصر — كل المحافظات" : "Egypt — Nationwide"}
                 </div>
-                <h3 className="text-lg font-black text-slate-900 dark:text-white mb-1">
-                  {info.title}
-                </h3>
-                <p className="text-base font-extrabold text-primary mb-2">
-                  {info.value}
+                <p className="text-xs text-[var(--text-muted)] inline-flex items-center gap-1.5">
+                  <Clock size={12} aria-hidden="true" />
+                  <span>
+                    {isRtl ? "دعم يومي بتوقيت القاهرة" : "Daily support (Cairo time)"}
+                  </span>
                 </p>
-                <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">
-                  {info.sub}
-                </p>
-              </motion.a>
-            );
-          })}
-        </div>
-
-        {/* Split Section: Contact Form + Quick FAQs */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start mb-24">
-          
-          <div className="lg:col-span-6">
-            <div className="mb-6">
-              <span className="text-xs font-black uppercase tracking-wider text-primary block mb-2">
-                {isRtl ? "راسلنا مباشرة" : "Send a Message"}
-              </span>
-              <h3 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">
-                {isRtl ? "أرسل رسالتك وسنرد فوراً" : "Get in Touch With Our Team"}
-              </h3>
-            </div>
-            <ContactForm type="contact" />
+              </div>
+              <LtrNumber className="relative z-10 text-xs font-semibold text-[var(--text-secondary)]">
+                {BRAND.handle} • mot7km.store
+              </LtrNumber>
+            </SpotlightCard>
           </div>
 
-          <div className="lg:col-span-6 space-y-6">
-            <div className="mb-6">
-              <span className="text-xs font-black uppercase tracking-wider text-primary block mb-2">
-                {isRtl ? "إجابات سريعة" : "Quick Answers"}
-              </span>
-              <h3 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">
-                {isRtl ? "الأسئلة الأكثر شيوعاً" : "Frequently Asked Questions"}
-              </h3>
-            </div>
+          {/* Direct Message Composer -> Opens WhatsApp cleanly */}
+          <SpotlightCard
+            variant="sky"
+            radiusClass="rounded-[26px]"
+            innerRadiusClass="rounded-[24.5px]"
+            topGlowGradient="radial-gradient(ellipse 68% 45% at 50% -8%, rgba(24, 138, 194, 0.16) 0%, transparent 74%)"
+            innerClassName="p-6 sm:p-9"
+          >
+            <form
+              onSubmit={handleSubmit}
+              className="max-w-2xl mx-auto space-y-5 relative z-10"
+            >
+              <div className="text-center mb-2">
+                <h2 className="font-display font-extrabold text-xl sm:text-2xl text-white mb-1.5">
+                  {isRtl ? "ابعت رسالتك مباشرة" : "Send us a direct message"}
+                </h2>
+                <p className="text-xs sm:text-sm text-[var(--text-muted)]">
+                  {isRtl
+                    ? "هنفتحلك رسالتك جاهزة على واتساب عشان نرد عليك في أسرع وقت."
+                    : "Your inquiry opens prefilled in WhatsApp for the fastest human reply."}
+                </p>
+              </div>
 
-            {faqs.map((faq, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, x: 20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-                className="p-6 rounded-3xl bg-white/80 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/10 shadow-sm"
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label
+                    htmlFor="contact-name"
+                    className="block text-xs font-bold text-[var(--text-secondary)] mb-2"
+                  >
+                    {isRtl ? "اسمك" : "Your Name"}
+                  </label>
+                  <input
+                    id="contact-name"
+                    type="text"
+                    required
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    placeholder={isRtl ? "مثال: أحمد" : "e.g., Ahmed"}
+                    className="w-full h-11 px-4 rounded-xl bg-[#040813]/85 border border-white/[0.14] text-sm text-white placeholder:text-[var(--text-subtle)] focus:outline-none focus:ring-2 focus:ring-[var(--mot7km-glow)]"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="contact-venue"
+                    className="block text-xs font-bold text-[var(--text-secondary)] mb-2"
+                  >
+                    {isRtl ? "اسم المطعم / الكافيه (اختياري)" : "Venue Name (Optional)"}
+                  </label>
+                  <input
+                    id="contact-venue"
+                    type="text"
+                    value={venue}
+                    onChange={(e) => setVenue(e.target.value)}
+                    placeholder={isRtl ? "مثال: روستري كافيه" : "e.g., Roastery Cafe"}
+                    className="w-full h-11 px-4 rounded-xl bg-[#040813]/85 border border-white/[0.14] text-sm text-white placeholder:text-[var(--text-subtle)] focus:outline-none focus:ring-2 focus:ring-[var(--mot7km-glow)]"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label
+                  htmlFor="contact-msg"
+                  className="block text-xs font-bold text-[var(--text-secondary)] mb-2"
+                >
+                  {isRtl ? "رسالتك أو استفسارك" : "Your Message"}
+                </label>
+                <textarea
+                  id="contact-msg"
+                  rows={4}
+                  required
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
+                  placeholder={
+                    isRtl
+                      ? "اكتب استفسارك عن الباقات أو الفروع أو التجهيز..."
+                      : "Tell us about your venue, branches, or question..."
+                  }
+                  className="w-full p-4 rounded-xl bg-[#040813]/85 border border-white/[0.14] text-sm text-white placeholder:text-[var(--text-subtle)] focus:outline-none focus:ring-2 focus:ring-[var(--mot7km-glow)] resize-none"
+                />
+              </div>
+
+              <button
+                type="submit"
+                className="w-full min-h-[48px] px-6 rounded-xl btn-primary font-display font-bold text-sm inline-flex items-center justify-center gap-2 cursor-pointer"
               >
-                <h4 className="text-base font-black text-slate-900 dark:text-white mb-2 flex items-center gap-2">
-                  <MessageSquare size={16} className="text-primary shrink-0" />
-                  <span>{faq.q}</span>
-                </h4>
-                <p className="text-sm text-slate-600 dark:text-slate-300 font-medium leading-relaxed">
-                  {faq.a}
-                </p>
-              </motion.div>
-            ))}
-          </div>
-
+                <MessageCircle size={16} aria-hidden="true" />
+                <span>
+                  {isRtl ? "إرسال عبر واتساب" : "Send via WhatsApp"}
+                </span>
+                <ArrowRight size={15} className="rtl:rotate-180" aria-hidden="true" />
+              </button>
+            </form>
+          </SpotlightCard>
         </div>
+      </section>
 
-      </div>
-
+      <div className="divider-hairline" />
+      <FAQ />
       <Footer />
     </main>
   );

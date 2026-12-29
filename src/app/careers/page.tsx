@@ -60,7 +60,7 @@ export default function CareersPage() {
   ];
 
   return (
-    <main className="min-h-screen bg-background text-text-primary overflow-hidden flex flex-col relative">
+    <main className="min-h-screen bg-transparent text-text-primary overflow-hidden flex flex-col relative">
       {/* Background Lighting Halos */}
       <div className="absolute top-0 inset-x-0 h-screen bg-[radial-gradient(ellipse_at_top_center,rgba(var(--primary-rgb),0.12),transparent_75%)] pointer-events-none -z-10" />
       <div className="absolute top-[20%] -left-64 w-[500px] h-[500px] bg-primary/20 rounded-full blur-[140px] opacity-40 pointer-events-none -z-10 animate-pulse" />

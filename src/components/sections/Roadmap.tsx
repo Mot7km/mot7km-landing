@@ -10,7 +10,7 @@ export default function Roadmap() {
   const phases = getRoadmapPhases(t);
 
   return (
-    <section id="roadmap" className="py-16 sm:py-24 md:py-32 bg-background relative overflow-hidden">
+    <section id="roadmap" className="py-16 sm:py-24 md:py-32 bg-transparent relative overflow-hidden">
       {/* Background Glow */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-3xl h-[600px] bg-gradient-to-b from-primary/10 via-transparent to-transparent blur-[100px] pointer-events-none" />
 

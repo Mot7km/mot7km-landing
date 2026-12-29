@@ -1,212 +1,293 @@
 "use client";
 
-import { useTranslation } from "react-i18next";
+import { useState, useCallback, type FormEvent } from "react";
 import { motion } from "framer-motion";
-import { 
-  Play, 
-  CheckCircle2, 
-  Sparkles, 
-  Clock, 
-  ShieldCheck, 
-  Users, 
-  Zap,
-  Star,
-  ArrowRight
+import { useTranslation } from "react-i18next";
+import {
+  MessageCircle,
+  Sparkles,
+  Check,
+  ArrowRight,
+  Store,
+  Clock,
+  ShieldCheck,
 } from "lucide-react";
-import PageHero from "@/components/ui/PageHero";
-import ContactForm from "@/components/ui/ContactForm";
+import TemplatesShowcase from "@/components/sections/TemplatesShowcase";
 import Footer from "@/components/layout/Footer";
+import SpotlightCard from "@/components/ui/SpotlightCard";
+import { buildWhatsAppUrl } from "@/lib/constants";
+import { getActiveRefCode } from "@/lib/attribution";
+
+const EASE_OUT_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
+
+const VENUE_TYPES = [
+  { id: "cafe", ar: "كافيه / قهوة مختصة", en: "Specialty Cafe" },
+  { id: "restaurant", ar: "مطعم / جريل", en: "Restaurant / Grill" },
+  { id: "qsr", ar: "برجر / وجبات سريعة", en: "Burger / QSR" },
+  { id: "bakery", ar: "مخبز / حلويات", en: "Bakery & Pastry" },
+  { id: "juice", ar: "عصائر / هيلثي", en: "Juice & Healthy" },
+] as const;
 
 export default function DemoPage() {
-  const { t, i18n } = useTranslation();
-  const isRtl = i18n.language === "ar";
+  const { i18n } = useTranslation();
+  const isRtl = !i18n.language?.startsWith("en");
 
-  const benefits = [
+  const [venueName, setVenueName] = useState("");
+  const [venueType, setVenueType] = useState<string>("cafe");
+  const [branches, setBranches] = useState("1");
+
+  const handleRequestPreview = useCallback(
+    (e: FormEvent) => {
+      e.preventDefault();
+      const selectedVenue =
+        VENUE_TYPES.find((v) => v.id === venueType) ?? VENUE_TYPES[0];
+      const cleanName = venueName.trim();
+      const msg = isRtl
+        ? `أهلاً متحكم، عايز أجهّز معاينة حيّة مجانية لمنيو مطعمي${
+            cleanName ? ` (${cleanName})` : ""
+          } — النشاط: ${selectedVenue.ar} — عدد الفروع: ${branches}`
+        : `Hello Mot7km, I want a free live menu preview${
+            cleanName ? ` for ${cleanName}` : ""
+          } — Category: ${selectedVenue.en} — Branches: ${branches}`;
+
+      const url = buildWhatsAppUrl(msg, getActiveRefCode());
+      window.open(url, "_blank", "noopener,noreferrer");
+    },
+    [venueName, venueType, branches, isRtl]
+  );
+
+  const guarantees = [
+    {
+      icon: Sparkles,
+      titleAr: "تجهيز مجاني بالـ AI",
+      titleEn: "Free AI Menu Import",
+      descAr: "ابعت صور المنيو الورقي ونجهّز لك معاينة حيّة بألوان اللوجو.",
+      descEn: "Send photos of your menu and get a branded live preview.",
+    },
     {
       icon: Clock,
-      title: isRtl ? "عرض حي سريع خلال 20 دقيقة" : "20-Min Personalized Demo",
-      desc: isRtl ? "نستعرض معك الخصائص المطلوبة لنشاطك تحديداً بدون ضياع وقت" : "Tailored to your specific business requirements with zero fluff",
+      titleAr: "معاينة خلال نفس اليوم",
+      titleEn: "Same-Day Live Preview",
+      descAr: "بتستلم رابط منيو مكانك خلال 15–30 دقيقة في أوقات العمل.",
+      descEn: "Receive your live storefront link in 15–30 min during work hours.",
     },
     {
       icon: ShieldCheck,
-      title: isRtl ? "تجربة مجانية كاملة 14 يوماً" : "14-Day Free Risk-Free Trial",
-      desc: isRtl ? "بدون استخدام بطاقة ائتمان، إعداد فوري وتفعيل مجاني" : "No credit card required, instant setup and free onboarding",
+      titleAr: "14 يوم تجربة بدون بطاقة",
+      titleEn: "14-Day Card-Free Trial",
+      descAr: "جرّب باقة Pro Brand بالكامل قبل أي التزام أو اشتراك.",
+      descEn: "Test full Pro Brand features with zero upfront commitment.",
     },
-    {
-      icon: Zap,
-      title: isRtl ? "استشارات تحسين المبيعات" : "Revenue Optimization Advice",
-      desc: isRtl ? "نصائح من خبراء التشغيل لزيادة سرعة الكاشير وتقليل الهدر" : "Operational insights to boost checkout speed and cut food waste",
-    },
-  ];
-
-  const steps = [
-    {
-      step: "01",
-      title: isRtl ? "احجز موعدك" : "Book Your Slot",
-      desc: isRtl ? "قم بتعبئة النموذج وحدد الوقت الناسب لك" : "Fill the form and choose your convenient time",
-    },
-    {
-      step: "02",
-      title: isRtl ? "عرض حي تفاعلي" : "Interactive Live Demo",
-      desc: isRtl ? "يقوم أحد خبراء النظام بشرح كافة الشاشات مباشرة" : "Our product specialist presents live system workflows",
-    },
-    {
-      step: "03",
-      title: isRtl ? "ابدأ التجربة المجانية" : "Start Free Trial",
-      desc: isRtl ? "استلم بيانات حسابك وابدأ العمل فوراً" : "Get your account credentials and launch immediately",
-    },
-  ];
+  ] as const;
 
   return (
-    <main className="min-h-screen bg-background text-text-primary overflow-hidden flex flex-col relative">
-      {/* Background Lighting Halos */}
-      <div className="absolute top-0 inset-x-0 h-screen bg-[radial-gradient(ellipse_at_top_center,rgba(var(--primary-rgb),0.12),transparent_75%)] pointer-events-none -z-10" />
-      <div className="absolute top-[20%] -left-64 w-[500px] h-[500px] bg-primary/20 rounded-full blur-[140px] opacity-40 pointer-events-none -z-10 animate-pulse" />
-      <div className="absolute top-[30%] -right-64 w-[500px] h-[500px] bg-accent/20 rounded-full blur-[140px] opacity-30 pointer-events-none -z-10 animate-pulse animation-delay-2000" />
-
-      {/* Hero Header */}
-      <PageHero
-        badge={isRtl ? "عرض حي مجاني" : "Free Live Demo"}
-        title={isRtl ? "احجز عرضاً تبيينياً لمشروعك مع" : "Schedule a Live Personalized Demo for"}
-        gradientTitle={isRtl ? "خبراء متحكم" : "Mot7km POS"}
-        description={
-          isRtl
-            ? "شاهد كيف يساعد نظام متحكم السحابي أكثر من 1,200 مطعم وكافيه على مضاعفة سرعة الخدمة وتقليل الهدر وتتبع الأرباح لحظة بلحظة."
-            : "See how Mot7km cloud POS helps 1,200+ outlets accelerate checkout speed, reduce waste, and audit live sales."
-        }
-      />
-
-      <div className="flex-1 pb-24 px-4 sm:px-6 md:px-8 max-w-[1400px] mx-auto w-full z-10">
-        
-        {/* Split Grid: Video Preview & Benefits (Left) vs Demo Form (Right) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start mb-24">
-          
-          {/* Left Column: Interactive Video Showcase + Benefits */}
-          <div className="lg:col-span-6 space-y-8">
-            
-            {/* Interactive Demo Video Placeholder Card */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              className="relative aspect-video rounded-3xl overflow-hidden border border-slate-200/90 dark:border-white/15 shadow-2xl bg-slate-900 group cursor-pointer"
-            >
-              <img
-                src="/mockups/web_dashboard.png"
-                alt="Mot7km System Demo Preview"
-                className="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-700"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent" />
-
-              <div className="absolute inset-0 flex flex-col items-center justify-center text-white p-6">
-                <motion.div
-                  whileHover={{ scale: 1.1 }}
-                  whileTap={{ scale: 0.95 }}
-                  className="w-20 h-20 rounded-full bg-primary text-white flex items-center justify-center shadow-[0_0_40px_rgba(22,131,199,0.7)] border-2 border-white/30 mb-4"
-                >
-                  <Play size={32} className="ml-1 rtl:mr-1 fill-white" />
-                </motion.div>
-                <span className="text-sm font-black tracking-wider uppercase bg-black/60 px-4 py-1.5 rounded-full border border-white/20 backdrop-blur-md">
-                  {isRtl ? "معاينة سريعة للنظام (1:30 دقيقة)" : "Quick System Walkthrough (1:30 min)"}
-                </span>
-              </div>
-            </motion.div>
-
-            {/* Benefits List */}
-            <div className="space-y-4 pt-2">
-              <h3 className="text-xl font-black text-slate-900 dark:text-white mb-6">
-                {isRtl ? "ماذا ستحصل عليه في الجلسة التجريبية؟" : "What Will You Get in Your Session?"}
-              </h3>
-              
-              {benefits.map((b, i) => {
-                const Icon = b.icon;
-                return (
-                  <motion.div
-                    key={i}
-                    initial={{ opacity: 0, x: -20 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: i * 0.1 }}
-                    className="flex items-start gap-4 p-4 rounded-2xl bg-white/80 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/10 shadow-sm"
-                  >
-                    <div className="p-3 rounded-xl bg-primary/10 text-primary border border-primary/20 shrink-0">
-                      <Icon size={20} />
-                    </div>
-                    <div>
-                      <h4 className="text-base font-black text-slate-900 dark:text-white mb-1">
-                        {b.title}
-                      </h4>
-                      <p className="text-sm text-slate-600 dark:text-slate-300 font-medium leading-relaxed">
-                        {b.desc}
-                      </p>
-                    </div>
-                  </motion.div>
-                );
-              })}
-            </div>
-
-          </div>
-
-          {/* Right Column: High-converting Demo Form */}
-          <div className="lg:col-span-6">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-            >
-              <div className="mb-4 text-center lg:text-start">
-                <span className="text-xs font-black uppercase tracking-wider text-primary block mb-2">
-                  {isRtl ? "احجز مقعدك الآن" : "Reserve Your Session"}
-                </span>
-                <h3 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">
-                  {isRtl ? "اطلب العرض التجريبي المباشر" : "Book Your Personal Demo"}
-                </h3>
-              </div>
-
-              <ContactForm type="demo" />
-            </motion.div>
-          </div>
-
-        </div>
-
-        {/* 3 Simple Steps Section */}
-        <div className="py-16 border-t border-slate-200/80 dark:border-white/10 mb-20">
-          <div className="text-center max-w-2xl mx-auto mb-16">
-            <h3 className="text-2xl sm:text-4xl font-black text-slate-900 dark:text-white mb-4">
-              {isRtl ? "3 خطوات بسيطة لبداية التحول الرقمي" : "3 Easy Steps to Digital Transformation"}
-            </h3>
-            <p className="text-slate-600 dark:text-slate-300 font-medium text-base">
-              {isRtl ? "من طلب العرض وحتى تفعيل الكاشير في مطعمك بنفس اليوم" : "From requesting a demo to running your live cashier in 1 day"}
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {steps.map((s, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.15 }}
-                className="relative p-8 rounded-3xl bg-white/80 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/10 shadow-lg flex flex-col justify-between"
-              >
-                <div>
-                  <span className="text-4xl font-black text-primary/30 dark:text-primary/40 block mb-4">
-                    {s.step}
-                  </span>
-                  <h4 className="text-xl font-black text-slate-900 dark:text-white mb-2">
-                    {s.title}
-                  </h4>
-                  <p className="text-slate-600 dark:text-slate-300 text-sm font-medium leading-relaxed">
-                    {s.desc}
-                  </p>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-
+    <main className="min-h-screen bg-transparent text-text-primary flex flex-col">
+      {/* Live Interactive Templates & Scannable QR Stage */}
+      <div className="pt-4">
+        <TemplatesShowcase />
       </div>
+
+      {/* Custom Done-For-You Preview Request Section */}
+      <section
+        dir={isRtl ? "rtl" : "ltr"}
+        className="relative py-20 sm:py-24 bg-transparent overflow-x-clip"
+      >
+        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+            {/* Start: Copy & Guarantees */}
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.45, ease: EASE_OUT_EXPO }}
+              className="lg:col-span-5 space-y-6"
+            >
+              <div>
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.035] border border-white/[0.10] mb-4">
+                  <Store
+                    size={13}
+                    className="text-[var(--mot7km-glow)] shrink-0"
+                    aria-hidden="true"
+                  />
+                  <span className="eyebrow-latin text-[11px] font-semibold text-[var(--text-secondary)]">
+                    {isRtl ? "معاينة خاصة لمطعمك" : "CUSTOM LIVE PREVIEW"}
+                  </span>
+                </div>
+
+                <h1
+                  className={`font-display font-extrabold text-[clamp(1.65rem,3vw,2.45rem)] heading-metallic mb-3 ${
+                    isRtl
+                      ? "leading-[1.28] tracking-normal"
+                      : "leading-[1.14] tracking-[-0.025em]"
+                  }`}
+                >
+                  {isRtl ? (
+                    <>
+                      شوف منيو مطعمك الحقيقي{" "}
+                      <span className="text-accent-sky">قبل ما تشترك</span>
+                    </>
+                  ) : (
+                    <>
+                      See your real venue menu{" "}
+                      <span className="text-accent-sky">before you subscribe</span>
+                    </>
+                  )}
+                </h1>
+
+                <p className="text-sm sm:text-[15px] text-[var(--text-secondary)] leading-[1.7]">
+                  {isRtl
+                    ? "اكتب اسم مكانك واختار نوع النشاط، واضغط عشان نفتحلك واتساب ونجهّز منيو مطعمك بالكامل مجاناً."
+                    : "Enter your venue name and category to open WhatsApp and receive your custom branded preview free."}
+                </p>
+              </div>
+
+              <div className="space-y-3">
+                {guarantees.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <div
+                      key={item.titleEn}
+                      className="flex items-start gap-3.5 p-4 rounded-2xl bg-[#0A1124]/75 border border-white/[0.09]"
+                    >
+                      <span className="flex items-center justify-center w-9 h-9 rounded-xl bg-[var(--brand-ocean)]/22 border border-[#38BDF8]/35 text-[var(--sky-soft)] shrink-0">
+                        <Icon size={16} aria-hidden="true" />
+                      </span>
+                      <div>
+                        <h2 className="font-display font-bold text-sm text-white mb-0.5">
+                          {isRtl ? item.titleAr : item.titleEn}
+                        </h2>
+                        <p className="text-xs text-[var(--text-muted)] leading-relaxed">
+                          {isRtl ? item.descAr : item.descEn}
+                        </p>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </motion.div>
+
+            {/* End: Crisp Obsidian Preview Request Form */}
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.45, delay: 0.06, ease: EASE_OUT_EXPO }}
+              className="lg:col-span-7"
+            >
+              <SpotlightCard
+                variant="sky"
+                radiusClass="rounded-[24px]"
+                innerRadiusClass="rounded-[22.5px]"
+                topGlowGradient="radial-gradient(ellipse 68% 45% at 50% -8%, rgba(24, 138, 194, 0.18) 0%, transparent 74%)"
+                innerClassName="p-6 sm:p-8"
+              >
+                <form
+                  onSubmit={handleRequestPreview}
+                  className="space-y-5 relative z-10"
+                >
+                  <div>
+                    <label
+                      htmlFor="demo-venue-name"
+                      className="block text-xs font-bold text-[var(--text-secondary)] mb-2"
+                    >
+                      {isRtl ? "اسم المطعم أو الكافيه" : "Restaurant or Cafe Name"}
+                    </label>
+                    <input
+                      id="demo-venue-name"
+                      type="text"
+                      required
+                      value={venueName}
+                      onChange={(e) => setVenueName(e.target.value)}
+                      placeholder={
+                        isRtl ? "مثال: روستري كافيه" : "e.g., Roastery Cafe"
+                      }
+                      className="w-full h-12 px-4 rounded-xl bg-[#040813]/85 border border-white/[0.14] text-sm text-white placeholder:text-[var(--text-subtle)] focus:outline-none focus:ring-2 focus:ring-[var(--mot7km-glow)] focus:border-transparent transition-all"
+                    />
+                  </div>
+
+                  <div>
+                    <span className="block text-xs font-bold text-[var(--text-secondary)] mb-2.5">
+                      {isRtl ? "نوع النشاط" : "Venue Type"}
+                    </span>
+                    <div className="flex flex-wrap gap-2">
+                      {VENUE_TYPES.map((type) => {
+                        const selected = venueType === type.id;
+                        return (
+                          <button
+                            key={type.id}
+                            type="button"
+                            onClick={() => setVenueType(type.id)}
+                            className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+                              selected
+                                ? "bg-[var(--brand-ocean)]/40 border border-[#38BDF8]/55 text-white"
+                                : "bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.10] text-[var(--text-secondary)]"
+                            }`}
+                          >
+                            {selected && (
+                              <Check
+                                size={12.5}
+                                className="text-[#7DD3FC]"
+                                aria-hidden="true"
+                              />
+                            )}
+                            <span>{isRtl ? type.ar : type.en}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  <div>
+                    <span className="block text-xs font-bold text-[var(--text-secondary)] mb-2.5">
+                      {isRtl ? "عدد الفروع" : "Number of Branches"}
+                    </span>
+                    <div className="grid grid-cols-3 gap-2.5">
+                      {[
+                        { val: "1", ar: "فرع واحد", en: "1 Branch" },
+                        { val: "2", ar: "فرعين", en: "2 Branches" },
+                        { val: "3+", ar: "3 فروع فأكثر", en: "3+ Branches" },
+                      ].map((opt) => {
+                        const selected = branches === opt.val;
+                        return (
+                          <button
+                            key={opt.val}
+                            type="button"
+                            onClick={() => setBranches(opt.val)}
+                            className={`h-11 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                              selected
+                                ? "bg-[var(--brand-ocean)]/40 border border-[#38BDF8]/55 text-white"
+                                : "bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.10] text-[var(--text-secondary)]"
+                            }`}
+                          >
+                            {isRtl ? opt.ar : opt.en}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  <button
+                    type="submit"
+                    className="w-full min-h-[50px] px-6 rounded-xl btn-whatsapp-solid font-display font-bold text-sm sm:text-[15px] inline-flex items-center justify-center gap-2.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-whatsapp)]"
+                  >
+                    <MessageCircle size={17} aria-hidden="true" />
+                    <span>
+                      {isRtl
+                        ? "اطلب معاينة منيو مطعمك مجاناً على واتساب"
+                        : "Request Free Live Preview on WhatsApp"}
+                    </span>
+                    <ArrowRight
+                      size={15}
+                      className="rtl:rotate-180 shrink-0"
+                      aria-hidden="true"
+                    />
+                  </button>
+                </form>
+              </SpotlightCard>
+            </motion.div>
+          </div>
+        </div>
+      </section>
 
       <Footer />
     </main>

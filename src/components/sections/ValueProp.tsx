@@ -105,7 +105,7 @@ export default function ValueProp() {
   return (
     <section
       id="how-it-works"
-      className="py-16 sm:py-24 md:py-32 lg:py-36 bg-background relative"
+      className="py-16 sm:py-24 md:py-32 lg:py-36 bg-transparent relative"
       dir={isRtl ? "rtl" : "ltr"}
     >
       {/* Background orbs */}
