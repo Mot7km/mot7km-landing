@@ -1,12 +1,19 @@
 "use client";
 
-import { useRef, useCallback, type MouseEvent, type PointerEvent } from "react";
+import {
+  useRef,
+  useState,
+  useCallback,
+  type MouseEvent,
+  type PointerEvent,
+} from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTranslation } from "react-i18next";
 import {
   motion,
+  useInView,
   useScroll,
   useSpring,
   useTransform,
@@ -18,15 +25,52 @@ import {
   ArrowUp,
   Languages,
   MapPin,
+  Copy,
+  Check,
 } from "lucide-react";
 import { BRAND, buildWhatsAppUrl } from "@/lib/constants";
 import { getActiveRefCode } from "@/lib/attribution";
 import { useViewport } from "@/lib/responsive/useViewport";
 import LtrNumber from "@/components/ui/LtrNumber";
-import SpotlightCard from "@/components/ui/SpotlightCard";
 import { ResponsiveContainer } from "@/components/responsive/ResponsiveContainer";
 
 const EASE_OUT_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
+const WORDMARK_LETTERS = BRAND.nameEn.split("");
+
+/* Crisp Official Monochrome Social Brand SVGs (16x16, currentColor) */
+function InstagramIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="w-4 h-4 fill-none stroke-current" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.5" cy="6.5" r="1" className="fill-current stroke-none" />
+    </svg>
+  );
+}
+
+function FacebookIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current" aria-hidden="true">
+      <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5Z" />
+    </svg>
+  );
+}
+
+function TikTokIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current" aria-hidden="true">
+      <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.76a4.85 4.85 0 0 1-1.01-.07Z" />
+    </svg>
+  );
+}
+
+function LinkedInIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current" aria-hidden="true">
+      <path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5a2.01 2.01 0 1 0 0 4.02 2.01 2.01 0 0 0 0-4.02ZM20.44 13.02c0-3.04-1.62-4.46-3.79-4.46-1.75 0-2.53.96-2.97 1.64V8.5H10.3c.04.96 0 11 0 11h3.38v-6.14c0-.33.02-.66.12-.89.26-.66.86-1.35 1.87-1.35 1.32 0 1.85 1.01 1.85 2.49v5.89h3.38v-6.48Z" />
+    </svg>
+  );
+}
 
 export default function Footer() {
   const { i18n } = useTranslation();
@@ -40,8 +84,18 @@ export default function Footer() {
   const allowMotion = !prefersReducedMotion;
   const allowSpotlight = canHover && allowMotion;
 
+  const [copiedHandle, setCopiedHandle] = useState(false);
+
   const footerRef = useRef<HTMLElement>(null);
-  const wordmarkRef = useRef<HTMLDivElement>(null);
+  const monumentRef = useRef<HTMLDivElement>(null);
+  const textStageRef = useRef<HTMLDivElement>(null);
+
+  // Observe the STATIONARY wrapper so transformed y:110% children ALWAYS trigger cleanly
+  const isMonumentInView = useInView(monumentRef, {
+    once: false,
+    amount: 0.15,
+  });
+  const showMonument = !allowMotion || isMonumentInView;
 
   // Scroll-driven horizon reveal as the footer enters the viewport
   const { scrollYProgress } = useScroll({
@@ -67,29 +121,19 @@ export default function Footer() {
   const glowOpacity = useTransform(
     smoothProgress,
     [0, 1],
-    allowMotion ? [0.35, 1] : [1, 1]
+    allowMotion ? [0.3, 1] : [1, 1]
   );
   const glowScale = useTransform(
     smoothProgress,
     [0, 1],
-    allowMotion ? [0.94, 1] : [1, 1]
-  );
-  const wordmarkY = useTransform(
-    smoothProgress,
-    [0.15, 1],
-    allowMotion ? [34, 0] : [0, 0]
-  );
-  const wordmarkOpacity = useTransform(
-    smoothProgress,
-    [0.15, 0.95],
-    allowMotion ? [0.4, 1] : [1, 1]
+    allowMotion ? [0.92, 1.02] : [1, 1]
   );
 
-  // Zero-re-render pointer spotlight tracking over the monumental Mot7km wordmark
+  // Zero-re-render pointer spotlight tracking aligned precisely to the Mot7km text bounds
   const handleWordmarkPointerMove = useCallback(
     (event: PointerEvent<HTMLDivElement>) => {
       if (!allowSpotlight || event.pointerType === "touch") return;
-      const el = wordmarkRef.current;
+      const el = textStageRef.current;
       if (!el) return;
       const rect = el.getBoundingClientRect();
       el.style.setProperty("--fx", `${event.clientX - rect.left}px`);
@@ -97,6 +141,16 @@ export default function Footer() {
     },
     [allowSpotlight]
   );
+
+  const handleCopyHandle = useCallback(async () => {
+    try {
+      await navigator.clipboard.writeText(BRAND.handle);
+      setCopiedHandle(true);
+      window.setTimeout(() => setCopiedHandle(false), 2000);
+    } catch {
+      // Ignore clipboard failures
+    }
+  }, []);
 
   const handleGoToHero = useCallback(
     (event: MouseEvent<HTMLAnchorElement>) => {
@@ -151,11 +205,35 @@ export default function Footer() {
   ];
 
   const socialLinks = [
-    { href: BRAND.socials.instagram, label: "Instagram" },
-    { href: BRAND.socials.facebook, label: "Facebook" },
-    { href: BRAND.socials.tiktok, label: "TikTok" },
-    { href: BRAND.socials.linkedin, label: "LinkedIn" },
-  ];
+    {
+      href: BRAND.socials.instagram,
+      label: "Instagram",
+      subAr: "ريلز ونماذج",
+      subEn: "Reels & UI",
+      icon: InstagramIcon,
+    },
+    {
+      href: BRAND.socials.facebook,
+      label: "Facebook",
+      subAr: "التحديثات",
+      subEn: "Updates",
+      icon: FacebookIcon,
+    },
+    {
+      href: BRAND.socials.tiktok,
+      label: "TikTok",
+      subAr: "فيديوهات",
+      subEn: "Short Clips",
+      icon: TikTokIcon,
+    },
+    {
+      href: BRAND.socials.linkedin,
+      label: "LinkedIn",
+      subAr: "الرسمية",
+      subEn: "Company",
+      icon: LinkedInIcon,
+    },
+  ] as const;
 
   return (
     <footer
@@ -182,13 +260,13 @@ export default function Footer() {
       <motion.div
         aria-hidden="true"
         style={{ opacity: glowOpacity, scale: glowScale }}
-        className="pointer-events-none absolute -bottom-24 left-1/2 -translate-x-1/2 w-[92%] max-w-[82rem] h-[24rem] -z-0 will-change-transform"
+        className="pointer-events-none absolute -bottom-24 left-1/2 -translate-x-1/2 w-[92%] max-w-[82rem] h-[25rem] -z-0 will-change-transform"
       >
         <div
           className="w-full h-full"
           style={{
             background:
-              "radial-gradient(ellipse 65% 60% at 50% 82%, rgba(24, 138, 194, 0.18) 0%, rgba(16, 107, 163, 0.08) 46%, transparent 74%)",
+              "radial-gradient(ellipse 65% 60% at 50% 82%, rgba(24, 138, 194, 0.22) 0%, rgba(16, 107, 163, 0.09) 46%, transparent 74%)",
           }}
         />
       </motion.div>
@@ -326,7 +404,7 @@ export default function Footer() {
                 : "Turn your paper menu into a luxury branded QR menu with AI in minutes, bulk price controls, and 0% commission WhatsApp orders."}
             </p>
 
-            {/* Spring-Gliding Bilingual Switcher Pill (Matches Navbar & Pricing) */}
+            {/* Spring-Gliding Bilingual Switcher Pill */}
             <div className="inline-flex items-center gap-1 p-1 rounded-full bg-white/[0.03] border border-white/[0.09] backdrop-blur-md">
               <span className="ps-2.5 pe-1 text-[var(--text-subtle)]" aria-hidden="true">
                 <Languages size={13.5} />
@@ -455,7 +533,7 @@ export default function Footer() {
             </ul>
           </motion.div>
 
-          {/* Sculpted 2x2 Social Tile Grid inside Specular SpotlightCard */}
+          {/* Harmonized Editorial Social Column (Matches sibling columns directly on canvas) */}
           <motion.div
             initial={allowMotion ? { opacity: 0, y: 14 } : false}
             whileInView={{ opacity: 1, y: 0 }}
@@ -463,84 +541,253 @@ export default function Footer() {
             transition={{ duration: 0.45, delay: 0.22, ease: EASE_OUT_EXPO }}
             className="md:col-span-12 lg:col-span-3"
           >
-            <SpotlightCard
-              variant="default"
-              radiusClass="rounded-2xl"
-              innerRadiusClass="rounded-[15px]"
-              innerClassName="p-4"
-            >
-              <div className="relative z-10">
-                <div className="flex items-center justify-between mb-3.5">
-                  <h3 className="font-display font-bold text-sm text-white">
-                    {isRtl ? "تابع متحكم" : "Follow Mot7km"}
-                  </h3>
-                  <LtrNumber className="text-xs font-semibold text-[var(--sky-soft)]">
-                    {BRAND.handle}
-                  </LtrNumber>
-                </div>
+            <div className="flex items-center justify-between gap-2 mb-4">
+              <h3 className="font-display font-bold text-sm text-white">
+                {isRtl ? "تابع متحكم" : "Follow Mot7km"}
+              </h3>
 
-                <div className="grid grid-cols-2 gap-2">
-                  {socialLinks.map((social) => (
+              <button
+                type="button"
+                onClick={handleCopyHandle}
+                aria-label={isRtl ? "نسخ حساب @mot7km" : "Copy @mot7km handle"}
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--sky-soft)]/85 hover:text-[var(--sky-soft)] transition-colors cursor-pointer"
+              >
+                {copiedHandle ? (
+                  <>
+                    <Check size={12} className="text-[var(--teal-soft)]" aria-hidden="true" />
+                    <span className="text-[var(--teal-soft)]">
+                      {isRtl ? "تم النسخ" : "Copied"}
+                    </span>
+                  </>
+                ) : (
+                  <>
+                    <LtrNumber>{BRAND.handle}</LtrNumber>
+                    <Copy size={11.5} className="opacity-70" aria-hidden="true" />
+                  </>
+                )}
+              </button>
+            </div>
+
+            <ul className="space-y-1.5">
+              {socialLinks.map((social) => {
+                const Icon = social.icon;
+                return (
+                  <li key={social.label}>
                     <a
-                      key={social.label}
                       href={social.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group min-h-[44px] px-3.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/[0.09] hover:border-[var(--mot7km-glow)]/45 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] flex items-center justify-between gap-2 text-xs sm:text-sm font-medium text-[var(--text-secondary)] hover:text-white transition-all hover-elevate"
+                      className="group flex items-center justify-between gap-3 py-1.5 px-2.5 -mx-2.5 rounded-xl hover:bg-white/[0.04] transition-all duration-200"
                     >
-                      <span className="truncate">{social.label}</span>
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <span className="w-7 h-7 rounded-lg bg-white/[0.035] border border-white/[0.08] group-hover:bg-[var(--brand-ocean)]/25 group-hover:border-[var(--mot7km-glow)]/40 text-[var(--text-muted)] group-hover:text-[var(--sky-soft)] flex items-center justify-center shrink-0 transition-all duration-200">
+                          <Icon />
+                        </span>
+                        <span className="text-sm font-medium text-[var(--text-muted)] group-hover:text-white transition-colors truncate">
+                          {social.label}
+                        </span>
+                        <span className="hidden sm:inline text-xs text-[var(--text-subtle)] truncate">
+                          · {isRtl ? social.subAr : social.subEn}
+                        </span>
+                      </div>
+
                       <ArrowUpRight
-                        size={13.5}
-                        className="opacity-50 group-hover:opacity-100 text-[var(--sky-soft)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0"
+                        size={14}
+                        className="opacity-40 group-hover:opacity-100 text-[var(--sky-soft)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0"
                         aria-hidden="true"
                       />
                     </a>
-                  ))}
-                </div>
-              </div>
-            </SpotlightCard>
+                  </li>
+                );
+              })}
+            </ul>
           </motion.div>
         </div>
 
         {/* =========================================================
-            LAYER 3: Cursor-Illuminated Monumental Mot7km Wordmark
-            (Zero-re-render brushed obsidian titanium beam spotlight)
+            LAYER 3: Brushed-Titanium Emblem + Mot7km Monument Finale
+            (Stationary ref drives all children so y:110% always reveals!)
             ========================================================= */}
-        <motion.div
+        <div
+          ref={monumentRef}
           aria-hidden="true"
-          style={{ y: wordmarkY, opacity: wordmarkOpacity }}
-          className="relative flex items-center justify-center pt-4 pb-6 sm:pt-6 sm:pb-8 overflow-hidden will-change-transform"
+          className="relative flex flex-col items-center justify-center pt-6 pb-5 sm:pt-9 sm:pb-6"
         >
           <div
-            ref={wordmarkRef}
             onPointerMove={handleWordmarkPointerMove}
-            className="group/mark relative inline-block select-none"
+            className="group/mark relative inline-flex items-center justify-center gap-[clamp(0.75rem,2.4vw,2.5rem)] select-none px-8 sm:px-14 py-2 sm:py-3"
+            dir="ltr"
+            style={{
+              perspective: "900px",
+              clipPath: "inset(-64px -120px 0px -120px)",
+            }}
           >
-            {/* Base Engraved Translucent Layer */}
-            <span
-              dir="ltr"
-              className="block font-latin font-extrabold tracking-[-0.04em] leading-[0.86] text-[clamp(3.6rem,13.5vw,13.5rem)] bg-gradient-to-b from-white/[0.12] via-[#7DD3FC]/[0.06] to-transparent bg-clip-text text-transparent"
+            {/* Untouched Official Mot7km Emblem Rising Softly Beside Wordmark */}
+            <motion.div
+              initial={
+                allowMotion
+                  ? { y: "100%", opacity: 0, scale: 0.86, rotate: -10 }
+                  : false
+              }
+              animate={
+                showMonument
+                  ? { y: "0%", opacity: 1, scale: 1, rotate: 0 }
+                  : { y: "100%", opacity: 0, scale: 0.86, rotate: -10 }
+              }
+              transition={{ duration: 0.85, ease: EASE_OUT_EXPO }}
+              className="relative shrink-0 will-change-transform"
             >
-              {BRAND.nameEn}
-            </span>
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -inset-5 rounded-full bg-[radial-gradient(circle,rgba(56,189,248,0.16)_0%,transparent_68%)] opacity-30 group-hover/mark:opacity-95 transition-opacity duration-500"
+              />
+              <Image
+                src="/assets/logo/mot7km_logo%20(2).png"
+                alt=""
+                width={180}
+                height={180}
+                loading="lazy"
+                className="relative z-10 w-[clamp(2.8rem,9.5vw,9.5rem)] h-[clamp(2.8rem,9.5vw,9.5rem)] object-contain opacity-[0.26] group-hover/mark:opacity-95 group-hover/mark:rotate-12 group-hover/mark:scale-105 transition-all duration-500 ease-out drop-shadow-[0_14px_30px_rgba(2,6,23,0.85)]"
+              />
+            </motion.div>
 
-            {/* Cursor-Illuminated Titanium Overlay Layer (Desktop fine pointer only) */}
-            {allowSpotlight && (
+            {/* Wordmark Container (Clean Brushed Titanium + Sheen + Exact Cursor Spotlight) */}
+            <div ref={textStageRef} className="relative inline-block">
+              {/* Beat 1: Per-Letter Engraved Brushed-Titanium Rise */}
+              <div className="flex items-baseline justify-center">
+                {WORDMARK_LETTERS.map((char, idx) => (
+                  <motion.span
+                    key={`${char}-${idx}`}
+                    initial={
+                      allowMotion
+                        ? { y: "110%", opacity: 0, rotateX: 24 }
+                        : false
+                    }
+                    animate={
+                      showMonument
+                        ? { y: "0%", opacity: 1, rotateX: 0 }
+                        : { y: "110%", opacity: 0, rotateX: 24 }
+                    }
+                    transition={{
+                      duration: 0.82,
+                      delay: showMonument ? 0.06 + idx * 0.065 : 0,
+                      ease: EASE_OUT_EXPO,
+                    }}
+                    className="inline-block font-latin font-extrabold tracking-[-0.045em] leading-[0.96] text-[clamp(3.1rem,11.8vw,11.8rem)] bg-clip-text text-transparent drop-shadow-[0_14px_34px_rgba(2,6,23,0.85)] will-change-transform"
+                    style={{
+                      transformOrigin: "50% 100%",
+                      backgroundImage:
+                        "linear-gradient(180deg, rgba(255,255,255,0.22) 0%, rgba(186,230,253,0.12) 45%, rgba(56,189,248,0.05) 82%, transparent 100%)",
+                    }}
+                  >
+                    {char}
+                  </motion.span>
+                ))}
+              </div>
+
+              {/* Beat 2: Glyph-Locked Metallic Light Sheen Sweep */}
+              {allowMotion && (
+                <motion.span
+                  initial={{ opacity: 0, backgroundPosition: "160% 0%" }}
+                  animate={
+                    showMonument
+                      ? {
+                          opacity: [0, 0.72, 0],
+                          backgroundPosition: ["160% 0%", "-60% 0%"],
+                        }
+                      : { opacity: 0, backgroundPosition: "160% 0%" }
+                  }
+                  transition={{
+                    duration: 1.45,
+                    delay: showMonument ? 0.65 : 0,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="pointer-events-none absolute inset-0 flex items-baseline justify-center font-latin font-extrabold tracking-[-0.045em] leading-[0.96] text-[clamp(3.1rem,11.8vw,11.8rem)] bg-clip-text text-transparent"
+                  style={{
+                    backgroundImage:
+                      "linear-gradient(110deg, transparent 34%, rgba(255,255,255,0.95) 48%, rgba(125,211,252,0.88) 52%, transparent 66%)",
+                    backgroundSize: "240% 100%",
+                  }}
+                >
+                  {BRAND.nameEn}
+                </motion.span>
+              )}
+
+              {/* Beat 3: Live 60fps Cursor-Illuminated Titanium Spotlight */}
+              {allowSpotlight && (
+                <span
+                  className="pointer-events-none absolute inset-0 flex items-baseline justify-center font-latin font-extrabold tracking-[-0.045em] leading-[0.96] text-[clamp(3.1rem,11.8vw,11.8rem)] bg-gradient-to-b from-white via-[#BAE6FD] to-[#188AC2] bg-clip-text text-transparent opacity-0 group-hover/mark:opacity-100 transition-opacity duration-300"
+                  style={{
+                    WebkitMaskImage:
+                      "radial-gradient(280px circle at var(--fx, -400px) var(--fy, -400px), rgba(0,0,0,0.96) 0%, rgba(0,0,0,0.5) 40%, transparent 72%)",
+                    maskImage:
+                      "radial-gradient(280px circle at var(--fx, -400px) var(--fy, -400px), rgba(0,0,0,0.96) 0%, rgba(0,0,0,0.5) 40%, transparent 72%)",
+                  }}
+                >
+                  {BRAND.nameEn}
+                </span>
+              )}
+            </div>
+          </div>
+
+          {/* Expanding Luminous Horizon Baseline Beam */}
+          <motion.div
+            initial={allowMotion ? { scaleX: 0, opacity: 0 } : false}
+            animate={
+              showMonument
+                ? { scaleX: 1, opacity: 1 }
+                : { scaleX: 0, opacity: 0 }
+            }
+            transition={{ duration: 0.9, ease: EASE_OUT_EXPO }}
+            className="h-px w-full max-w-[62rem] mx-auto bg-gradient-to-r from-transparent via-[#38BDF8]/65 to-transparent shadow-[0_0_22px_rgba(56,189,248,0.6)] origin-center"
+          />
+
+          {/* Subtle Mirrored Obsidian Glass Floor Reflection (Aligned with Wordmark) */}
+          <motion.div
+            initial={allowMotion ? { opacity: 0 } : false}
+            animate={showMonument ? { opacity: 0.11 } : { opacity: 0 }}
+            transition={{
+              duration: 0.65,
+              delay: showMonument ? 0.42 : 0,
+              ease: EASE_OUT_EXPO,
+            }}
+            dir="ltr"
+            className="relative w-full h-7 sm:h-11 overflow-hidden flex items-start justify-center pointer-events-none select-none"
+            style={{
+              WebkitMaskImage:
+                "linear-gradient(to bottom, rgba(0,0,0,0.72) 0%, transparent 90%)",
+              maskImage:
+                "linear-gradient(to bottom, rgba(0,0,0,0.72) 0%, transparent 90%)",
+            }}
+          >
+            <div className="inline-flex items-start justify-center gap-[clamp(0.75rem,2.4vw,2.5rem)]">
               <span
-                dir="ltr"
-                className="pointer-events-none absolute inset-0 block font-latin font-extrabold tracking-[-0.04em] leading-[0.86] text-[clamp(3.6rem,13.5vw,13.5rem)] bg-gradient-to-b from-white via-[#7DD3FC] to-[#106BA3] bg-clip-text text-transparent opacity-0 group-hover/mark:opacity-100 transition-opacity duration-300"
-                style={{
-                  WebkitMaskImage:
-                    "radial-gradient(280px circle at var(--fx, -400px) var(--fy, -400px), rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.45) 40%, transparent 72%)",
-                  maskImage:
-                    "radial-gradient(280px circle at var(--fx, -400px) var(--fy, -400px), rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.45) 40%, transparent 72%)",
-                }}
-              >
+                aria-hidden="true"
+                className="w-[clamp(2.8rem,9.5vw,9.5rem)] shrink-0"
+              />
+              <span className="font-latin font-extrabold tracking-[-0.045em] leading-[0.8] text-[clamp(3.1rem,11.8vw,11.8rem)] text-[#BAE6FD] scale-y-[-1] -translate-y-[18%]">
                 {BRAND.nameEn}
               </span>
-            )}
-          </div>
-        </motion.div>
+            </div>
+          </motion.div>
+
+          {/* Architectural Spaced Sub-Signature */}
+          <motion.span
+            dir="ltr"
+            initial={allowMotion ? { opacity: 0, y: 6 } : false}
+            animate={
+              showMonument ? { opacity: 1, y: 0 } : { opacity: 0, y: 6 }
+            }
+            transition={{
+              duration: 0.6,
+              delay: showMonument ? 0.55 : 0,
+              ease: EASE_OUT_EXPO,
+            }}
+            className="font-latin text-[10px] sm:text-[11px] font-semibold tracking-[0.38em] uppercase text-[var(--sky-soft)]/50 -mt-1"
+          >
+            {BRAND.tagline}
+          </motion.span>
+        </div>
 
         {/* =========================================================
             LAYER 4: Clean Bottom Copyright & Live Domains Bar
