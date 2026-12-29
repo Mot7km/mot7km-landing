@@ -13,6 +13,7 @@ import {
   useReducedMotion,
 } from "framer-motion";
 import { useTranslation } from "react-i18next";
+import { ResponsiveContainer } from "@/components/responsive/ResponsiveContainer";
 import {
   Check,
   Crown,
@@ -257,7 +258,7 @@ export default function Pricing() {
         }}
       />
 
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 relative z-10">
+      <ResponsiveContainer size="wide" className="relative z-10">
         {/* Centered Editorial Header */}
         <motion.div
           initial={{ opacity: 0, y: 14 }}
@@ -860,7 +861,7 @@ export default function Pricing() {
             </Link>
           </div>
         )}
-      </div>
+      </ResponsiveContainer>
 
       {/* Hairline Section Divider */}
       <div className="divider-hairline absolute bottom-0 inset-x-0" />

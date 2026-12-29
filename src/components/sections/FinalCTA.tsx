@@ -15,6 +15,7 @@ import { BRAND, buildWhatsAppUrl } from "@/lib/constants";
 import { getActiveRefCode } from "@/lib/attribution";
 import LtrNumber from "@/components/ui/LtrNumber";
 import SpotlightCard from "@/components/ui/SpotlightCard";
+import { ResponsiveContainer } from "@/components/responsive/ResponsiveContainer";
 
 export default function FinalCTA() {
   const { i18n } = useTranslation();
@@ -62,7 +63,7 @@ export default function FinalCTA() {
       dir={isRtl ? "rtl" : "ltr"}
       className="relative py-20 sm:py-24 bg-transparent overflow-x-clip"
     >
-      <div className="mx-auto max-w-5xl px-5 sm:px-8 relative z-10">
+      <ResponsiveContainer size="narrow" className="relative z-10 max-w-[66rem]">
         <motion.div
           ref={cardRef}
           style={{ y: cardY, scale: cardScale }}
@@ -204,7 +205,7 @@ export default function FinalCTA() {
             </div>
           </SpotlightCard>
         </motion.div>
-      </div>
+      </ResponsiveContainer>
     </section>
   );
 }

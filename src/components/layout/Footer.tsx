@@ -9,6 +9,7 @@ import { MessageCircle, ArrowUpRight } from "lucide-react";
 import { BRAND, buildWhatsAppUrl } from "@/lib/constants";
 import { getActiveRefCode } from "@/lib/attribution";
 import LtrNumber from "@/components/ui/LtrNumber";
+import { ResponsiveContainer } from "@/components/responsive/ResponsiveContainer";
 
 export default function Footer() {
   const { i18n } = useTranslation();
@@ -78,7 +79,7 @@ export default function Footer() {
         className="divider-hairline absolute top-0 inset-x-0"
       />
 
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 relative z-10">
+      <ResponsiveContainer size="default" className="relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/[0.08]">
           {/* Brand Column (Untouched Mot7km Lockup + Hover Rotate + Always Hero) */}
           <div className="md:col-span-5 space-y-4">
@@ -266,7 +267,7 @@ export default function Footer() {
             </a>
           </div>
         </div>
-      </div>
+      </ResponsiveContainer>
     </footer>
   );
 }

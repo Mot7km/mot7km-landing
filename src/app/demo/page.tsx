@@ -201,7 +201,7 @@ export default function DemoPage() {
                       placeholder={
                         isRtl ? "مثال: روستري كافيه" : "e.g., Roastery Cafe"
                       }
-                      className="w-full h-12 px-4 rounded-xl bg-[#040813]/85 border border-white/[0.14] text-sm text-white placeholder:text-[var(--text-subtle)] focus:outline-none focus:ring-2 focus:ring-[var(--mot7km-glow)] focus:border-transparent transition-all"
+                      className="w-full h-12 px-4 rounded-xl bg-[#040813]/85 border border-white/[0.14] text-base sm:text-sm text-white placeholder:text-[var(--text-subtle)] focus:outline-none focus:ring-2 focus:ring-[var(--mot7km-glow)] focus:border-transparent transition-all"
                     />
                   </div>
 

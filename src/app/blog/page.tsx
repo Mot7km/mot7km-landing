@@ -319,7 +319,7 @@ export default function BlogPage() {
                 placeholder={
                   isRtl ? "ابحث في المقالات..." : "Search articles..."
                 }
-                className="w-full h-10 ps-10 pe-4 rounded-xl bg-[#0A1124]/85 border border-white/[0.12] text-xs sm:text-sm text-white placeholder:text-[var(--text-subtle)] focus:outline-none focus:ring-2 focus:ring-[var(--mot7km-glow)]"
+                className="w-full h-11 sm:h-10 ps-10 pe-4 rounded-xl bg-[#0A1124]/85 border border-white/[0.12] text-base sm:text-sm text-white placeholder:text-[var(--text-subtle)] focus:outline-none focus:ring-2 focus:ring-[var(--mot7km-glow)]"
               />
             </div>
           </div>

@@ -11,6 +11,7 @@ import {
   useReducedMotion,
 } from "framer-motion";
 import { useTranslation } from "react-i18next";
+import { ResponsiveContainer } from "@/components/responsive/ResponsiveContainer";
 import {
   Camera,
   Palette,
@@ -155,7 +156,7 @@ export default function HowItWorks() {
         }}
       />
 
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 relative z-10">
+      <ResponsiveContainer size="default" className="relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 xl:gap-14 items-center">
           {/* =========================================================
               START COLUMN (7 cols): Scroll-Lit 3-Step Glass Timeline
@@ -392,7 +393,7 @@ export default function HowItWorks() {
             </motion.div>
           </div>
         </div>
-      </div>
+      </ResponsiveContainer>
 
       {/* Hairline Section Divider */}
       <div className="divider-hairline absolute bottom-0 inset-x-0" />

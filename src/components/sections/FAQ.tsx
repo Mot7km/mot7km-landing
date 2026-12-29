@@ -11,6 +11,7 @@ import {
   useReducedMotion,
 } from "framer-motion";
 import { useTranslation } from "react-i18next";
+import { ResponsiveContainer } from "@/components/responsive/ResponsiveContainer";
 import {
   ChevronDown,
   HelpCircle,
@@ -131,7 +132,7 @@ export default function FAQ() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
 
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 relative z-10">
+      <ResponsiveContainer size="default" className="relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* START COLUMN (5 cols — Sticky Editorial Header + Quick Support Card) */}
           <div className="lg:col-span-5 lg:sticky lg:top-[112px]">
@@ -303,7 +304,7 @@ export default function FAQ() {
             })}
           </motion.div>
         </div>
-      </div>
+      </ResponsiveContainer>
 
       {/* Hairline Section Divider */}
       <div className="divider-hairline absolute bottom-0 inset-x-0" />
