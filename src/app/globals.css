@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@source "../";
 
 @variant dark (&:where(.dark, .dark *));
 
@@ -683,25 +684,44 @@ html[lang="ar"] .eyebrow-latin {
 /* =========================================================
    4K & Ultrawide Optical Root Scaling (320px -> 3840px+)
    ========================================================= */
+:root {
+  --container-max: 78rem; /* 1248px @ 16px (Laptop 1280px) */
+}
+
 html {
   font-size: 16px;
+}
+
+@media (min-width: 1440px) {
+  :root {
+    --container-max: 85rem; /* 1360px @ 16px (Desktop 1440px) */
+  }
 }
 
 @media (min-width: 1920px) {
   html {
     font-size: 17px;
   }
+  :root {
+    --container-max: 96rem; /* 1632px @ 17px (~85% of FHD 1920px) */
+  }
 }
 
 @media (min-width: 2560px) {
   html {
-    font-size: 18px;
+    font-size: 19px;
+  }
+  :root {
+    --container-max: 108rem; /* 2052px @ 19px (~80% of 2K Ultrawide 2560px) */
   }
 }
 
 @media (min-width: 3440px) {
   html {
-    font-size: 20px;
+    font-size: 21px;
+  }
+  :root {
+    --container-max: 118rem; /* 2478px @ 21px (~65–72% of 3440px UW / 4K 3840px) */
   }
 }
 

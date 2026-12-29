@@ -78,11 +78,11 @@ export default function HeroDesktop() {
       ref={stageRef}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
-      className="pt-[112px] pb-16 xl:pb-20 min-h-[min(100dvh,820px)] flex flex-col justify-center"
+      className="pt-[104px] pb-14 xl:pb-16 min-h-[100dvh] flex flex-col justify-center"
     >
       <ResponsiveContainer size="stage" className="my-auto">
         <div className="grid grid-cols-12 gap-8 xl:gap-12 items-center">
-          {/* START COLUMN (5 cols) */}
+          {/* START COLUMN (5 cols — balanced inside wide 2K/4K container) */}
           <div className="col-span-5 flex flex-col items-start text-start">
             <motion.div
               initial={{ opacity: 0, y: 10 }}
@@ -97,10 +97,10 @@ export default function HeroDesktop() {
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.44, delay: 0.05, ease: EASE_OUT_EXPO }}
-              className={`font-display font-extrabold text-[clamp(2rem,3.05vw,2.95rem)] heading-metallic mb-5 ${
+              className={`font-display font-extrabold text-[clamp(2rem,2.55vw,3.1rem)] heading-metallic mb-5 ${
                 isRtl
-                  ? "leading-[1.26] tracking-normal"
-                  : "leading-[1.09] tracking-[-0.028em]"
+                  ? "leading-[1.24] tracking-normal"
+                  : "leading-[1.1] tracking-[-0.028em]"
               }`}
             >
               {isRtl ? (
@@ -135,7 +135,7 @@ export default function HeroDesktop() {
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.44, delay: 0.1, ease: EASE_OUT_EXPO }}
-              className="text-[15.5px] text-[var(--text-secondary)] max-w-[46ch] leading-[1.72] font-normal mb-7"
+              className="text-base text-[var(--text-secondary)] max-w-[44ch] leading-[1.72] font-normal mb-7"
             >
               {isRtl ? (
                 <>
@@ -184,7 +184,7 @@ export default function HeroDesktop() {
             </motion.div>
           </div>
 
-          {/* END COLUMN (7 cols): 3-Layer 3D Depth Studio Stage */}
+          {/* END COLUMN (7 cols): Expansive Unobstructed 3-Layer 3D Depth Studio Stage */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -192,7 +192,7 @@ export default function HeroDesktop() {
             className="col-span-7 relative"
           >
             <div
-              className="relative w-full max-w-[46.5rem] mx-auto pt-1 pb-16"
+              className="relative w-full max-w-[66rem] mx-auto pt-2 pb-12 xl:pb-16"
               style={{ perspective: "1400px" }}
             >
               <div
@@ -221,7 +221,7 @@ export default function HeroDesktop() {
                       }
                     : undefined
                 }
-                className="relative z-10 w-[88%] mx-auto"
+                className="relative z-10 w-[78%] mx-auto"
               >
                 <Image
                   src="/hero-admin-dashboard.webp"
@@ -233,7 +233,7 @@ export default function HeroDesktop() {
                   width={1280}
                   height={800}
                   priority
-                  sizes="(max-width: 1439px) 52vw, 760px"
+                  sizes="(max-width: 1439px) 48vw, 960px"
                   className="w-full h-auto drop-shadow-[0_32px_70px_rgba(2,6,23,0.92)]"
                 />
               </motion.div>
@@ -247,7 +247,7 @@ export default function HeroDesktop() {
                     ? { x: menuPhoneX, y: menuPhoneY }
                     : undefined
                 }
-                className="absolute bottom-1 start-1 w-[29%] max-w-[13.5rem] z-20"
+                className="absolute bottom-0 start-0 w-[23%] max-w-[14.5rem] z-20"
               >
                 <Image
                   src="/templates/tpl-cafe.webp"
@@ -259,7 +259,7 @@ export default function HeroDesktop() {
                   width={600}
                   height={1200}
                   priority
-                  sizes="(max-width: 1439px) 16vw, 230px"
+                  sizes="(max-width: 1439px) 14vw, 280px"
                   className="w-full h-auto drop-shadow-[0_28px_55px_rgba(2,6,23,0.96)]"
                 />
               </motion.div>
@@ -271,7 +271,7 @@ export default function HeroDesktop() {
                 style={
                   parallaxEnabled ? { x: appPhoneX, y: appPhoneY } : undefined
                 }
-                className="absolute -bottom-1 end-1 w-[26.5%] max-w-[12.25rem] z-20"
+                className="absolute bottom-0 end-0 w-[21.5%] max-w-[13.5rem] z-20"
               >
                 <Image
                   src="/templates/app-dashboard.webp"
@@ -283,7 +283,7 @@ export default function HeroDesktop() {
                   width={600}
                   height={1200}
                   priority
-                  sizes="(max-width: 1439px) 15vw, 210px"
+                  sizes="(max-width: 1439px) 13vw, 260px"
                   className="w-full h-auto drop-shadow-[0_28px_55px_rgba(2,6,23,0.96)]"
                 />
               </motion.div>

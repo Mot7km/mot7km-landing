@@ -3,11 +3,11 @@ import type { HTMLAttributes } from "react";
 export type ContainerSize = "narrow" | "default" | "wide" | "stage" | "full";
 
 const SIZE_CLASSES: Record<ContainerSize, string> = {
-  narrow: "max-w-[56rem]",   // Legal, blog prose, focused forms
-  default: "max-w-[80rem]",  // Primary SaaS sections (1280px @16px, 1600px @20px 4K)
-  wide: "max-w-[86rem]",     // Pricing / Bento / Feature Studios
-  stage: "max-w-[92rem]",    // Full-presence Hero & Showcase stages
-  full: "max-w-full",        // Full-bleed bands
+  narrow: "max-w-[60rem]",                  // Legal, blog prose, focused forms
+  default: "max-w-[var(--container-max)]",  // Scales smoothly 1248px -> 2052px (2K) -> 2478px (4K)
+  wide: "max-w-[var(--container-max)]",     // Unified editorial rail
+  stage: "max-w-[var(--container-max)]",    // Unified editorial rail
+  full: "max-w-full",                       // Full-bleed bands
 };
 
 export interface ResponsiveContainerProps extends HTMLAttributes<HTMLDivElement> {
@@ -23,7 +23,7 @@ export function ResponsiveContainer({
   ...props
 }: ResponsiveContainerProps) {
   const paddingClass = padded
-    ? "px-4 mob-lg:px-5 sm:px-6 md:px-7 lg:px-8 xl:px-10 fhd:px-12"
+    ? "px-4 mob-lg:px-5 sm:px-6 md:px-7 lg:px-8 xl:px-10"
     : "";
 
   return (
