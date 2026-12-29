@@ -81,7 +81,7 @@ Copy-ready TypeScript implementations for `breakpoints.ts`, `useViewport.ts`, `A
 ## 5-Step Execution Workflow
 
 1. **Audit & Classify:** Run `python <skill-dir>/scripts/audit_responsive.py src` and classify every page/section as **Tier 1 (Responsive)**, **Tier 2 (CSS-Slot Adaptive)**, or **Tier 3 (Dynamic Adaptive)** before coding.
-2. **Install Foundation Layer:** Add Tailwind v4 `@theme` breakpoints and 4K root optical scaling to `globals.css`, plus `src/lib/responsive/{breakpoints,useViewport}.ts` and `src/components/responsive/{AdaptiveSwitch,ResponsiveContainer}.tsx`.
+2. **Install Foundation Layer:** Add Tailwind v4 `@source "../";`, `@theme` breakpoints, `--container-max`, and 2K/4K root optical scaling (`16px` → `17px` @ `1920px` → `19px` @ `2560px` → `21px` @ `3440px+`) to `globals.css`, plus `src/lib/responsive/{breakpoints,useViewport}.ts` and `src/components/responsive/{AdaptiveSwitch,ResponsiveContainer}.tsx`.
 3. **Upgrade Responsive Primitives:** Replace raw ad-hoc `max-w-*`, `h-screen`, and `overflow-x-hidden` on sticky parents with `ResponsiveContainer`, `min-h-[100dvh]`, and `overflow-x-clip`.
 4. **Build Adaptive Folders:** Refactor only Tier 2 & Tier 3 sections into `<ComponentName>/{index,shared,Mobile,Tablet,Desktop}.tsx`, giving each device genuinely better UX (e.g., direct "Open Live Menu" tap CTA on mobile instead of asking mobile users to scan a QR on their own screen).
 5. **Verify Across All Viewports:** Run the deterministic auditor script, TypeScript check, production build, and test the matrix in [references/qa-verification-matrix.md](./references/qa-verification-matrix.md) (`375×667` iPhone 7 through `3840×2160` 4K UHD, both RTL Arabic and LTR English).
@@ -93,7 +93,8 @@ Copy-ready TypeScript implementations for `breakpoints.ts`, `useViewport.ts`, `A
 - **Never** use `h-screen` on mobile heroes (causes iOS Safari address-bar jump) — always use `min-h-[100dvh]` or `svh`/`dvh` + `env(safe-area-inset-*)`.
 - **Never** put `overflow-x-hidden` on ancestors of `position: sticky` elements (breaks sticky) — use `overflow-x-clip`.
 - **Never** gate primary actions behind `:hover` on touch devices or tablets (`pointer: coarse`).
-- **Never** stretch prose edge-to-edge on 4K monitors (`max-w-[65ch]` reading cap) **nor** leave unscaled `16px` tiny content islands on `3840px` screens (apply optical root `rem` scaling + bounded container ladder).
+- **Never** stretch prose edge-to-edge on 2K Ultrawide/4K monitors (`max-w-[65ch]` reading cap) **nor** lock the outer container to `~1280px` leaving a tiny island on `2560px–3840px` screens (use `--container-max` scaling `78rem → 118rem` + optical root `rem` scaling + `rem`-based desktop font sizes, never hardcoded `px` prose sizes).
+- **Never** omit `@source "../";` in Tailwind v4 `globals.css` when creating new Adaptive component subfolders (prevents Turbopack dev scanning races).
 - **Never** use physical `ml-/mr-/pl-/pr-/left-/right-` when logical `ms-/me-/ps-/pe-/start-/end-` supports RTL/LTR cleanly.
 - **Never** render duplicate heavy DOM or download desktop 3D/scroll JS bundles on Tier 3 mobile views.
 

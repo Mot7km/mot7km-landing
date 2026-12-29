@@ -98,7 +98,7 @@ export default function NavbarDesktop() {
                   onMouseEnter={() => setHoveredHref(item.href)}
                   onClick={item.exact ? (e) => handleGoToHero(e) : undefined}
                   aria-current={active ? "page" : undefined}
-                  className={`relative px-4 py-1.5 rounded-full text-[13.5px] whitespace-nowrap transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--mot7km-glow)] ${
+                  className={`relative px-4 py-1.5 rounded-full text-sm whitespace-nowrap transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--mot7km-glow)] ${
                     active
                       ? "font-semibold text-white"
                       : "font-medium text-[var(--text-muted)] hover:text-[var(--text-primary)]"
@@ -216,7 +216,7 @@ export default function NavbarDesktop() {
             target="_blank"
             rel="noopener noreferrer"
             onClick={handleTrialClick()}
-            className="inline-flex items-center gap-2 h-10 px-5 rounded-full btn-primary font-display font-bold text-[13px] whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--mot7km-glow)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-obsidian)]"
+            className="inline-flex items-center gap-2 h-10 px-5 rounded-full btn-primary font-display font-bold text-[0.8125rem] whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--mot7km-glow)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-obsidian)]"
           >
             <span>{isRtl ? "جرّب 14 يوم مجاناً" : "Try 14 Days Free"}</span>
             <ArrowRight

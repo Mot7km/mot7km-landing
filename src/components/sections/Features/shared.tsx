@@ -981,7 +981,7 @@ export function FeaturesHeader({ isRtl }: { isRtl: boolean }) {
       </div>
 
       <div className="lg:col-span-5">
-        <p className="text-sm sm:text-[15.5px] text-[var(--text-secondary)] leading-[1.7] max-w-[46ch] lg:ms-auto">
+        <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-[1.7] max-w-[46ch] lg:ms-auto">
           {isRtl
             ? "اختار أو اسكرول على أي ميزة عشان تستعرضها وتجرّبها بشكل حي جوه الاستوديو الزجاجي."
             : "Tap or scroll any capability to test its live interactive preview inside the frosted studio."}
@@ -1017,7 +1017,7 @@ export function FeaturesBottomCta({
 
           <Link
             href="/features"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[44px] sm:min-h-[40px] px-5 rounded-xl btn-primary font-display font-bold text-xs sm:text-[13.5px] whitespace-nowrap group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--mot7km-glow)]"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[44px] sm:min-h-[40px] px-5 rounded-xl btn-primary font-display font-bold text-xs sm:text-sm whitespace-nowrap group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--mot7km-glow)]"
           >
             <span>
               {isRtl ? "استكشف باقي المميزات" : "Explore All Features"}

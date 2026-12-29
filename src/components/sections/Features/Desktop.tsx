@@ -165,7 +165,7 @@ function FeatureShowcaseAct({
                     </div>
 
                     <h3
-                      className={`font-display font-bold text-[19px] leading-snug mb-1.5 transition-colors duration-200 ${
+                      className={`font-display font-bold text-[1.1875rem] leading-snug mb-1.5 transition-colors duration-200 ${
                         active
                           ? "text-white"
                           : "text-[var(--text-secondary)] group-hover:text-white"
@@ -210,7 +210,7 @@ function FeatureShowcaseAct({
                 <span className="flex items-center justify-center w-7 h-7 rounded-lg bg-[var(--brand-ocean)]/25 border border-[var(--mot7km-glow)]/40 text-[var(--sky-soft)] shrink-0">
                   <ActiveIcon size={14} aria-hidden="true" />
                 </span>
-                <div className="text-[13.5px] font-display font-bold text-white truncate">
+                <div className="text-sm font-display font-bold text-white truncate">
                   {isRtl ? activeChapter.titleAr : activeChapter.titleEn}
                 </div>
               </div>

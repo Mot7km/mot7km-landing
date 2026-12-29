@@ -21,10 +21,11 @@ Complete 3-class × 5-sub-tier viewport system covering compact smartphones (`32
 | `tablet:xl` | `960px – 999px` | Split-screen laptop / foldable landscape | 2–8 | `32px` | `904px` | `40×40px` |
 | `tablet:xxl` | `1000px – 1023px` | Upper tablet bridge before desktop | 2–8 | `32px` | `960px` | `40×40px` |
 | `desktop:sm` | `1024px – 1279px` | iPad Pro landscape (touch!), small laptops | 12 | `32px` | `1024px` | `40×40px` (`44px` if coarse) |
-| `desktop:md` | `1280px – 1439px` | MacBook Air 13", standard laptops (`1280×720`) | 12 | `40px` | `1200px` | `36–40px` |
-| `desktop:lg` | `1440px – 1919px` | **Design Anchor (`1440×900`)**, MacBook Pro 14"/16" | 12 | `40px` | `1280px` | `36–40px` |
-| `desktop:xl` | `1920px – 2559px` | Full HD (`1920×1080`), 21:9 Entry Ultrawide | 12 | `48px` | `86rem` (~`1462px` @17px) | `36–40px` |
-| `desktop:xxl` | `2560px – 3840px+` | QHD (`2560×1440`), 3440px UW, **4K UHD (`3840×2160`)** | 12 | `56px` | `88rem` (~`1584–1760px`) | `36–40px` |
+| `desktop:md` | `1280px – 1439px` | MacBook Air 13", standard laptops (`1280×720`) | 12 | `40px` | `78rem` (`1248px`) | `36–40px` |
+| `desktop:lg` | `1440px – 1919px` | **Design Anchor (`1440×900`)**, MacBook Pro 14"/16" | 12 | `40px` | `85rem` (`1360px`) | `36–40px` |
+| `desktop:xl` | `1920px – 2559px` | Full HD (`1920×1080`), 21:9 Entry Ultrawide | 12 | `40px` | `96rem` (`1632px` @17px) | `36–40px` |
+| `desktop:xxl` | `2560px – 3439px` | **2K / 2K Ultrawide (`2560×1080`, `2560×1440`)** | 12 | `40px` | `108rem` (`2052px` @19px) | `36–40px` |
+| `desktop:xxl` | `3440px – 3840px+` | 3440px Ultrawide, **4K UHD (`3840×2160`)** | 12 | `40px` | `118rem` (`2478px` @21px) | `36–40px` |
 
 ---
 
@@ -68,38 +69,60 @@ On `2560px`–`3840px` monitors, two opposite failures ruin SaaS sites:
 1. **Stretched edge-to-edge layout:** Paragraphs become 180 characters wide and cards flatten into awkward ribbons.
 2. **Postage-stamp island:** A rigid `1280px` container at `16px` root font leaves 66% empty void and tiny hard-to-read text.
 
-**Solution: Gentle Optical Root Scaling + Bounded `rem` Containers + Full-Bleed Atmospheric Backdrops:**
+**Solution: CSS-Variable `--container-max` + Gentle Optical Root Scaling + Full-Bleed Atmospheric Backdrops:**
 
 ```css
-/* Optical Root Scale — preserves rem proportions without breaking zoom */
+@import "tailwindcss";
+@source "../"; /* Ensures Tailwind v4 + Turbopack dev scans Adaptive subfolders */
+
+:root {
+  --container-max: 78rem; /* 1248px @ 16px (Laptop 1280px) */
+}
+
 html {
   font-size: 16px;
 }
 
+@media (min-width: 1440px) {
+  :root {
+    --container-max: 85rem; /* 1360px @ 16px (Desktop 1440px) */
+  }
+}
+
 @media (min-width: 1920px) {
   html {
-    font-size: 17px; /* +6.25% on FHD / large desktop */
+    font-size: 17px;
+  }
+  :root {
+    --container-max: 96rem; /* 1632px @ 17px (~85% of FHD 1920px) */
   }
 }
 
 @media (min-width: 2560px) {
   html {
-    font-size: 18px; /* +12.5% on QHD / 2K */
+    font-size: 19px;
+  }
+  :root {
+    --container-max: 108rem; /* 2052px @ 19px (~80% of 2K Ultrawide 2560px) */
   }
 }
 
 @media (min-width: 3440px) {
   html {
-    font-size: 20px; /* +25% on 3440px Ultrawide & 3840px 4K UHD */
+    font-size: 21px;
+  }
+  :root {
+    --container-max: 118rem; /* 2478px @ 21px (~65–72% of 3440px UW / 4K 3840px) */
   }
 }
 ```
 
-> **Check the math on `3840×2160` (4K @ 100% OS scaling):**
-> - A `max-w-[80rem]` container (`1280px` at `1440px`) becomes `1600px` crisp optical width — proportional, readable, and commanding.
-> - Body copy stays capped at `max-w-[60ch–65ch]` so line length never degrades.
-> - Atmospheric backgrounds (blueprint grid, subtle film grain, section top-hairlines) remain **full-bleed `100%`** across the entire `3840px` canvas so there are never ugly hard vertical borders.
-> - **Accessibility caveat:** Use `px` media queries for `html { font-size }` and verify browser zoom (`125%–200%`) does not clip headers or sticky navbars.
+> **Production Lessons Verified Live:**
+> - **`rem` Desktop Typography:** Always use `rem`-based text utilities (`text-sm`, `text-base`, `text-[1.1875rem]`) on desktop instead of fixed pixel overrides (`text-[15.5px]`, `text-[13.5px]`) so body copy and UI controls scale harmoniously with `html { font-size }` on 2K Ultrawide & 4K while reading measure stays capped at `max-w-[44ch–65ch]`.
+> - **Single Editorial Rail:** Share `max-w-[var(--container-max)]` across Navbar, Hero, and all primary sections so edges align down one razor-straight vertical line on every desktop width.
+> - **Full-Bleed Atmospheric Canvas:** Keep blueprint grids, subtle grain, and hairline dividers spanning `100%` width across `2560px–3840px` so there are never hard vertical box edges.
+> - **Tailwind v4 `@source "../";`:** Adding `@source "../";` directly under `@import "tailwindcss";` guarantees newly created Adaptive component subfolders are reliably scanned by Turbopack dev mode (avoiding missing-utility races when editing CSS and TSX together).
+> - **Accessibility:** Use `px` media queries for `html { font-size }` and verify browser zoom (`125%–200%`) does not clip sticky headers.
 
 ---
 

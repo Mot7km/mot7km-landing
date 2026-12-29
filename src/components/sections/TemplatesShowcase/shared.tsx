@@ -128,7 +128,7 @@ export function TemplatesHeader({ isRtl }: { isRtl: boolean }) {
         )}
       </h2>
 
-      <p className="text-sm sm:text-[15.5px] text-[var(--text-secondary)] leading-[1.7] max-w-[54ch] mx-auto">
+      <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-[1.7] max-w-[54ch] mx-auto">
         {isRtl
           ? "بدّل بين القوالب وجرّب المنيو الحيّ فوراً بدون تنزيل أي تطبيق."
           : "Switch between industry presets and experience a live app-less storefront immediately."}
@@ -176,7 +176,7 @@ export function TemplatesTabs({
                 role="tab"
                 aria-selected={selected}
                 onClick={() => onSelect(idx)}
-                className={`relative inline-flex items-center gap-2 min-h-[42px] sm:min-h-[40px] px-4 sm:px-5 rounded-full text-xs sm:text-[13.5px] whitespace-nowrap transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--mot7km-glow)] ${
+                className={`relative inline-flex items-center gap-2 min-h-[42px] sm:min-h-[40px] px-4 sm:px-5 rounded-full text-xs sm:text-sm whitespace-nowrap transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--mot7km-glow)] ${
                   selected
                     ? "font-semibold text-white"
                     : "font-medium text-[var(--text-muted)] hover:text-[var(--text-primary)]"

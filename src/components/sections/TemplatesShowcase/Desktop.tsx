@@ -89,7 +89,7 @@ export default function TemplatesShowcaseDesktop() {
           layoutId="templates-tab-desktop"
         />
 
-        <motion.div style={{ y: stageY, scale: stageScale }} className="max-w-[74rem] mx-auto">
+        <motion.div style={{ y: stageY, scale: stageScale }} className="w-full">
           <SpotlightCard
             variant="sky"
             radiusClass="rounded-[28px]"
@@ -136,7 +136,7 @@ export default function TemplatesShowcaseDesktop() {
                         : activeTemplate.sampleBrandEn}
                     </h3>
 
-                    <p className="text-[15.5px] text-[var(--text-secondary)] leading-[1.7] max-w-[44ch] mb-5">
+                    <p className="text-base text-[var(--text-secondary)] leading-[1.7] max-w-[44ch] mb-5">
                       {isRtl ? activeTemplate.descAr : activeTemplate.descEn}
                     </p>
 
@@ -195,7 +195,7 @@ export default function TemplatesShowcaseDesktop() {
                 </AnimatePresence>
               </div>
 
-              <div className="col-span-6 relative flex items-center justify-center min-h-[460px]">
+              <div className="col-span-6 relative flex items-center justify-center min-h-[29rem] xl:min-h-[31rem]">
                 <motion.button
                   type="button"
                   onClick={() => setActiveIndex(prevIndex)}
@@ -205,14 +205,14 @@ export default function TemplatesShowcaseDesktop() {
                       : `View ${prevTemplate.nameEn} template`
                   }
                   style={{ y: sidePhonesY }}
-                  className="absolute start-2 xl:start-4 w-44 opacity-30 hover:opacity-55 transition-all duration-300 -rotate-6 scale-90 hover:scale-95 cursor-pointer z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--mot7km-glow)] rounded-3xl"
+                  className="absolute start-2 xl:start-6 w-[11rem] xl:w-[12.5rem] opacity-30 hover:opacity-55 transition-all duration-300 -rotate-6 scale-90 hover:scale-95 cursor-pointer z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--mot7km-glow)] rounded-3xl"
                 >
                   <Image
                     src={prevTemplate.image}
                     alt=""
                     width={600}
                     height={1200}
-                    sizes="176px"
+                    sizes="200px"
                     loading="lazy"
                     className="w-full h-auto drop-shadow-[0_20px_40px_rgba(2,6,23,0.85)]"
                   />
@@ -227,20 +227,20 @@ export default function TemplatesShowcaseDesktop() {
                       : `View ${nextTemplate.nameEn} template`
                   }
                   style={{ y: sidePhonesY }}
-                  className="absolute end-2 xl:end-4 w-44 opacity-30 hover:opacity-55 transition-all duration-300 rotate-6 scale-90 hover:scale-95 cursor-pointer z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--mot7km-glow)] rounded-3xl"
+                  className="absolute end-2 xl:end-6 w-[11rem] xl:w-[12.5rem] opacity-30 hover:opacity-55 transition-all duration-300 rotate-6 scale-90 hover:scale-95 cursor-pointer z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--mot7km-glow)] rounded-3xl"
                 >
                   <Image
                     src={nextTemplate.image}
                     alt=""
                     width={600}
                     height={1200}
-                    sizes="176px"
+                    sizes="200px"
                     loading="lazy"
                     className="w-full h-auto drop-shadow-[0_20px_40px_rgba(2,6,23,0.85)]"
                   />
                 </motion.button>
 
-                <motion.div style={{ y: activePhoneY }} className="relative z-20 w-[248px]">
+                <motion.div style={{ y: activePhoneY }} className="relative z-20 w-[16rem] xl:w-[17.5rem]">
                   <AnimatePresence mode="wait">
                     <motion.div
                       key={activeTemplate.id}
@@ -258,7 +258,7 @@ export default function TemplatesShowcaseDesktop() {
                         }
                         width={600}
                         height={1200}
-                        sizes="248px"
+                        sizes="280px"
                         loading="lazy"
                         className="w-full h-auto drop-shadow-[0_32px_68px_rgba(2,6,23,0.95)]"
                       />

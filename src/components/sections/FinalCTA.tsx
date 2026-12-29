@@ -63,7 +63,7 @@ export default function FinalCTA() {
       dir={isRtl ? "rtl" : "ltr"}
       className="relative py-20 sm:py-24 bg-transparent overflow-x-clip"
     >
-      <ResponsiveContainer size="narrow" className="relative z-10 max-w-[66rem]">
+      <ResponsiveContainer size="default" className="relative z-10">
         <motion.div
           ref={cardRef}
           style={{ y: cardY, scale: cardScale }}
