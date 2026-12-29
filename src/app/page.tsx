@@ -10,7 +10,7 @@ import Footer from "@/components/layout/Footer";
 
 export default function Home() {
   return (
-    <main className="min-h-screen max-w-screen bg-transparent text-text-primary">
+    <main className="min-h-[100dvh] w-full bg-transparent text-text-primary">
       <Hero />
       <ProblemSolution />
       <Features />

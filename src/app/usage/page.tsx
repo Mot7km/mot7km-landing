@@ -19,7 +19,7 @@ export default function AcceptableUsePolicy() {
   return (
     <main
       dir={isRtl ? "rtl" : "ltr"}
-      className="min-h-screen flex flex-col bg-transparent text-white"
+      className="min-h-[100dvh] flex flex-col bg-transparent text-white"
     >
       <div className="flex-1 pt-14 sm:pt-20 pb-20 sm:pb-24 px-5 sm:px-8 relative z-10">
         <div className="max-w-4xl mx-auto">

@@ -161,7 +161,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="min-h-full flex flex-col font-sans bg-transparent text-text-primary overflow-x-clip pt-[72px] selection:bg-[var(--mot7km-glow)]/25 selection:text-white">
+      <body className="min-h-full flex flex-col font-sans bg-transparent text-text-primary overflow-x-clip pt-[64px] md:pt-[72px] selection:bg-[var(--mot7km-glow)]/25 selection:text-white">
         <ScrollProgressBar />
         <Mot7kmBackground mode="fixed" />
         <I18nProvider>

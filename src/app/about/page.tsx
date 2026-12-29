@@ -154,7 +154,7 @@ export default function AboutPage() {
   return (
     <main
       dir={isRtl ? "rtl" : "ltr"}
-      className="min-h-screen flex flex-col bg-transparent text-white"
+      className="min-h-[100dvh] flex flex-col bg-transparent text-white"
     >
       {/* 1. Architectural Hero */}
       <section className="relative pt-14 sm:pt-20 pb-16 sm:pb-20 px-5 sm:px-8">

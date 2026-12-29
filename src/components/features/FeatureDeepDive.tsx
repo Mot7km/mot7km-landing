@@ -61,6 +61,7 @@ export default function FeatureDeepDive({ data }: FeatureDeepDiveProps) {
                     src={dive.image} 
                     alt={t(dive.titleKey)} 
                     fill 
+                    sizes="(max-width: 767px) 100vw, (max-width: 1023px) 90vw, 50vw"
                     className="object-cover object-top opacity-90 group-hover:opacity-100 transition-opacity" 
                     unoptimized 
                   />

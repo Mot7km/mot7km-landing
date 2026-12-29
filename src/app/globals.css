@@ -83,6 +83,16 @@
   --font-sans: var(--font-sans-active);
   --font-latin: var(--font-jakarta), system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), Consolas, monospace;
+
+  /* Responsive & Adaptive Pro Max Breakpoints (320px -> 3840px+) */
+  --breakpoint-mob-md: 23.4375rem; /* 375px — iPhone 7 / SE2 / SE3 */
+  --breakpoint-mob-lg: 25.875rem;  /* 414px — Large phones / Pro Max */
+  --breakpoint-mob-xl: 30rem;      /* 480px — Phablets / compact landscape */
+  --breakpoint-tab-md: 51.25rem;   /* 820px — iPad Air portrait */
+  --breakpoint-tab-lg: 56.25rem;   /* 900px — Wide portrait tablets */
+  --breakpoint-fhd: 120rem;        /* 1920px — Full HD desktop */
+  --breakpoint-qhd: 160rem;        /* 2560px — QHD / 2K desktop */
+  --breakpoint-4k: 215rem;         /* 3440px — Ultrawide / 4K UHD */
 }
 
 :root,
@@ -660,6 +670,46 @@ html[lang="ar"] .eyebrow-latin {
 .safe-padding {
   padding-left: env(safe-area-inset-left);
   padding-right: env(safe-area-inset-right);
+}
+
+.pt-safe {
+  padding-top: max(0.75rem, env(safe-area-inset-top));
+}
+
+.pb-safe {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+/* =========================================================
+   4K & Ultrawide Optical Root Scaling (320px -> 3840px+)
+   ========================================================= */
+html {
+  font-size: 16px;
+}
+
+@media (min-width: 1920px) {
+  html {
+    font-size: 17px;
+  }
+}
+
+@media (min-width: 2560px) {
+  html {
+    font-size: 18px;
+  }
+}
+
+@media (min-width: 3440px) {
+  html {
+    font-size: 20px;
+  }
+}
+
+/* Apply hover lift strictly on fine pointer devices (protects iPad Pro touch) */
+@media (hover: hover) and (pointer: fine) {
+  .hover-elevate:hover {
+    transform: translateY(-3px);
+  }
 }
 
 .scroll-fade-mask {

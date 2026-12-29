@@ -88,7 +88,7 @@ export default function FeatureHero({ data }: FeatureHeroProps) {
               {data.hero.frameType === 'mobile' ? (
                 <div className="absolute inset-0 bg-[#0c0c0c] rounded-[3rem] border-[8px] border-surface/50 shadow-[0_30px_100px_-20px_rgba(0,0,0,0.8)] overflow-hidden">
                   <div className="absolute top-0 left-1/2 -translate-x-1/2 w-1/3 h-6 bg-surface/50 rounded-b-2xl z-20 backdrop-blur-md" />
-                  <Image src={data.hero.image} alt="Feature Mockup" fill className="object-cover object-top" unoptimized priority />
+                  <Image src={data.hero.image} alt="Feature Mockup" fill sizes="(max-width: 639px) 280px, 320px" className="object-cover object-top" unoptimized priority />
                   <div className="absolute inset-0 ring-1 ring-inset ring-white/10 rounded-[2.5rem] pointer-events-none z-30" />
                 </div>
               ) : (
@@ -101,7 +101,7 @@ export default function FeatureHero({ data }: FeatureHeroProps) {
                     </div>
                   </div>
                   <div className="relative flex-1">
-                    <Image src={data.hero.image} alt="Feature Mockup" fill className="object-cover object-top" unoptimized priority />
+                    <Image src={data.hero.image} alt="Feature Mockup" fill sizes="(max-width: 767px) 100vw, (max-width: 1023px) 80vw, 672px" className="object-cover object-top" unoptimized priority />
                   </div>
                   <div className="absolute inset-0 ring-1 ring-inset ring-white/10 rounded-2xl pointer-events-none z-30" />
                 </div>

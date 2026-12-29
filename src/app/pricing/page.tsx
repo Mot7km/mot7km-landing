@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 
 export default function PricingPage() {
   return (
-    <main className="min-h-screen bg-transparent text-text-primary pt-6">
+    <main className="min-h-[100dvh] bg-transparent text-text-primary pt-6">
       <Pricing />
       <div className="divider-hairline" />
       <FAQ />

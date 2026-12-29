@@ -81,7 +81,7 @@ export default function DemoPage() {
   ] as const;
 
   return (
-    <main className="min-h-screen bg-transparent text-text-primary flex flex-col">
+    <main className="min-h-[100dvh] bg-transparent text-text-primary flex flex-col">
       {/* Live Interactive Templates & Scannable QR Stage */}
       <div className="pt-4">
         <TemplatesShowcase />

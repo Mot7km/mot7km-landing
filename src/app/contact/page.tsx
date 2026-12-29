@@ -62,7 +62,7 @@ export default function ContactPage() {
   return (
     <main
       dir={isRtl ? "rtl" : "ltr"}
-      className="min-h-screen bg-transparent text-text-primary flex flex-col"
+      className="min-h-[100dvh] bg-transparent text-text-primary flex flex-col"
     >
       <section className="relative pt-14 sm:pt-20 pb-20 sm:pb-24">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">

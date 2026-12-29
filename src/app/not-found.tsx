@@ -9,7 +9,7 @@ export default function NotFound() {
   const { t } = useTranslation();
 
   return (
-    <div className="min-h-screen w-full bg-background flex items-center justify-center px-4 py-12 relative overflow-hidden">
+    <div className="min-h-[100dvh] w-full bg-background flex items-center justify-center px-4 py-12 relative overflow-hidden">
       {/* Subtle animated background glow */}
       <motion.div
         className="absolute -top-1/2 -left-1/2 w-full h-full bg-primary/5 rounded-full blur-3xl pointer-events-none"

@@ -34,7 +34,7 @@ export default function DeleteAccountPage() {
   return (
     <main
       dir={isRtl ? "rtl" : "ltr"}
-      className="min-h-screen bg-transparent text-text-primary flex flex-col"
+      className="min-h-[100dvh] bg-transparent text-text-primary flex flex-col"
     >
       <section className="flex-1 pt-14 sm:pt-20 pb-20 sm:pb-24">
         <div className="mx-auto max-w-2xl px-5 sm:px-8">

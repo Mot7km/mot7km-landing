@@ -95,6 +95,7 @@ export default function SolutionContent({ data }: SolutionContentProps) {
                 src={data.hero.image}
                 alt={t(data.hero.titleKey)}
                 fill
+                sizes="(max-width: 767px) 100vw, (max-width: 1023px) 80vw, 512px"
                 className="object-cover object-top opacity-95 group-hover:scale-105 transition-transform duration-700"
                 unoptimized
                 priority

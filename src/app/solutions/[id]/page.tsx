@@ -70,7 +70,7 @@ export default async function SolutionPage({ params }: { params: Promise<{ id: s
 
   return (
     <>
-      <main className="min-h-screen">
+      <main className="min-h-[100dvh]">
         <SolutionContent data={data} />
       </main>
       <Footer />

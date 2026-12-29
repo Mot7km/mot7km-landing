@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function FeaturesPage() {
   return (
-    <main className="min-h-screen bg-transparent text-text-primary pt-6">
+    <main className="min-h-[100dvh] bg-transparent text-text-primary pt-6">
       <Features />
       <div className="divider-hairline" />
       <HowItWorks />

@@ -74,7 +74,7 @@ export default async function FeaturePage({ params }: { params: Promise<{ id: st
 
   return (
     <>
-      <main className="min-h-screen">
+      <main className="min-h-[100dvh]">
         <FeatureHero data={data} />
         <FeatureCapabilities data={data} />
         <FeatureDeepDive data={data} />
