@@ -204,7 +204,7 @@ export default function HowItWorks() {
                 )}
               </h2>
 
-              <p className="text-sm sm:text-[15.5px] text-[var(--text-secondary)] leading-[1.7] max-w-[50ch]">
+              <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-[1.7] max-w-[50ch]">
                 {isRtl
                   ? "بدون خبرة تقنية أو انتظار مصممين — أو ابعتلنا صور المنيو وهنجهزهولك بالكامل مجاناً."
                   : "Zero technical setup or designer delays — or simply send your menu photos and we onboard you free."}
@@ -370,9 +370,9 @@ export default function HowItWorks() {
                 }
                 width={600}
                 height={1200}
-                sizes="(max-width: 640px) 232px, 276px"
+                sizes="(max-width: 640px) 232px, 340px"
                 loading="lazy"
-                className="relative z-10 w-[232px] sm:w-[276px] h-auto drop-shadow-[0_32px_70px_rgba(2,6,23,0.94)]"
+                className="relative z-10 w-[14.5rem] sm:w-[17.5rem] lg:w-[19rem] xl:w-[21rem] h-auto drop-shadow-[0_32px_70px_rgba(2,6,23,0.94)]"
               />
 
               {/* Live Synced Machined Glass Step Status Pill */}

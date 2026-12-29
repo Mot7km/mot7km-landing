@@ -15,6 +15,7 @@ import {
 import FinalCTA from "@/components/sections/FinalCTA";
 import Footer from "@/components/layout/Footer";
 import SpotlightCard from "@/components/ui/SpotlightCard";
+import { ResponsiveContainer } from "@/components/responsive/ResponsiveContainer";
 import LtrNumber from "@/components/ui/LtrNumber";
 import { buildWhatsAppUrl } from "@/lib/constants";
 import { getActiveRefCode } from "@/lib/attribution";
@@ -238,7 +239,7 @@ export default function BlogPage() {
       className="min-h-[100dvh] bg-transparent text-text-primary flex flex-col"
     >
       <section className="relative pt-14 sm:pt-20 pb-20 sm:pb-24">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <ResponsiveContainer size="default">
           {/* Editorial Blog Header */}
           <motion.div
             initial={{ opacity: 0, y: 14 }}
@@ -394,7 +395,7 @@ export default function BlogPage() {
                 : "No articles match your search."}
             </div>
           )}
-        </div>
+        </ResponsiveContainer>
       </section>
 
       {/* Clean Obsidian Article Reader Modal */}

@@ -15,6 +15,7 @@ import {
 import TemplatesShowcase from "@/components/sections/TemplatesShowcase";
 import Footer from "@/components/layout/Footer";
 import SpotlightCard from "@/components/ui/SpotlightCard";
+import { ResponsiveContainer } from "@/components/responsive/ResponsiveContainer";
 import { buildWhatsAppUrl } from "@/lib/constants";
 import { getActiveRefCode } from "@/lib/attribution";
 
@@ -92,7 +93,7 @@ export default function DemoPage() {
         dir={isRtl ? "rtl" : "ltr"}
         className="relative py-20 sm:py-24 bg-transparent overflow-x-clip"
       >
-        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <ResponsiveContainer size="default">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
             {/* Start: Copy & Guarantees */}
             <motion.div
@@ -286,7 +287,7 @@ export default function DemoPage() {
               </SpotlightCard>
             </motion.div>
           </div>
-        </div>
+        </ResponsiveContainer>
       </section>
 
       <Footer />

@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import { Scale, ShieldCheck, FileText } from "lucide-react";
 import Footer from "@/components/layout/Footer";
 import SpotlightCard from "@/components/ui/SpotlightCard";
+import { ResponsiveContainer } from "@/components/responsive/ResponsiveContainer";
 
 export default function AcceptableUsePolicy() {
   const { t, i18n } = useTranslation();
@@ -21,8 +22,8 @@ export default function AcceptableUsePolicy() {
       dir={isRtl ? "rtl" : "ltr"}
       className="min-h-[100dvh] flex flex-col bg-transparent text-white"
     >
-      <div className="flex-1 pt-14 sm:pt-20 pb-20 sm:pb-24 px-5 sm:px-8 relative z-10">
-        <div className="max-w-4xl mx-auto">
+      <div className="flex-1 pt-14 sm:pt-20 pb-20 sm:pb-24 relative z-10">
+        <ResponsiveContainer size="narrow">
           <motion.header
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
@@ -97,7 +98,7 @@ export default function AcceptableUsePolicy() {
               <span>{isRtl ? "سياسة الخصوصية" : "Privacy Policy"}</span>
             </Link>
           </div>
-        </div>
+        </ResponsiveContainer>
       </div>
 
       <Footer />

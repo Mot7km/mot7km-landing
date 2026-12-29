@@ -15,6 +15,7 @@ import {
 import FAQ from "@/components/sections/FAQ";
 import Footer from "@/components/layout/Footer";
 import SpotlightCard from "@/components/ui/SpotlightCard";
+import { ResponsiveContainer } from "@/components/responsive/ResponsiveContainer";
 import LtrNumber from "@/components/ui/LtrNumber";
 import { BRAND, buildWhatsAppUrl } from "@/lib/constants";
 import { getActiveRefCode } from "@/lib/attribution";
@@ -65,7 +66,7 @@ export default function ContactPage() {
       className="min-h-[100dvh] bg-transparent text-text-primary flex flex-col"
     >
       <section className="relative pt-14 sm:pt-20 pb-20 sm:pb-24">
-        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <ResponsiveContainer size="default">
           {/* Header */}
           <motion.div
             initial={{ opacity: 0, y: 14 }}
@@ -317,7 +318,7 @@ export default function ContactPage() {
               </button>
             </form>
           </SpotlightCard>
-        </div>
+        </ResponsiveContainer>
       </section>
 
       <div className="divider-hairline" />

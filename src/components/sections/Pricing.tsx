@@ -305,7 +305,7 @@ export default function Pricing() {
             )}
           </h2>
 
-          <p className="text-sm sm:text-[15.5px] text-[var(--text-secondary)] leading-[1.7] max-w-[58ch] mx-auto mb-8">
+          <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-[1.7] max-w-[58ch] mx-auto mb-8">
             {isRtl
               ? "ابدأ بـ 14 يوم تجربة مجانية لباقة Pro بدون بطاقة • والسنوي = 10 شهور فقط (شهرين هدية)."
               : "Start with a 14-day free Pro Brand trial with no card • Annual billing = 10 months only (2 months free)."}
@@ -563,7 +563,7 @@ export default function Pricing() {
                   {(isRtl ? plan.featuresAr : plan.featuresEn).map((feat) => (
                     <li
                       key={feat}
-                      className="flex items-start gap-2.5 text-[13.5px] sm:text-sm text-[var(--text-primary)]/90 leading-relaxed"
+                      className="flex items-start gap-2.5 text-sm text-[var(--text-primary)]/90 leading-relaxed"
                     >
                       <Check
                         size={15.5}
@@ -587,7 +587,7 @@ export default function Pricing() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={handlePlanClick(planMsg)}
-                  className={`w-full h-[46px] px-4 rounded-xl font-display font-bold text-xs sm:text-[13.5px] inline-flex items-center justify-center whitespace-nowrap transition-all duration-200 active:scale-[0.98] relative z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--mot7km-glow)] ${
+                  className={`w-full h-[46px] px-4 rounded-xl font-display font-bold text-xs sm:text-sm inline-flex items-center justify-center whitespace-nowrap transition-all duration-200 active:scale-[0.98] relative z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--mot7km-glow)] ${
                     isPro
                       ? "btn-shimmer bg-[linear-gradient(135deg,#E5C158_0%,#F3D98B_100%)] hover:brightness-105 text-[#050914] shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_12px_28px_-8px_rgba(212,175,55,0.45)]"
                       : isStarter
@@ -680,7 +680,7 @@ export default function Pricing() {
                   )}
                 </h3>
 
-                <p className="text-sm sm:text-[15.5px] text-[var(--text-secondary)] leading-[1.7] mb-6 max-w-[50ch] mx-auto lg:mx-0">
+                <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-[1.7] mb-6 max-w-[50ch] mx-auto lg:mx-0">
                   {isRtl ? (
                     <>
                       احصل على باقة{" "}
@@ -758,7 +758,7 @@ export default function Pricing() {
         </motion.div>
 
         {/* Frosted Glass InstaPay Manual Payment Strip */}
-        <div className="glass-bezel rounded-2xl max-w-5xl mx-auto">
+        <div className="glass-bezel rounded-2xl w-full">
           <div className="glass-obsidian rounded-[15px] px-4 py-3.5 sm:px-6 sm:py-4 flex flex-col md:flex-row items-center justify-between gap-4">
             <div className="flex flex-wrap items-center justify-center md:justify-start gap-3">
               <InstaPayBadge />

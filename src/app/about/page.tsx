@@ -20,6 +20,7 @@ import {
 import Footer from "@/components/layout/Footer";
 import FinalCTA from "@/components/sections/FinalCTA";
 import SpotlightCard from "@/components/ui/SpotlightCard";
+import { ResponsiveContainer } from "@/components/responsive/ResponsiveContainer";
 import { BRAND } from "@/lib/constants";
 
 interface Founder {
@@ -157,8 +158,8 @@ export default function AboutPage() {
       className="min-h-[100dvh] flex flex-col bg-transparent text-white"
     >
       {/* 1. Architectural Hero */}
-      <section className="relative pt-14 sm:pt-20 pb-16 sm:pb-20 px-5 sm:px-8">
-        <div className="mx-auto max-w-5xl text-center">
+      <section className="relative pt-14 sm:pt-20 pb-16 sm:pb-20">
+        <ResponsiveContainer size="default" className="text-center">
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
@@ -214,16 +215,16 @@ export default function AboutPage() {
               </Link>
             </div>
           </motion.div>
-        </div>
+        </ResponsiveContainer>
       </section>
 
       {/* 2. Why We Built Mot7km — 4 Core Pillars */}
-      <section className="relative py-12 sm:py-16 px-5 sm:px-8">
+      <section className="relative py-12 sm:py-16">
         <div
           aria-hidden="true"
           className="divider-hairline absolute top-0 inset-x-0"
         />
-        <div className="mx-auto max-w-7xl">
+        <ResponsiveContainer size="default">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {pillars.map((item, idx) => {
               const Icon = item.icon;
@@ -256,12 +257,12 @@ export default function AboutPage() {
               );
             })}
           </div>
-        </div>
+        </ResponsiveContainer>
       </section>
 
       {/* 3. Product Commitment Strip */}
-      <section className="py-10 sm:py-14 px-5 sm:px-8">
-        <div className="mx-auto max-w-5xl">
+      <section className="py-10 sm:py-14">
+        <ResponsiveContainer size="default">
           <SpotlightCard
             variant="sky"
             radiusClass="rounded-3xl"
@@ -304,16 +305,16 @@ export default function AboutPage() {
               </div>
             </div>
           </SpotlightCard>
-        </div>
+        </ResponsiveContainer>
       </section>
 
       {/* 4. Founding Team */}
-      <section className="relative py-16 sm:py-20 px-5 sm:px-8">
+      <section className="relative py-16 sm:py-20">
         <div
           aria-hidden="true"
           className="divider-hairline absolute top-0 inset-x-0"
         />
-        <div className="mx-auto max-w-7xl">
+        <ResponsiveContainer size="default">
           <div className="text-center max-w-2xl mx-auto mb-12">
             <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full glass-obsidian border border-white/10 text-[11px] font-latin font-semibold tracking-[0.12em] uppercase text-[var(--sky-soft)] mb-4">
               {isRtl ? "فريق التأسيس" : "FOUNDING TEAM"}
@@ -393,7 +394,7 @@ export default function AboutPage() {
               );
             })}
           </div>
-        </div>
+        </ResponsiveContainer>
       </section>
 
       <FinalCTA />
