@@ -3,6 +3,33 @@
 @variant dark (&:where(.dark, .dark *));
 
 @theme inline {
+  /* Core Mot7km Brand Tokens (DESIGN.md) */
+  --color-brand-ocean: var(--brand-ocean);
+  --color-brand-sky: var(--brand-sky);
+  --color-brand-glow: var(--mot7km-glow);
+  --color-brand-action: var(--brand-action);
+  --color-brand-action-hover: var(--brand-action-hover);
+  --color-brand-teal: var(--brand-teal);
+  --color-growth-teal: var(--growth-teal);
+  --color-whatsapp: var(--whatsapp-green);
+  --color-whatsapp-bright: var(--color-whatsapp);
+  --color-founding-gold: var(--founding-gold);
+  --color-founding-gold-deep: var(--founding-gold-deep);
+  --color-brand-gold: var(--brand-gold);
+  --color-brand-gold-soft: var(--brand-gold-soft);
+
+  /* Dark Obsidian & Midnight Command Surfaces */
+  --color-void: var(--bg-void);
+  --color-obsidian: var(--bg-obsidian);
+  --color-navy: var(--bg-navy);
+  --color-navy-glow: var(--cmd-glow);
+
+  /* Functional Semantic Colors */
+  --color-success: var(--color-success);
+  --color-warning: var(--color-warning);
+  --color-danger: var(--color-danger);
+
+  /* Semantic Aliases */
   --color-primary: var(--primary);
   --color-primary-dark: var(--primary-dark);
   --color-primary-light: var(--primary-light);
@@ -18,7 +45,6 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-surface: var(--surface);
-  
   --color-card: var(--card);
   --color-elevated: var(--elevated);
 
@@ -27,101 +53,175 @@
   --color-text-muted: var(--text-muted);
   --color-text-on-primary: var(--text-on-primary);
 
+  /* Fonts (compatible with current layout.tsx + ready for Alexandria/IBM/Jakarta/JetBrains) */
   --font-cairo: var(--font-cairo), sans-serif;
   --font-roboto: var(--font-roboto), sans-serif;
-  --font-sans: var(--font-cairo), var(--font-roboto), sans-serif;
+  --font-display: var(--font-alexandria, var(--font-cairo)), sans-serif;
+  --font-sans: var(--font-ibm-arabic, var(--font-cairo)), var(--font-jakarta, var(--font-roboto)), sans-serif;
+  --font-latin: var(--font-jakarta, var(--font-roboto)), sans-serif;
+  --font-mono: var(--font-jetbrains), Consolas, monospace;
 }
 
-:root {
-  --primary: #1683C7;
-  --primary-dark: #0B5A8A;
-  --primary-light: #38BDF8;
-
-  --secondary: #0F766E;
-  --secondary-dark: #115E59;
-  --secondary-light: #2DD4BF;
-
-  --accent: #06B6D4;
-  --accent-dark: #0891B2;
-  --accent-light: #67E8F9;
-
-  --background: #F4F6FB;
-  --foreground: #0F172A;
-  --surface: #FFFFFF;
-
-  --card: #FFFFFF;
-  --elevated: #EBF0F7;
-
-  --text-primary: #0F172A;
-  --text-secondary: #475569;
-  --text-muted: #64748B;
-  --text-on-primary: #FFFFFF;
-
-  --card-border: rgba(203, 213, 225, 0.6);
-  --glass-bg: rgba(255, 255, 255, 0.88);
-  --glass-border: rgba(226, 232, 240, 0.8);
-}
-
+:root,
 .dark {
-  --background: #030712;
-  --foreground: #F8FAFC;
-  --surface: #0B1329;
+  /* Backgrounds — Dark Obsidian Luxury (Locked Primary Theme) */
+  --bg-void: #040813;
+  --bg-obsidian: #050914;
+  --bg-navy: #0B1226;
+  --bg-surface: #11192E;
 
-  --card: #0F172A;
-  --elevated: #1E293B;
+  /* Brand Anchors (Measured from Official Mot7km Logo & DESIGN.md) */
+  --brand-ocean: #106BA3;
+  --brand-sky: #188AC2;
+  --mot7km-ocean: #106BA3;
+  --mot7km-sky: #188AC2;
+  --mot7km-glow: #38BDF8;
+  --brand-gradient: linear-gradient(135deg, #106BA3 0%, #188AC2 100%);
+  --brand-action: #2563EB;
+  --brand-action-hover: #1D4ED8;
+  --brand-teal: #0D9488;
+  --brand-teal-bright: #14B8A6;
+  --growth-teal: #14B8A6;
 
+  /* Restricted VIP & Seasonal Gold Accents */
+  --brand-gold: #EAB308;
+  --brand-gold-soft: #FDE047;
+  --founding-gold: #F3D98B;
+  --founding-gold-deep: #D4AF37;
+
+  /* Functional Constants (Dark Mode) */
+  --whatsapp-green: #16A34A;
+  --color-whatsapp: #22C55E;
+  --color-success: #34D399;
+  --color-warning: #FBBF24;
+  --color-danger: #F87171;
+  --color-shimmer: rgba(248, 250, 252, 0.08);
+
+  /* Theme 1: Midnight Command Surface & Grid Tokens */
+  --cmd-bg-deep: #0B1226;
+  --cmd-bg: #11192E;
+  --cmd-glow: #182B5B;
+  --cmd-grid: rgba(148, 163, 184, 0.06);
+  --cmd-glass: rgba(255, 255, 255, 0.055);
+  --cmd-glass-border: rgba(148, 163, 184, 0.24);
+
+  /* Typography & Glass Borders */
   --text-primary: #F8FAFC;
   --text-secondary: #CBD5E1;
   --text-muted: #94A3B8;
   --text-on-primary: #FFFFFF;
+  --border-glass: rgba(255, 255, 255, 0.10);
 
-  --card-border: rgba(255, 255, 255, 0.08);
-  --glass-bg: rgba(15, 23, 42, 0.75);
-  --glass-border: rgba(255, 255, 255, 0.1);
+  /* Semantic Aliases */
+  --primary: #188AC2;
+  --primary-dark: #106BA3;
+  --primary-light: #38BDF8;
+
+  --secondary: #0D9488;
+  --secondary-dark: #0F766E;
+  --secondary-light: #14B8A6;
+
+  --accent: #14B8A6;
+  --accent-dark: #0D9488;
+  --accent-light: #38BDF8;
+
+  --background: #050914;
+  --foreground: #F8FAFC;
+  --surface: #0B1226;
+  --card: #11192E;
+  --elevated: #182B5B;
+
+  --card-border: rgba(255, 255, 255, 0.10);
+  --glass-bg: rgba(11, 18, 38, 0.78);
+  --glass-border: rgba(255, 255, 255, 0.10);
+
+  /* Shape Tokens (DESIGN.md) */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-pill: 9999px;
+
+  color-scheme: dark;
+}
+
+/* Pre-Launch Stealth Coming Soon Override */
+[data-campaign="coming-soon"] {
+  --cmd-bg-deep: #060B18;
+  --cmd-bg: #0B1633;
+  --cmd-glow: rgba(24, 138, 194, 0.24);
+}
+
+/* Ramadan Seasonal Override */
+[data-campaign="ramadan"] {
+  --cmd-bg-deep: #0B132B;
+  --cmd-bg: #16224A;
+  --cmd-glow: rgba(245, 158, 11, 0.18);
+  --brand-accent-seasonal: #F59E0B;
 }
 
 html {
   scroll-behavior: smooth;
+  background-color: var(--bg-obsidian);
 }
 
-html, body {
-  background-color: var(--background);
-  color: var(--foreground);
+html,
+body {
+  background-color: var(--bg-obsidian);
+  color: var(--text-primary);
   overflow-x: hidden;
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
 }
 
-/* Glassmorphism utility */
+/* Architectural 64px Blueprint Grid (DESIGN.md Theme 1: Midnight Command) */
+.bg-blueprint-grid {
+  background-image:
+    linear-gradient(to right, var(--cmd-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--cmd-grid) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Glassmorphism & Specular Dark Glass Surfaces */
 .glass-panel {
   background: var(--glass-bg);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--glass-border);
+  border: 1px solid var(--border-glass);
 }
 
-/* Gradients */
+.glass-card-specular {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.065) 0%,
+    rgba(17, 25, 46, 0.78) 100%
+  );
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.16),
+    0 16px 40px -16px rgba(2, 6, 23, 0.65);
+}
+
+/* Brand Gradients (Mot7km Ocean -> Sky -> Growth Teal) */
 .bg-brand-gradient {
-  background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 50%, var(--accent) 100%);
+  background: linear-gradient(135deg, var(--brand-ocean) 0%, var(--brand-sky) 55%, var(--growth-teal) 100%);
+}
+
+.bg-mot7km-gradient {
+  background: var(--brand-gradient);
 }
 
 .bg-primary-gradient {
-  background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
+  background: linear-gradient(135deg, var(--brand-ocean), var(--brand-sky), var(--growth-teal));
 }
 
 .bg-accent-gradient {
-  background: linear-gradient(135deg, var(--accent), var(--primary-light));
+  background: linear-gradient(135deg, var(--growth-teal), var(--mot7km-glow));
 }
 
 .text-gradient {
-  background: linear-gradient(135deg, #1683C7 0%, #06B6D4 50%, #2DD4BF 100%);
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
-}
-
-.dark .text-gradient {
-  background: linear-gradient(135deg, #38BDF8 0%, #22D3EE 50%, #2DD4BF 100%);
+  background: linear-gradient(135deg, #38BDF8 0%, #188AC2 48%, #14B8A6 100%);
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -129,20 +229,49 @@ html, body {
 }
 
 .text-gradient-gold {
-  background: linear-gradient(135deg, #F59E0B 0%, #FBBF24 50%, #FCD34D 100%);
+  background: linear-gradient(135deg, #F3D98B 0%, #EAB308 55%, #D4AF37 100%);
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   color: transparent;
 }
 
-/* Glow effects */
-.glow-primary {
-  box-shadow: 0 0 40px -10px rgba(22, 131, 199, 0.35);
+/* Comparison Cards (DESIGN.md Theme 1) */
+.comparison-card-positive {
+  background: linear-gradient(180deg, rgba(13, 148, 136, 0.20) 0%, rgba(17, 25, 46, 0.72) 100%);
+  border: 1px solid rgba(20, 184, 166, 0.45);
 }
 
-.dark .glow-primary {
-  box-shadow: 0 0 50px -10px rgba(56, 189, 248, 0.25);
+.comparison-card-negative {
+  background: linear-gradient(180deg, rgba(225, 29, 72, 0.18) 0%, rgba(17, 25, 46, 0.72) 100%);
+  border: 1px solid rgba(244, 63, 94, 0.42);
+}
+
+/* Founding 30 VIP Gold Card */
+.founding-gold-card {
+  background: linear-gradient(135deg, rgba(11, 18, 38, 0.96) 0%, rgba(17, 25, 46, 0.92) 60%, rgba(24, 43, 91, 0.55) 100%);
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  box-shadow:
+    inset 0 1px 0 0 rgba(243, 217, 139, 0.28),
+    0 24px 60px -20px rgba(2, 6, 23, 0.85),
+    0 0 40px -15px rgba(212, 175, 55, 0.22);
+}
+
+/* Glow effects */
+.glow-primary {
+  box-shadow: 0 0 50px -10px rgba(24, 138, 194, 0.32);
+}
+
+/* Tabular Numbers & Latin Eyebrows */
+.num-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.eyebrow-latin {
+  font-family: var(--font-latin);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
 @keyframes shimmer {
@@ -192,4 +321,3 @@ html, body {
   -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
   mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
 }
-
