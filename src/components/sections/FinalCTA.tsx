@@ -182,10 +182,10 @@ export default function FinalCTA() {
                   START COLUMN (7 cols): High-Authority Launch Narrative
                   ========================================================= */}
               <div className="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-start">
-                {/* Architectural Eyebrow Pill 06 */}
+                {/* Architectural Eyebrow Pill 07 */}
                 <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.045] border border-white/[0.12] shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] mb-5">
                   <LtrNumber className="text-[10.5px] font-bold text-[var(--sky-soft)]">
-                    06
+                    07
                   </LtrNumber>
                   <span aria-hidden="true" className="w-px h-3 bg-white/[0.16]" />
                   <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">

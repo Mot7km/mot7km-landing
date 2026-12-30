@@ -15,6 +15,7 @@ import LtrNumber from "@/components/ui/LtrNumber";
 import {
   EASE_OUT_EXPO,
   FoundingPill,
+  HeroAccentPhrase,
   HeroCtas,
   TrustStrip,
   useHeroTrial,
@@ -93,10 +94,7 @@ export default function HeroDesktop() {
               <FoundingPill isRtl={isRtl} />
             </motion.div>
 
-            <motion.h1
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.44, delay: 0.05, ease: EASE_OUT_EXPO }}
+            <h1
               className={`font-display font-extrabold text-[clamp(2rem,2.55vw,3.1rem)] heading-metallic mb-5 ${
                 isRtl
                   ? "leading-[1.24] tracking-normal"
@@ -105,31 +103,77 @@ export default function HeroDesktop() {
             >
               {isRtl ? (
                 <>
-                  حوّل منيو مطعمك الورقي
-                  <br />
-                  لمنيو{" "}
-                  <span
-                    dir="ltr"
-                    className="inline-block [unicode-bidi:isolate]"
-                  >
-                    QR
-                  </span>{" "}
-                  ذكي{" "}
-                  <span className="text-accent-sky whitespace-nowrap">
-                    في 3 دقايق
+                  <span className="block overflow-hidden pb-[0.12em] -mb-[0.12em]">
+                    <motion.span
+                      initial={reducedMotion ? false : { y: "105%", opacity: 0 }}
+                      animate={{ y: "0%", opacity: 1 }}
+                      transition={{
+                        duration: 0.58,
+                        delay: 0.04,
+                        ease: EASE_OUT_EXPO,
+                      }}
+                      className="block will-change-transform"
+                    >
+                      حوّل منيو مطعمك الورقي
+                    </motion.span>
+                  </span>
+                  <span className="block overflow-hidden pb-[0.12em] -mb-[0.12em]">
+                    <motion.span
+                      initial={reducedMotion ? false : { y: "105%", opacity: 0 }}
+                      animate={{ y: "0%", opacity: 1 }}
+                      transition={{
+                        duration: 0.58,
+                        delay: 0.12,
+                        ease: EASE_OUT_EXPO,
+                      }}
+                      className="block will-change-transform"
+                    >
+                      لمنيو{" "}
+                      <span
+                        dir="ltr"
+                        className="inline-block [unicode-bidi:isolate]"
+                      >
+                        QR
+                      </span>{" "}
+                      ذكي{" "}
+                      <HeroAccentPhrase>في 3 دقايق</HeroAccentPhrase>
+                    </motion.span>
                   </span>
                 </>
               ) : (
                 <>
-                  Turn your paper menu
-                  <br />
-                  into a branded QR menu{" "}
-                  <span className="text-accent-sky whitespace-nowrap">
-                    in 3 minutes
+                  <span className="block overflow-hidden pb-[0.12em] -mb-[0.12em]">
+                    <motion.span
+                      initial={reducedMotion ? false : { y: "105%", opacity: 0 }}
+                      animate={{ y: "0%", opacity: 1 }}
+                      transition={{
+                        duration: 0.58,
+                        delay: 0.04,
+                        ease: EASE_OUT_EXPO,
+                      }}
+                      className="block will-change-transform"
+                    >
+                      Turn your paper menu
+                    </motion.span>
+                  </span>
+                  <span className="block overflow-hidden pb-[0.12em] -mb-[0.12em]">
+                    <motion.span
+                      initial={reducedMotion ? false : { y: "105%", opacity: 0 }}
+                      animate={{ y: "0%", opacity: 1 }}
+                      transition={{
+                        duration: 0.58,
+                        delay: 0.12,
+                        ease: EASE_OUT_EXPO,
+                      }}
+                      className="block will-change-transform"
+                    >
+                      into a branded QR menu{" "}
+                      <HeroAccentPhrase>in 3 minutes</HeroAccentPhrase>
+                    </motion.span>
                   </span>
                 </>
               )}
-            </motion.h1>
+            </h1>
 
             <motion.p
               initial={{ opacity: 0, y: 14 }}
@@ -195,8 +239,16 @@ export default function HeroDesktop() {
               className="relative w-full max-w-[66rem] mx-auto pt-2 pb-12 xl:pb-16"
               style={{ perspective: "1400px" }}
             >
-              <div
+              <motion.div
                 aria-hidden="true"
+                animate={
+                  reducedMotion ? undefined : { opacity: [0.84, 1, 0.84] }
+                }
+                transition={{
+                  duration: 6.5,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
                 className="pointer-events-none absolute -inset-8 z-0"
                 style={{
                   background:
@@ -287,6 +339,24 @@ export default function HeroDesktop() {
                   className="w-full h-auto drop-shadow-[0_28px_55px_rgba(2,6,23,0.96)]"
                 />
               </motion.div>
+
+              {/* Grounded Obsidian Floor Pool & Expanding Horizon Floor Beam */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 w-[88%] z-0 flex flex-col items-center"
+              >
+                <div className="w-[82%] h-10 -mb-5 rounded-full blur-xl bg-[#188AC2]/18" />
+                <motion.div
+                  initial={reducedMotion ? false : { scaleX: 0, opacity: 0 }}
+                  animate={{ scaleX: 1, opacity: 1 }}
+                  transition={{
+                    duration: 0.9,
+                    delay: 0.32,
+                    ease: EASE_OUT_EXPO,
+                  }}
+                  className="h-px w-full bg-gradient-to-r from-transparent via-[#38BDF8]/65 to-transparent shadow-[0_0_18px_rgba(56,189,248,0.55)] origin-center"
+                />
+              </div>
             </div>
           </motion.div>
         </div>

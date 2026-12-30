@@ -1,13 +1,14 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import { ResponsiveContainer } from "@/components/responsive/ResponsiveContainer";
 import LtrNumber from "@/components/ui/LtrNumber";
 import {
   EASE_OUT_EXPO,
   FoundingPill,
+  HeroAccentPhrase,
   HeroCtas,
   TrustStrip,
   useHeroTrial,
@@ -21,6 +22,7 @@ import {
 export default function HeroTablet() {
   const { i18n } = useTranslation();
   const isRtl = !i18n.language?.startsWith("en");
+  const prefersReducedMotion = useReducedMotion();
   const { trialHref, handleTrialClick } = useHeroTrial(isRtl);
 
   return (
@@ -55,18 +57,14 @@ export default function HeroTablet() {
                   QR
                 </span>{" "}
                 ذكي{" "}
-                <span className="text-accent-sky whitespace-nowrap">
-                  في 3 دقايق
-                </span>
+                <HeroAccentPhrase>في 3 دقايق</HeroAccentPhrase>
               </>
             ) : (
               <>
                 Turn your paper menu
                 <br />
                 into a branded QR menu{" "}
-                <span className="text-accent-sky whitespace-nowrap">
-                  in 3 minutes
-                </span>
+                <HeroAccentPhrase>in 3 minutes</HeroAccentPhrase>
               </>
             )}
           </motion.h1>
@@ -179,6 +177,14 @@ export default function HeroTablet() {
                 className="w-full h-auto drop-shadow-[0_24px_48px_rgba(2,6,23,0.96)]"
               />
             </div>
+
+            <motion.div
+              aria-hidden="true"
+              initial={prefersReducedMotion ? false : { scaleX: 0, opacity: 0 }}
+              animate={{ scaleX: 1, opacity: 1 }}
+              transition={{ duration: 0.85, delay: 0.3, ease: EASE_OUT_EXPO }}
+              className="pointer-events-none absolute bottom-2 inset-x-4 h-px bg-gradient-to-r from-transparent via-[#38BDF8]/60 to-transparent shadow-[0_0_16px_rgba(56,189,248,0.5)] origin-center z-0"
+            />
           </motion.div>
         </div>
       </ResponsiveContainer>

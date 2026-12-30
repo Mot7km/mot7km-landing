@@ -12,6 +12,7 @@ import { useTranslation } from "react-i18next";
 import { Sparkles } from "lucide-react";
 import { ResponsiveContainer } from "@/components/responsive/ResponsiveContainer";
 import SpotlightCard from "@/components/ui/SpotlightCard";
+import ScrollHorizonDivider from "@/components/ui/ScrollHorizonDivider";
 import {
   ComparisonEyebrow,
   ComparisonHeadline,
@@ -262,7 +263,7 @@ export default function ProblemSolutionDesktop() {
         </ResponsiveContainer>
       </div>
 
-      <div className="divider-hairline absolute bottom-0 inset-x-0" />
+      <ScrollHorizonDivider />
     </section>
   );
 }

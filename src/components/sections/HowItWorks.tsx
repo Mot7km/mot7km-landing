@@ -21,6 +21,7 @@ import {
   Check,
 } from "lucide-react";
 import LtrNumber from "@/components/ui/LtrNumber";
+import ScrollHorizonDivider from "@/components/ui/ScrollHorizonDivider";
 import { buildWhatsAppUrl } from "@/lib/constants";
 import { getActiveRefCode } from "@/lib/attribution";
 
@@ -395,8 +396,7 @@ export default function HowItWorks() {
         </div>
       </ResponsiveContainer>
 
-      {/* Hairline Section Divider */}
-      <div className="divider-hairline absolute bottom-0 inset-x-0" />
+      <ScrollHorizonDivider />
     </section>
   );
 }

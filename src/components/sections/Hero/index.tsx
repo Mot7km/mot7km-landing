@@ -2,6 +2,7 @@
 
 import { useTranslation } from "react-i18next";
 import InteractiveGrid from "@/components/ui/InteractiveGrid";
+import ScrollHorizonDivider from "@/components/ui/ScrollHorizonDivider";
 import { CssAdaptiveSlot } from "@/components/responsive/AdaptiveSwitch";
 import HeroMobile from "./Mobile";
 import HeroTablet from "./Tablet";
@@ -32,7 +33,7 @@ export default function Hero() {
         />
       </div>
 
-      <div className="divider-hairline absolute bottom-0 inset-x-0" />
+      <ScrollHorizonDivider />
     </section>
   );
 }

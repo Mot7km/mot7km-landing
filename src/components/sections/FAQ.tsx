@@ -22,6 +22,7 @@ import { BRAND, buildWhatsAppUrl } from "@/lib/constants";
 import { getActiveRefCode } from "@/lib/attribution";
 import LtrNumber from "@/components/ui/LtrNumber";
 import SpotlightCard from "@/components/ui/SpotlightCard";
+import ScrollHorizonDivider from "@/components/ui/ScrollHorizonDivider";
 
 const EASE_OUT_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
@@ -306,8 +307,7 @@ export default function FAQ() {
         </div>
       </ResponsiveContainer>
 
-      {/* Hairline Section Divider */}
-      <div className="divider-hairline absolute bottom-0 inset-x-0" />
+      <ScrollHorizonDivider />
     </section>
   );
 }

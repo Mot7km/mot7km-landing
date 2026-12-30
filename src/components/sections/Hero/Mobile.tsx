@@ -1,13 +1,14 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import { ResponsiveContainer } from "@/components/responsive/ResponsiveContainer";
 import LtrNumber from "@/components/ui/LtrNumber";
 import {
   EASE_OUT_EXPO,
   FoundingPill,
+  HeroAccentPhrase,
   HeroCtas,
   TrustStrip,
   useHeroTrial,
@@ -21,6 +22,7 @@ import {
 export default function HeroMobile() {
   const { i18n } = useTranslation();
   const isRtl = !i18n.language?.startsWith("en");
+  const prefersReducedMotion = useReducedMotion();
   const { trialHref, handleTrialClick } = useHeroTrial(isRtl);
 
   return (
@@ -55,18 +57,14 @@ export default function HeroMobile() {
                   QR
                 </span>{" "}
                 ذكي{" "}
-                <span className="text-accent-sky whitespace-nowrap">
-                  في 3 دقايق
-                </span>
+                <HeroAccentPhrase>في 3 دقايق</HeroAccentPhrase>
               </>
             ) : (
               <>
                 Turn your paper menu
                 <br />
                 into a branded QR menu{" "}
-                <span className="text-accent-sky whitespace-nowrap">
-                  in 3 min
-                </span>
+                <HeroAccentPhrase>in 3 min</HeroAccentPhrase>
               </>
             )}
           </motion.h1>
@@ -144,6 +142,13 @@ export default function HeroMobile() {
               priority
               sizes="(max-width: 479px) 90vw, 460px"
               className="relative z-10 w-full h-auto drop-shadow-[0_24px_50px_rgba(2,6,23,0.9)]"
+            />
+            <motion.div
+              aria-hidden="true"
+              initial={prefersReducedMotion ? false : { scaleX: 0, opacity: 0 }}
+              animate={{ scaleX: 1, opacity: 1 }}
+              transition={{ duration: 0.8, delay: 0.28, ease: EASE_OUT_EXPO }}
+              className="pointer-events-none absolute -bottom-1 inset-x-4 h-px bg-gradient-to-r from-transparent via-[#38BDF8]/60 to-transparent shadow-[0_0_14px_rgba(56,189,248,0.48)] origin-center z-0"
             />
           </motion.div>
         </div>
