@@ -9,6 +9,7 @@ import { ExternalLink, QrCode, Sparkles, ChevronDown } from "lucide-react";
 import { LIVE_TEMPLATES } from "@/lib/constants";
 import { ResponsiveContainer } from "@/components/responsive/ResponsiveContainer";
 import SpotlightCard from "@/components/ui/SpotlightCard";
+import ScrollHorizonDivider from "@/components/ui/ScrollHorizonDivider";
 import LtrNumber from "@/components/ui/LtrNumber";
 import {
   EASE_OUT_EXPO,
@@ -193,7 +194,7 @@ export default function TemplatesShowcaseMobile() {
         <TemplatesDemoLink isRtl={isRtl} isOnDemoPage={isOnDemoPage} />
       </ResponsiveContainer>
 
-      <div className="divider-hairline absolute bottom-0 inset-x-0" />
+      <ScrollHorizonDivider />
     </section>
   );
 }

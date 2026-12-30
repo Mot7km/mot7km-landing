@@ -7,6 +7,7 @@ import { useTranslation } from "react-i18next";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { ResponsiveContainer } from "@/components/responsive/ResponsiveContainer";
 import SpotlightCard from "@/components/ui/SpotlightCard";
+import ScrollHorizonDivider from "@/components/ui/ScrollHorizonDivider";
 import LtrNumber from "@/components/ui/LtrNumber";
 import {
   ALL_CHAPTERS,
@@ -166,7 +167,7 @@ export default function FeaturesMobile() {
         <FeaturesBottomCta isRtl={isRtl} isOnFeaturesPage={isOnFeaturesPage} />
       </ResponsiveContainer>
 
-      <div className="divider-hairline absolute bottom-0 inset-x-0" />
+      <ScrollHorizonDivider />
     </section>
   );
 }
