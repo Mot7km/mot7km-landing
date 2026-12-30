@@ -112,7 +112,7 @@ export default function HeroDesktop() {
                         delay: 0.04,
                         ease: EASE_OUT_EXPO,
                       }}
-                      className="block will-change-transform"
+                      className="block"
                     >
                       حوّل منيو مطعمك الورقي
                     </motion.span>
@@ -126,7 +126,7 @@ export default function HeroDesktop() {
                         delay: 0.12,
                         ease: EASE_OUT_EXPO,
                       }}
-                      className="block will-change-transform"
+                      className="block"
                     >
                       لمنيو{" "}
                       <span
@@ -151,7 +151,7 @@ export default function HeroDesktop() {
                         delay: 0.04,
                         ease: EASE_OUT_EXPO,
                       }}
-                      className="block will-change-transform"
+                      className="block"
                     >
                       Turn your paper menu
                     </motion.span>
@@ -165,7 +165,7 @@ export default function HeroDesktop() {
                         delay: 0.12,
                         ease: EASE_OUT_EXPO,
                       }}
-                      className="block will-change-transform"
+                      className="block"
                     >
                       into a branded QR menu{" "}
                       <HeroAccentPhrase>in 3 minutes</HeroAccentPhrase>

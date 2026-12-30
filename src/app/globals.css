@@ -523,18 +523,11 @@ html[lang="ar"] .eyebrow-latin {
 }
 
 .heading-metallic {
-  background: linear-gradient(180deg, #FFFFFF 32%, #CFDCEB 100%);
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  /* Solid arctic ink prevents Chromium GPU compositor eviction with background-clip:text
+     on nested motion/transform spans (which turns Arabic text transparent after idle). */
+  color: #F4F7FB;
+  -webkit-text-fill-color: currentColor;
   padding-bottom: 0.05em;
-}
-
-.heading-metallic .inline-block:not(.text-accent-sky):not(.heading-metallic-muted) {
-  background: linear-gradient(180deg, #FFFFFF 32%, #CFDCEB 100%);
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
 }
 
 .heading-metallic-muted {
