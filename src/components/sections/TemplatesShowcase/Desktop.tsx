@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, useCallback, type PointerEvent } from "react";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import {
@@ -9,12 +9,20 @@ import {
   useScroll,
   useSpring,
   useTransform,
+  useMotionValue,
   useReducedMotion,
 } from "framer-motion";
 import { useTranslation } from "react-i18next";
-import { ExternalLink, Smartphone, Sparkles } from "lucide-react";
+import {
+  ExternalLink,
+  Smartphone,
+  Sparkles,
+  ChevronLeft,
+  ChevronRight,
+} from "lucide-react";
 import { LIVE_TEMPLATES } from "@/lib/constants";
 import { ResponsiveContainer } from "@/components/responsive/ResponsiveContainer";
+import { useViewport } from "@/lib/responsive/useViewport";
 import SpotlightCard from "@/components/ui/SpotlightCard";
 import ScrollHorizonDivider from "@/components/ui/ScrollHorizonDivider";
 import LtrNumber from "@/components/ui/LtrNumber";
@@ -38,9 +46,36 @@ export default function TemplatesShowcaseDesktop() {
   const isRtl = !i18n.language?.startsWith("en");
   const isOnDemoPage = usePathname() === "/demo";
   const prefersReducedMotion = useReducedMotion();
+  const { canHover } = useViewport();
+  const allowTilt = canHover && !prefersReducedMotion;
 
   const sectionRef = useRef<HTMLElement>(null);
+  const phoneStageRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
+
+  const rawX = useMotionValue(0);
+  const rawY = useMotionValue(0);
+  const tiltX = useSpring(rawX, { stiffness: 160, damping: 24, mass: 0.4 });
+  const tiltY = useSpring(rawY, { stiffness: 160, damping: 24, mass: 0.4 });
+  const phoneRotateY = useTransform(tiltX, [-0.5, 0.5], [-6, 6]);
+  const phoneRotateX = useTransform(tiltY, [-0.5, 0.5], [5, -5]);
+
+  const handlePhonePointerMove = useCallback(
+    (event: PointerEvent<HTMLDivElement>) => {
+      if (!allowTilt || event.pointerType === "touch") return;
+      const el = phoneStageRef.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      rawX.set((event.clientX - rect.left) / rect.width - 0.5);
+      rawY.set((event.clientY - rect.top) / rect.height - 0.5);
+    },
+    [allowTilt, rawX, rawY]
+  );
+
+  const handlePhonePointerLeave = useCallback(() => {
+    rawX.set(0);
+    rawY.set(0);
+  }, [rawX, rawY]);
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -97,6 +132,21 @@ export default function TemplatesShowcaseDesktop() {
             innerRadiusClass="rounded-[26.5px]"
             innerClassName="p-9 lg:p-11"
           >
+            {/* Template-Colored Top Transition Pulse */}
+            {!prefersReducedMotion && (
+              <motion.span
+                key={activeTemplate.id}
+                aria-hidden="true"
+                initial={{ opacity: 0.9, scaleX: 0.2 }}
+                animate={{ opacity: 0, scaleX: 1 }}
+                transition={{ duration: 0.65, ease: EASE_OUT_EXPO }}
+                className="pointer-events-none absolute top-0 inset-x-0 h-[1.5px] z-20 origin-center"
+                style={{
+                  background: `linear-gradient(to right, transparent, rgba(${activeTemplate.accentRgb}, 0.88), transparent)`,
+                }}
+              />
+            )}
+
             <div
               aria-hidden="true"
               className="pointer-events-none absolute -top-20 end-0 w-[520px] h-[440px] transition-all duration-700"
@@ -196,7 +246,36 @@ export default function TemplatesShowcaseDesktop() {
                 </AnimatePresence>
               </div>
 
-              <div className="col-span-6 relative flex items-center justify-center min-h-[29rem] xl:min-h-[31rem]">
+              <div
+                ref={phoneStageRef}
+                onPointerMove={handlePhonePointerMove}
+                onPointerLeave={handlePhonePointerLeave}
+                style={{ perspective: "1100px" }}
+                className="col-span-6 relative flex items-center justify-center min-h-[29rem] xl:min-h-[31rem]"
+              >
+                {/* Compact Counter + Prev/Next Controls */}
+                <div className="absolute top-0 end-0 z-30 inline-flex items-center gap-1.5">
+                  <LtrNumber className="text-[11px] font-bold text-[var(--text-muted)] me-1">
+                    {`${String(activeIndex + 1).padStart(2, "0")} / ${String(count).padStart(2, "0")}`}
+                  </LtrNumber>
+                  <button
+                    type="button"
+                    onClick={() => setActiveIndex(prevIndex)}
+                    aria-label={isRtl ? "القالب السابق" : "Previous template"}
+                    className="w-8 h-8 rounded-full bg-white/[0.04] hover:bg-white/[0.11] border border-white/[0.10] flex items-center justify-center text-[var(--text-secondary)] hover:text-white transition-colors cursor-pointer"
+                  >
+                    {isRtl ? <ChevronRight size={14} /> : <ChevronLeft size={14} />}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setActiveIndex(nextIndex)}
+                    aria-label={isRtl ? "القالب التالي" : "Next template"}
+                    className="w-8 h-8 rounded-full bg-white/[0.04] hover:bg-white/[0.11] border border-white/[0.10] flex items-center justify-center text-[var(--text-secondary)] hover:text-white transition-colors cursor-pointer"
+                  >
+                    {isRtl ? <ChevronLeft size={14} /> : <ChevronRight size={14} />}
+                  </button>
+                </div>
+
                 <motion.button
                   type="button"
                   onClick={() => setActiveIndex(prevIndex)}
@@ -241,7 +320,19 @@ export default function TemplatesShowcaseDesktop() {
                   />
                 </motion.button>
 
-                <motion.div style={{ y: activePhoneY }} className="relative z-20 w-[16rem] xl:w-[17.5rem]">
+                <motion.div
+                  style={
+                    allowTilt
+                      ? {
+                          y: activePhoneY,
+                          rotateX: phoneRotateX,
+                          rotateY: phoneRotateY,
+                          transformStyle: "preserve-3d",
+                        }
+                      : { y: activePhoneY }
+                  }
+                  className="relative z-20 w-[16rem] xl:w-[17.5rem] will-change-transform"
+                >
                   <AnimatePresence mode="wait">
                     <motion.div
                       key={activeTemplate.id}
@@ -266,6 +357,25 @@ export default function TemplatesShowcaseDesktop() {
                     </motion.div>
                   </AnimatePresence>
                 </motion.div>
+
+                {/* Dynamic Template-Colored Horizon Floor Beam & Reflection Pool */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute bottom-1 inset-x-6 z-0 flex flex-col items-center"
+                >
+                  <div
+                    className="w-[78%] h-8 -mb-4 rounded-full blur-xl transition-all duration-500"
+                    style={{
+                      background: `radial-gradient(ellipse 70% 100% at 50% 50%, rgba(${activeTemplate.accentRgb}, 0.28) 0%, transparent 76%)`,
+                    }}
+                  />
+                  <div
+                    className="h-px w-full transition-all duration-500"
+                    style={{
+                      background: `linear-gradient(to right, transparent, rgba(${activeTemplate.accentRgb}, 0.68), transparent)`,
+                    }}
+                  />
+                </div>
               </div>
             </div>
           </SpotlightCard>

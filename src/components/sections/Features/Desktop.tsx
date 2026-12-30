@@ -9,6 +9,7 @@ import {
   useSpring,
   useTransform,
   useMotionValueEvent,
+  useReducedMotion,
 } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import { ChevronLeft, ChevronRight } from "lucide-react";
@@ -44,6 +45,7 @@ function FeatureShowcaseAct({
   const railRef = useRef<HTMLDivElement>(null);
   const itemRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const [activeIndex, setActiveIndex] = useState(0);
+  const prefersReducedMotion = useReducedMotion();
 
   const { scrollYProgress } = useScroll({
     target: railRef,
@@ -197,7 +199,17 @@ function FeatureShowcaseAct({
             innerRadiusClass="rounded-[24.5px]"
             topGlowGradient="radial-gradient(ellipse 65% 40% at 50% -6%, rgba(56, 189, 248, 0.16) 0%, transparent 78%)"
           >
-            <div className="flex items-center justify-between gap-3 px-6 py-3.5 border-b border-white/[0.08] bg-white/[0.015] relative z-10">
+            <div className="relative flex items-center justify-between gap-3 px-6 py-3.5 border-b border-white/[0.08] bg-white/[0.015] z-10">
+              {!prefersReducedMotion && (
+                <motion.span
+                  key={activeChapter.id}
+                  aria-hidden="true"
+                  initial={{ opacity: 0.92, scaleX: 0.15 }}
+                  animate={{ opacity: 0, scaleX: 1 }}
+                  transition={{ duration: 0.62, ease: EASE_OUT_EXPO }}
+                  className="pointer-events-none absolute -bottom-px inset-x-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#7DD3FC] to-transparent origin-center"
+                />
+              )}
               <div className="flex items-center gap-2.5 min-w-0">
                 <div
                   dir="ltr"
@@ -244,18 +256,48 @@ function FeatureShowcaseAct({
               </div>
             </div>
 
-            <div className="p-6 min-h-[350px] flex flex-col justify-center relative z-10">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={activeChapter.id}
-                  initial={{ opacity: 0, y: 12, scale: 0.985 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: -10, scale: 0.985 }}
-                  transition={{ duration: 0.22, ease: EASE_OUT_EXPO }}
-                >
-                  {renderStageWidget(activeChapter.id, isRtl)}
-                </motion.div>
-              </AnimatePresence>
+            <div className="p-6 min-h-[350px] flex flex-col justify-center relative z-10 overflow-hidden">
+              {/* Engraved Subtle Chapter Watermark (01..06) */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none select-none absolute bottom-1 end-4 z-0"
+              >
+                <AnimatePresence mode="wait">
+                  <motion.span
+                    key={activeChapter.num}
+                    dir="ltr"
+                    initial={
+                      prefersReducedMotion ? false : { opacity: 0, y: 10 }
+                    }
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={
+                      prefersReducedMotion ? undefined : { opacity: 0, y: -8 }
+                    }
+                    transition={{ duration: 0.28, ease: EASE_OUT_EXPO }}
+                    className="block font-latin font-extrabold text-[clamp(4.25rem,7vw,6.75rem)] leading-none tracking-[-0.04em] bg-clip-text text-transparent"
+                    style={{
+                      backgroundImage:
+                        "linear-gradient(180deg, rgba(186,230,253,0.085) 0%, rgba(56,189,248,0.025) 75%, transparent 100%)",
+                    }}
+                  >
+                    {activeChapter.num}
+                  </motion.span>
+                </AnimatePresence>
+              </div>
+
+              <div className="relative z-10">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={activeChapter.id}
+                    initial={{ opacity: 0, y: 12, scale: 0.985 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: -10, scale: 0.985 }}
+                    transition={{ duration: 0.22, ease: EASE_OUT_EXPO }}
+                  >
+                    {renderStageWidget(activeChapter.id, isRtl)}
+                  </motion.div>
+                </AnimatePresence>
+              </div>
             </div>
 
             <div className="px-6 py-3 border-t border-white/[0.07] bg-white/[0.015] flex items-center justify-between gap-3 relative z-10">

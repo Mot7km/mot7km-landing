@@ -186,10 +186,11 @@ export function TemplatesTabs({
                   <motion.span
                     layoutId={layoutId}
                     transition={{ type: "spring", stiffness: 420, damping: 34 }}
-                    className="absolute inset-0 rounded-full overflow-hidden ring-1 ring-inset ring-white/[0.14] shadow-[inset_0_1px_0_rgba(255,255,255,0.26),0_4px_14px_rgba(2,6,23,0.48)]"
+                    className="absolute inset-0 rounded-full overflow-hidden"
                     style={{
                       background:
                         "linear-gradient(180deg, rgba(255,255,255,0.13) 0%, rgba(255,255,255,0.045) 100%)",
+                      boxShadow: `inset 0 1px 0 rgba(255,255,255,0.28), inset 0 0 0 1px rgba(${tpl.accentRgb}, 0.44), 0 4px 16px rgba(2,6,23,0.48)`,
                     }}
                   >
                     <span
@@ -201,7 +202,10 @@ export function TemplatesTabs({
                     />
                     <span
                       aria-hidden="true"
-                      className="absolute top-0 left-1/2 -translate-x-1/2 w-8 h-px bg-gradient-to-r from-transparent via-white/80 to-transparent"
+                      className="absolute top-0 left-1/2 -translate-x-1/2 w-8 h-px"
+                      style={{
+                        background: `linear-gradient(to right, transparent, rgba(${tpl.accentRgb}, 0.92), transparent)`,
+                      }}
                     />
                   </motion.span>
                 )}

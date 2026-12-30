@@ -244,29 +244,64 @@ export default function FAQ() {
           >
             {FAQ_ITEMS.map((item, idx) => {
               const isOpen = openIndex === idx;
+              const numLabel = String(idx + 1).padStart(2, "0");
               return (
-                <SpotlightCard
+                <motion.div
                   key={item.qAr}
-                  variant={isOpen ? "sky" : "default"}
-                  radiusClass="rounded-[20px]"
-                  innerRadiusClass="rounded-[18.5px]"
-                  className="transition-all duration-200"
+                  initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{
+                    duration: 0.36,
+                    delay: Math.min(idx * 0.045, 0.28),
+                    ease: EASE_OUT_EXPO,
+                  }}
                 >
+                  <SpotlightCard
+                    variant={isOpen ? "sky" : "default"}
+                    radiusClass="rounded-[20px]"
+                    innerRadiusClass="rounded-[18.5px]"
+                    className="transition-all duration-200"
+                  >
+                    {isOpen && (
+                      <motion.span
+                        layoutId="faq-active-bar"
+                        aria-hidden="true"
+                        transition={{
+                          type: "spring",
+                          stiffness: 380,
+                          damping: 32,
+                        }}
+                        className="pointer-events-none absolute inset-y-3 start-0 w-[2.5px] rounded-full bg-gradient-to-b from-[#38BDF8] to-[#14B8A6] shadow-[0_0_12px_rgba(56,189,248,0.65)] z-20"
+                      />
+                    )}
+
                     <button
                       type="button"
                       onClick={() => setOpenIndex(isOpen ? null : idx)}
                       aria-expanded={isOpen}
                       className="relative z-10 w-full flex items-center justify-between gap-4 px-5 sm:px-6 py-4 sm:py-5 text-start cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--mot7km-glow)]"
                     >
-                      <span
-                        className={`font-display font-bold text-sm sm:text-base leading-snug transition-colors ${
-                          isOpen
-                            ? "text-white"
-                            : "text-[var(--text-primary)]/90 hover:text-white"
-                        }`}
-                      >
-                        {isRtl ? item.qAr : item.qEn}
-                      </span>
+                      <div className="flex items-center gap-3 min-w-0">
+                        <LtrNumber
+                          className={
+                            isOpen
+                              ? "text-[11px] font-bold px-2 py-0.5 rounded-full bg-[var(--mot7km-glow)]/14 border border-[var(--mot7km-glow)]/35 text-[var(--sky-soft)] shrink-0"
+                              : "text-[11px] font-bold px-2 py-0.5 rounded-full bg-white/[0.04] border border-white/[0.08] text-[var(--text-subtle)] shrink-0"
+                          }
+                        >
+                          {numLabel}
+                        </LtrNumber>
+                        <span
+                          className={`font-display font-bold text-sm sm:text-base leading-snug transition-colors ${
+                            isOpen
+                              ? "text-white"
+                              : "text-[var(--text-primary)]/90 hover:text-white"
+                          }`}
+                        >
+                          {isRtl ? item.qAr : item.qEn}
+                        </span>
+                      </div>
 
                       <span
                         className={`flex items-center justify-center w-8 h-8 rounded-full border shrink-0 transition-all duration-200 ${
@@ -300,7 +335,8 @@ export default function FAQ() {
                         </motion.div>
                       )}
                     </AnimatePresence>
-                </SpotlightCard>
+                  </SpotlightCard>
+                </motion.div>
               );
             })}
           </motion.div>
