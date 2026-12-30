@@ -16,7 +16,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       images: [
         `${baseUrl}/og/og-home.png`,
         `${baseUrl}/hero-showcase.webp`,
-        `${baseUrl}/assets/logo/mot7km_logo%20(2).png`,
       ],
     },
     {
@@ -84,7 +83,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: SITE_LAST_MODIFIED,
       changeFrequency: "monthly",
       priority: 0.7,
-      images: [`${baseUrl}/assets/logo/mot7km_logo%20(2).png`],
+      images: [`${baseUrl}/og/og-home.png`],
     },
     {
       url: `${baseUrl}/privacy`,
