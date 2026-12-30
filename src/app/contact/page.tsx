@@ -1,11 +1,21 @@
 import type { Metadata } from "next";
 import { BRAND } from "@/lib/constants";
+import { BRAND_KEYWORDS, buildBreadcrumbSchema } from "@/lib/seo";
 import ContactPageClient from "@/components/contact/ContactPageClient";
 
 export const metadata: Metadata = {
   title: "تواصل معنا — واتساب وتفعيل InstaPay",
   description:
-    "تواصل مع فريق متحكم مباشرةً عبر واتساب (01289099780) لتجهيز منيو مطعمك مجاناً بالـ AI، حجز عرض Founding 30، تسعير الفروع المتعددة، أو تفعيل اشتراك InstaPay خلال 15–30 دقيقة.",
+    "تواصل مع فريق متحكم (Mot7km) مباشرةً عبر واتساب (01289099780) لتجهيز منيو مطعمك مجاناً بالـ AI، حجز عرض Founding 30، تسعير الفروع المتعددة، أو تفعيل اشتراك InstaPay خلال 15–30 دقيقة.",
+  keywords: [
+    ...BRAND_KEYWORDS,
+    "تواصل مع متحكم",
+    "رقم واتساب متحكم",
+    "دعم متحكم",
+    "تفعيل InstaPay متحكم",
+    "01289099780",
+    "Contact Mot7km",
+  ],
   alternates: {
     canonical: `${BRAND.domain}/contact`,
   },
@@ -14,6 +24,9 @@ export const metadata: Metadata = {
     description:
       "دعم مباشر يومياً بتوقيت القاهرة عبر واتساب وتفعيل سريع عبر InstaPay.",
     url: `${BRAND.domain}/contact`,
+    locale: "ar_EG",
+    alternateLocale: ["en_US"],
+    siteName: "متحكم | Mot7km",
     type: "website",
     images: [
       {
@@ -41,6 +54,7 @@ export default function ContactPage() {
         "@type": "ContactPage",
         name: "تواصل مع متحكم | Mot7km",
         url: `${BRAND.domain}/contact`,
+        inLanguage: ["ar-EG", "en"],
         mainEntity: {
           "@type": "Organization",
           name: BRAND.nameAr,
@@ -48,29 +62,17 @@ export default function ContactPage() {
           contactPoint: {
             "@type": "ContactPoint",
             telephone: `+${BRAND.whatsappNumber}`,
+            email: "support@mot7km.store",
             contactType: "sales",
             areaServed: "EG",
             availableLanguage: ["ar", "en"],
           },
         },
       },
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          {
-            "@type": "ListItem",
-            position: 1,
-            name: "الرئيسية",
-            item: BRAND.domain,
-          },
-          {
-            "@type": "ListItem",
-            position: 2,
-            name: "تواصل معنا",
-            item: `${BRAND.domain}/contact`,
-          },
-        ],
-      },
+      buildBreadcrumbSchema([
+        { name: "الرئيسية", item: BRAND.domain },
+        { name: "تواصل معنا", item: `${BRAND.domain}/contact` },
+      ]),
     ],
   };
 

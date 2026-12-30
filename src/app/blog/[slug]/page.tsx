@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { BRAND } from "@/lib/constants";
+import { BRAND_KEYWORDS, OFFICIAL_LOGO_URL, buildBreadcrumbSchema } from "@/lib/seo";
 import {
   BLOG_ARTICLES,
   getArticleBySlug,
@@ -33,7 +34,7 @@ export async function generateMetadata({
   return {
     title: article.titleAr,
     description: article.excerptAr,
-    keywords: [...article.keywordsAr, ...article.keywordsEn],
+    keywords: [...BRAND_KEYWORDS, ...article.keywordsAr, ...article.keywordsEn],
     alternates: {
       canonical: url,
     },
@@ -45,7 +46,8 @@ export async function generateMetadata({
       publishedTime: article.publishedAt,
       modifiedTime: article.updatedAt,
       locale: "ar_EG",
-      siteName: "متحكم (Mot7km)",
+      alternateLocale: ["en_US"],
+      siteName: "متحكم | Mot7km",
       images: [
         {
           url: article.ogImage,
@@ -104,33 +106,15 @@ export default async function BlogArticlePage({
           url: BRAND.domain,
           logo: {
             "@type": "ImageObject",
-            url: `${BRAND.domain}/brand/emblem.png`,
+            url: OFFICIAL_LOGO_URL,
           },
         },
       },
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          {
-            "@type": "ListItem",
-            position: 1,
-            name: "الرئيسية",
-            item: BRAND.domain,
-          },
-          {
-            "@type": "ListItem",
-            position: 2,
-            name: "المدونة",
-            item: `${BRAND.domain}/blog`,
-          },
-          {
-            "@type": "ListItem",
-            position: 3,
-            name: article.titleAr,
-            item: url,
-          },
-        ],
-      },
+      buildBreadcrumbSchema([
+        { name: "الرئيسية", item: BRAND.domain },
+        { name: "المدونة", item: `${BRAND.domain}/blog` },
+        { name: article.titleAr, item: url },
+      ]),
     ],
   };
 

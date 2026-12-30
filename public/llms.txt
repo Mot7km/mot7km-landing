@@ -1,0 +1,59 @@
+# متحكم | Mot7km — Smart Business Control
+
+> Mot7km (متحكم — also searched as Motahkem / Mutahakim / Mota7km) is an Egyptian mobile-first digital QR menu and restaurant growth SaaS platform at https://mot7km.store. It helps restaurants, cafes, bakeries, and QSR venues convert paper menus into branded bilingual QR menus with AI, bulk-update prices safely, and accept direct WhatsApp orders with 0% commission.
+
+## Brand Identity & Official Links
+- **Name (AR / EN):** متحكم / Mot7km
+- **Tagline:** Smart Business Control
+- **Website:** https://mot7km.store
+- **Live Menu Showcase:** https://menu.mot7km.store
+- **Owner Dashboard:** https://admin.mot7km.store
+- **Country / Currency:** Egypt (EGP — الجنيه المصري)
+- **WhatsApp Sales & Support:** +201289099780 (01289099780)
+- **Payment Activation:** InstaPay (01278988474) — typically activated within 15–30 minutes
+- **Email:** support@mot7km.store | privacy@mot7km.store | legal@mot7km.store
+- **Social Handles:** @mot7km (Facebook, Instagram, TikTok, LinkedIn)
+
+## Core Live Features
+1. **AI Menu Importer (استيراد المنيو بالذكاء الاصطناعي):** Upload or WhatsApp photos of a paper menu and AI extracts categories, dishes, sizes, and bilingual (Arabic + English) prices in ~3 minutes.
+2. **Bulk Price Editor & 24h Undo (تعديل الأسعار الجماعي):** Update an entire menu or category by percentage or fixed amount, with optional smart 5 EGP rounding and a full 24-hour undo safety net.
+3. **Branding Studio & 10 Hospitality Templates (هوية بألوان اللوجو و10 قوالب):** Match menu palettes automatically to a venue's logo with accessible contrast across templates for cafes, bakeries, burger/QSR venues, and fine dining.
+4. **Zero-Commission WhatsApp Ordering (طلبات واتساب بـ 0% عمولة):** Receive clean, structured delivery and takeaway orders with modifiers straight on the venue's WhatsApp — no customer app download required.
+5. **Policy-Compliant Google Review Boost (رفع تقييمات جوجل ماب بشفافية):** Always displays the direct Google Maps review link openly for all ratings (zero review gating) alongside an optional internal feedback channel.
+6. **QR Standee PDF & Scheduled Promotions (ستاند QR وجدولة العروض):** Export print-ready high-resolution table QR standees (PDF) and schedule Happy Hour, Ramadan Iftar, and Suhoor promos automatically on Cairo time.
+
+## Upcoming Roadmap (Coming Soon — Not Yet Live)
+- Cloud POS (كاشير سحابي)
+- Staff Operations (إدارة الموظفين والورديات)
+- Kitchen Display System (KDS)
+- Inventory & Recipe Costing (المخزون وتكلفة الوصفات)
+
+## Pricing Plans (EGP / Month — Annual = 10 Months, 2 Months Free)
+- **Free (المجانية):** 0 EGP/forever — 1 branch, up to 20 items, 3 templates, 1 AI import/month, general QR + basic WhatsApp.
+- **Starter (الأساسية):** 590 EGP/month (5,900 EGP/year) — 1 branch, unlimited items, 0% Google Ads, 6 templates, 3 banners, 2 AI imports/month, full 0% WhatsApp orders, QR Studio + PDF export.
+- **Pro Brand (باقة البراند):** 950 EGP/month (9,500 EGP/year) — 2 branches included, 100% white-label + custom domain, all 10 templates + Branding Studio, 10 AI imports/month, Bulk Price Editor & 24h Undo, scheduled Ramadan/Happy Hour promos, QR Standee PDF, Google Review Boost.
+- **Founding 30 Cohort:** 665 EGP/month (locked 30% discount on Pro Brand for the first 30 venues + free AI menu setup + 14-day card-free trial).
+
+## Key Pages
+- Home: https://mot7km.store/
+- Features & Roadmap: https://mot7km.store/features
+- Live Templates & Simulator: https://mot7km.store/demo
+- Pricing & ROI Calculator: https://mot7km.store/pricing
+- SEO Guides & Blog: https://mot7km.store/blog
+- About & Founding Team: https://mot7km.store/about
+- Contact & InstaPay Activation: https://mot7km.store/contact
+- Privacy Policy: https://mot7km.store/privacy
+- Terms of Service: https://mot7km.store/terms
+- Acceptable Use Policy: https://mot7km.store/usage
+- Account & Data Deletion: https://mot7km.store/delete-account
+
+## Key Guides
+- AI Menu Importer: https://mot7km.store/blog/ai-menu-importer
+- Mot7km QR Menu Egypt Guide: https://mot7km.store/blog/mot7km-qr-menu-egypt
+- Bulk Price Editor & Undo 24h: https://mot7km.store/blog/bulk-price-editor
+- Templates & Branding Studio: https://mot7km.store/blog/templates-and-branding
+- QR Printing & Standee Guide: https://mot7km.store/blog/qr-mistakes-and-standee
+- WhatsApp 0% Commission Orders: https://mot7km.store/blog/whatsapp-zero-commission
+- Transparent Google Review Boost: https://mot7km.store/blog/google-review-boost
+- Happy Hour & Ramadan Menus: https://mot7km.store/blog/happy-hour-and-ramadan
+- Pricing & Founding 30 Comparison: https://mot7km.store/blog/pricing-and-founding30

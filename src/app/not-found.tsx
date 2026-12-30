@@ -87,7 +87,7 @@ export default function NotFound() {
               {t("notFound.goHome")}
             </Link>
             <Link
-              href="/#demo"
+              href="/demo"
               className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/5 hover:bg-white/10 text-white/80 hover:text-white transition-all duration-300 border border-white/10 hover:border-white/20"
             >
               <ArrowLeft size={18} />

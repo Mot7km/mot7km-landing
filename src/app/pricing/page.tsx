@@ -1,11 +1,28 @@
 import type { Metadata } from "next";
 import { BRAND } from "@/lib/constants";
+import {
+  BRAND_KEYWORDS,
+  buildBreadcrumbSchema,
+  buildSoftwareAppSchema,
+} from "@/lib/seo";
 import PricingPageClient from "@/components/pricing/PricingPageClient";
 
 export const metadata: Metadata = {
   title: "الأسعار والباقات بالجنيه المصري — 0% عمولة",
   description:
-    "باقات واضحة للمطاعم والكافيهات في مصر: Free (0 ج.م) وStarter (590 ج.م) وPro Brand (950 ج.م) مع تجربة 14 يوم مجاناً وعرض Founding 30 بـ 665 ج.م/شهر وتفعيل InstaPay.",
+    "باقات متحكم (Mot7km) الواضحة للمطاعم والكافيهات في مصر: Free (0 ج.م) وStarter (590 ج.م) وPro Brand (950 ج.م) مع تجربة 14 يوم مجاناً وعرض Founding 30 بـ 665 ج.م/شهر وتفعيل InstaPay.",
+  keywords: [
+    ...BRAND_KEYWORDS,
+    "أسعار منيو إلكتروني في مصر",
+    "أسعار منيو QR",
+    "سعر منيو ديجيتال",
+    "باقات متحكم",
+    "Founding 30 Mot7km",
+    "Pro Brand Mot7km",
+    "تفعيل InstaPay متحكم",
+    "QR menu pricing Egypt",
+    "Mot7km plans",
+  ],
   alternates: {
     canonical: `${BRAND.domain}/pricing`,
   },
@@ -14,6 +31,9 @@ export const metadata: Metadata = {
     description:
       "مقارنة شاملة للباقات بالجنيه المصري، حاسبة توفير عمولات الطلبات، وعرض Founding 30 الحصري.",
     url: `${BRAND.domain}/pricing`,
+    locale: "ar_EG",
+    alternateLocale: ["en_US"],
+    siteName: "متحكم (Mot7km)",
     type: "website",
     images: [
       {
@@ -37,63 +57,11 @@ export default function PricingPage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "SoftwareApplication",
-        name: "متحكم - Mot7km",
-        applicationCategory: "BusinessApplication",
-        operatingSystem: "Web, iOS, Android",
-        url: `${BRAND.domain}/pricing`,
-        offers: {
-          "@type": "AggregateOffer",
-          lowPrice: "0",
-          highPrice: "950",
-          priceCurrency: "EGP",
-          offerCount: "4",
-          offers: [
-            {
-              "@type": "Offer",
-              name: "Free",
-              price: "0",
-              priceCurrency: "EGP",
-            },
-            {
-              "@type": "Offer",
-              name: "Starter",
-              price: "590",
-              priceCurrency: "EGP",
-            },
-            {
-              "@type": "Offer",
-              name: "Pro Brand",
-              price: "950",
-              priceCurrency: "EGP",
-            },
-            {
-              "@type": "Offer",
-              name: "Founding 30 (Pro Brand Launch Cohort)",
-              price: "665",
-              priceCurrency: "EGP",
-            },
-          ],
-        },
-      },
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          {
-            "@type": "ListItem",
-            position: 1,
-            name: "الرئيسية",
-            item: BRAND.domain,
-          },
-          {
-            "@type": "ListItem",
-            position: 2,
-            name: "الأسعار",
-            item: `${BRAND.domain}/pricing`,
-          },
-        ],
-      },
+      buildSoftwareAppSchema(`${BRAND.domain}/pricing`),
+      buildBreadcrumbSchema([
+        { name: "الرئيسية", item: BRAND.domain },
+        { name: "الأسعار", item: `${BRAND.domain}/pricing` },
+      ]),
     ],
   };
 

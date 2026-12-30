@@ -1,11 +1,27 @@
 import type { Metadata } from "next";
 import { BRAND } from "@/lib/constants";
+import {
+  BRAND_KEYWORDS,
+  buildBreadcrumbSchema,
+  buildTemplatesItemListSchema,
+} from "@/lib/seo";
 import DemoPageClient from "@/components/demo/DemoPageClient";
 
 export const metadata: Metadata = {
   title: "نماذج حيّة ومعاينة منيو QR تفاعلية",
   description:
-    "جرّب 4 نماذج منيو QR حيّة للكافيهات والمخابز والبرجر والمطاعم الفاخرة، واستعرض لوحة تحكم المالك، أو صمّم معاينة فورية باسم مطعمك وألوانه قبل الاشتراك.",
+    "جرّب 4 نماذج منيو QR حيّة للكافيهات والمخابز والبرجر والمطاعم الفاخرة من متحكم (Mot7km)، واستعرض لوحة تحكم المالك، أو صمّم معاينة فورية باسم مطعمك وألوانه قبل الاشتراك.",
+  keywords: [
+    ...BRAND_KEYWORDS,
+    "نماذج منيو QR",
+    "قوالب منيو كافيه",
+    "قوالب منيو مطعم",
+    "معاينة منيو إلكتروني",
+    "تجربة منيو ديجيتال",
+    "QR menu demo",
+    "live menu templates Egypt",
+    "Branding Studio preview",
+  ],
   alternates: {
     canonical: `${BRAND.domain}/demo`,
   },
@@ -14,6 +30,9 @@ export const metadata: Metadata = {
     description:
       "امسح كود QR لأي قالب وجرّب المنيو الحيّ بدون تطبيق، أو اكتب اسم مطعمك وشاهد معاينة فورية بألوان براندك.",
     url: `${BRAND.domain}/demo`,
+    locale: "ar_EG",
+    alternateLocale: ["en_US"],
+    siteName: "متحكم (Mot7km)",
     type: "website",
     images: [
       {
@@ -36,20 +55,12 @@ export const metadata: Metadata = {
 export default function DemoPage() {
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: "الرئيسية",
-        item: BRAND.domain,
-      },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: "نماذج حيّة",
-        item: `${BRAND.domain}/demo`,
-      },
+    "@graph": [
+      buildTemplatesItemListSchema(),
+      buildBreadcrumbSchema([
+        { name: "الرئيسية", item: BRAND.domain },
+        { name: "نماذج حيّة", item: `${BRAND.domain}/demo` },
+      ]),
     ],
   };
 

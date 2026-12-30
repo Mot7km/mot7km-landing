@@ -20,56 +20,12 @@ import {
 } from "lucide-react";
 import { BRAND, buildWhatsAppUrl } from "@/lib/constants";
 import { getActiveRefCode } from "@/lib/attribution";
+import { HOME_FAQ_ITEMS } from "@/lib/seo";
 import LtrNumber from "@/components/ui/LtrNumber";
 import SpotlightCard from "@/components/ui/SpotlightCard";
 import ScrollHorizonDivider from "@/components/ui/ScrollHorizonDivider";
 
 const EASE_OUT_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
-
-const FAQ_ITEMS = [
-  {
-    qAr: "إزاي أدفع الاشتراك عبر InstaPay؟",
-    aAr: `في النسخة الحالية التفعيل يدوي وسريع: بتحوّل قيمة الباقة على InstaPay للرقم ${BRAND.instapayNumber} وتبعت إيصال التحويل على واتساب ${BRAND.whatsappDisplay}، وبنفعّل حسابك خلال 15–30 دقيقة.`,
-    qEn: "How do I pay via InstaPay?",
-    aEn: `Activation is manual and fast: transfer your plan fee via InstaPay to ${BRAND.instapayNumber}, send the receipt on WhatsApp (${BRAND.whatsappDisplay}), and we activate your account within 15–30 minutes.`,
-  },
-  {
-    qAr: "إيه اللي بيحصل بعد ما تخلص تجربة الـ 14 يوم المجانية؟",
-    aAr: "التجربة بدون بطاقة ائتمانية فمفيش أي خصم تلقائي. بعد الـ 14 يوم تقدر تختار الباقة المناسبة لك أو تكمل على باقة Free المجانية ومنيو مطعمك يفضل شغال بدون ما تفقد بياناتك.",
-    qEn: "What happens after the 14-day free trial?",
-    aEn: "No credit card is required, so there are zero surprise charges. After 14 days you can upgrade or stay on the Free plan without losing any menu data.",
-  },
-  {
-    qAr: "هل العميل لازم ينزّل تطبيق عشان يفتح المنيو؟",
-    aAr: "لا نهائياً. العميل بيمسح كود الـ QR بكاميرا الموبايل وبيفتح منيو مطعمك فوراً على المتصفح في أقل من ثانية.",
-    qEn: "Do customers need to download an app?",
-    aEn: "Never. Guests simply scan the QR code with their phone camera and your menu opens instantly in the browser.",
-  },
-  {
-    qAr: "هل في أي عمولة على طلبات واتساب أو مصاريف مخفية؟",
-    aAr: "لا. طلبات واتساب بـ 0% عمولة بالكامل وبتدخللك مباشرةً على رقم مطعمك، ومفيش أي مصاريف مخفية غير قيمة الباقة اللي اخترتها.",
-    qEn: "Are there any commissions on WhatsApp orders?",
-    aEn: "Zero. WhatsApp orders carry 0% commission and go directly to your WhatsApp number with no hidden fees.",
-  },
-  {
-    qAr: "كام فرع مسموح بيه في باقة Pro Brand؟",
-    aAr: "باقة Pro Brand بتغطي فرعين بالكامل بنفس السعر مع إدارة مستقلة للأسعار والأصناف والتقارير، ولو عندك أكثر من فرعين تواصل معنا لباقة مخصصة.",
-    qEn: "How many branches are included in Pro Brand?",
-    aEn: "Pro Brand includes 2 full branches with independent menus and pricing. Contact us if you operate more than 2 locations.",
-  },
-  {
-    qAr: "إزاي ميزة Google Review Boost متوافقة مع سياسات Google؟",
-    aAr: "الرابط المباشر لتقييم Google Maps بيظهر بوضوح لكل عميل بدون أي حجب أو فرز مسبق، ومعاه اختيار تواصل مباشر مع الإدارة لأي ملاحظة سريعة.",
-    qEn: "Is Google Review Boost compliant with Google policies?",
-    aEn: "Yes. Your direct Google Maps review link is always shown openly to every guest without gating, alongside an optional quick feedback channel.",
-  },
-  {
-    qAr: "إيه مدة التفعيل لو بعتلك صورة المنيو الورقي؟",
-    aAr: "بنرفع منيو مطعمك بالذكاء الاصطناعي وبنظبّط الأقسام والأسعار والألوان وبنبعتلك رابط المعاينة خلال نفس اليوم (غالباً 15–30 دقيقة وقت العمل).",
-    qEn: "How fast is onboarding if I send menu photos?",
-    aEn: "We import your paper menu with AI, organize categories, match your brand colors, and share your live preview within the same day (typically 15–30 minutes).",
-  },
-] as const;
 
 export default function FAQ() {
   const { i18n } = useTranslation();
@@ -109,30 +65,12 @@ export default function FAQ() {
     [supportMsg]
   );
 
-  const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: FAQ_ITEMS.map((item) => ({
-      "@type": "Question",
-      name: isRtl ? item.qAr : item.qEn,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: isRtl ? item.aAr : item.aEn,
-      },
-    })),
-  };
-
   return (
     <section
       id="faq"
       dir={isRtl ? "rtl" : "ltr"}
       className="relative py-20 sm:py-24 lg:py-28 bg-transparent overflow-x-clip"
     >
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
-
       <ResponsiveContainer size="default" className="relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* START COLUMN (5 cols — Sticky Editorial Header + Quick Support Card) */}
@@ -242,7 +180,7 @@ export default function FAQ() {
             style={{ y: listY }}
             className="lg:col-span-7 space-y-3 will-change-transform"
           >
-            {FAQ_ITEMS.map((item, idx) => {
+            {HOME_FAQ_ITEMS.map((item, idx) => {
               const isOpen = openIndex === idx;
               const numLabel = String(idx + 1).padStart(2, "0");
               return (

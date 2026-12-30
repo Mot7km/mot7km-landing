@@ -12,6 +12,14 @@ import Navbar from "@/components/layout/Navbar";
 import Mot7kmBackground from "@/components/ui/Mot7kmBackground";
 import ScrollProgressBar from "@/components/ui/ScrollProgressBar";
 import { BRAND } from "@/lib/constants";
+import {
+  BRAND_KEYWORDS,
+  FEATURE_KEYWORDS_AR,
+  FEATURE_KEYWORDS_EN,
+  buildOrganizationSchema,
+  buildWebSiteSchema,
+  buildSoftwareAppSchema,
+} from "@/lib/seo";
 
 const alexandria = Alexandria({
   variable: "--font-alexandria",
@@ -43,30 +51,48 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(BRAND.domain),
+  applicationName: "متحكم | Mot7km",
+  authors: [{ name: "Mot7km — متحكم", url: BRAND.domain }],
+  creator: "Mot7km — متحكم",
+  publisher: "Mot7km — متحكم",
+  category: "business",
+  formatDetection: {
+    email: false,
+    address: false,
+    telephone: false,
+  },
   title: {
     default: "متحكم | Mot7km — حوّل منيو مطعمك لمنيو QR ذكي بالـ AI",
     template: "%s | متحكم Mot7km",
   },
   description:
-    "حوّل منيو مطعمك الورقي لمنيو QR فخم بألوان اللوجو بالذكاء الاصطناعي في 3 دقايق. تعديل أسعار جماعي بضغطة، طلبات واتساب بـ 0% عمولة، بدون إعلانات.",
-  keywords: [
-    "متحكم",
-    "Mot7km",
-    "منيو QR",
-    "منيو الكتروني",
-    "منيو ديجيتال للمطاعم",
-    "منيو مطعمك",
-    "منيو كافيهات",
-    "طلبات واتساب بدون عمولة",
-    "AI menu importer",
-    "QR menu Egypt",
-    "digital menu",
-  ],
+    "منصة متحكم (Mot7km): حوّل منيو مطعمك الورقي لمنيو QR فخم بألوان اللوجو بالذكاء الاصطناعي في 3 دقايق. تعديل أسعار جماعي مع Undo 24h، طلبات واتساب بـ 0% عمولة، Google Review Boost، وQR Standee جاهز للطباعة.",
+  keywords: [...BRAND_KEYWORDS, ...FEATURE_KEYWORDS_AR, ...FEATURE_KEYWORDS_EN],
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  verification: {
+    ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+      ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }
+      : {}),
+    ...(process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION
+      ? { other: { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION } }
+      : {}),
+  },
   icons: {
     icon: [
       { url: "/favicons/favicon.ico", sizes: "any" },
       { url: "/favicons/favicon-32x32.png", sizes: "32x32", type: "image/png" },
       { url: "/favicons/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/favicons/icon-512.png", sizes: "512x512", type: "image/png" },
     ],
     shortcut: "/favicons/favicon.ico",
     apple: "/favicons/apple-touch-icon.png",
@@ -76,22 +102,24 @@ export const metadata: Metadata = {
     description:
       "منيو مطعمك بألوان اللوجو بالذكاء الاصطناعي، تعديل أسعار جماعي بضغطة مع Undo خلال 24 ساعة، وطلبات واتساب بـ 0% عمولة.",
     url: BRAND.domain,
-    siteName: "متحكم (Mot7km)",
+    siteName: "متحكم | Mot7km",
     images: [
       {
         url: "/og/og-home.png",
         width: 1200,
         height: 630,
-        alt: "متحكم Mot7km — منيو QR ذكي للمطاعم والكافيهات",
+        alt: "متحكم Mot7km — منيو QR ذكي للمطاعم والكافيهات في مصر",
       },
     ],
     locale: "ar_EG",
+    alternateLocale: ["en_US"],
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "متحكم | Mot7km",
-    description: "حوّل منيو مطعمك لمنيو QR فخم بالذكاء الاصطناعي — 0% عمولة.",
+    title: "متحكم | Mot7km — منيو QR ذكي بالـ AI",
+    description:
+      "حوّل منيو مطعمك الورقي لمنيو QR فخم بألوان اللوجو بالذكاء الاصطناعي — تعديل أسعار جماعي وطلبات واتساب بـ 0% عمولة.",
     images: ["/og/og-home.png"],
   },
 };
@@ -104,47 +132,9 @@ export default function RootLayout({
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "Organization",
-        "@id": `${BRAND.domain}/#organization`,
-        name: BRAND.nameAr,
-        alternateName: [BRAND.nameEn, "منصة متحكم", "تطبيق متحكم"],
-        url: BRAND.domain,
-        logo: `${BRAND.domain}/brand/emblem.png`,
-        contactPoint: {
-          "@type": "ContactPoint",
-          telephone: `+${BRAND.whatsappNumber}`,
-          contactType: "sales",
-          areaServed: "EG",
-          availableLanguage: ["ar", "en"],
-        },
-        sameAs: [
-          BRAND.socials.facebook,
-          BRAND.socials.instagram,
-          BRAND.socials.tiktok,
-          BRAND.socials.linkedin,
-        ],
-      },
-      {
-        "@type": "SoftwareApplication",
-        "@id": `${BRAND.domain}/#application`,
-        name: "متحكم - Mot7km",
-        alternateName: [BRAND.nameAr, BRAND.nameEn],
-        operatingSystem: "Web, iOS, Android",
-        applicationCategory: "BusinessApplication",
-        description:
-          "منصة متحكم لتحويل المنيو الورقي لمنيو QR تفاعلي بألوان اللوجو بالذكاء الاصطناعي مع طلبات واتساب بـ 0% عمولة.",
-        url: BRAND.domain,
-        image: `${BRAND.domain}/og/og-home.png`,
-        author: { "@id": `${BRAND.domain}/#organization` },
-        offers: {
-          "@type": "AggregateOffer",
-          lowPrice: "0",
-          highPrice: "950",
-          priceCurrency: "EGP",
-          offerCount: "3",
-        },
-      },
+      buildOrganizationSchema(),
+      buildWebSiteSchema(),
+      buildSoftwareAppSchema(BRAND.domain),
     ],
   };
 

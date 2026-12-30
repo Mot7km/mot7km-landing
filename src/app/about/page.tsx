@@ -1,11 +1,25 @@
 import type { Metadata } from "next";
 import { BRAND } from "@/lib/constants";
+import {
+  BRAND_KEYWORDS,
+  BRAND_ALTERNATE_NAMES,
+  OFFICIAL_LOGO_URL,
+  buildBreadcrumbSchema,
+} from "@/lib/seo";
 import AboutPageClient from "@/components/about/AboutPageClient";
 
 export const metadata: Metadata = {
   title: "عن متحكم — القصة وفريق التأسيس",
   description:
     "تعرّف على قصة متحكم (Mot7km) والمهندسين المؤسسين خلف منصة المنيو الرقمي بالذكاء الاصطناعي في مصر — وكيف نبني منظومة تشغيل متكاملة للمطاعم والكافيهات.",
+  keywords: [
+    ...BRAND_KEYWORDS,
+    "عن متحكم",
+    "مؤسسي متحكم",
+    "شركة متحكم",
+    "فريق Mot7km",
+    "About Mot7km",
+  ],
   alternates: {
     canonical: `${BRAND.domain}/about`,
   },
@@ -14,6 +28,9 @@ export const metadata: Metadata = {
     description:
       "فريق مصري واحد يبني تطبيق المالك، البنية السحابية بالذكاء الاصطناعي، وتجربة المنيو الرقمي بـ 0% عمولة.",
     url: `${BRAND.domain}/about`,
+    locale: "ar_EG",
+    alternateLocale: ["en_US"],
+    siteName: "متحكم | Mot7km",
     type: "website",
     images: [
       {
@@ -41,12 +58,13 @@ export default function AboutPage() {
         "@type": "AboutPage",
         name: "عن متحكم | Mot7km",
         url: `${BRAND.domain}/about`,
+        inLanguage: ["ar-EG", "en"],
         mainEntity: {
           "@type": "Organization",
           name: BRAND.nameAr,
-          alternateName: BRAND.nameEn,
+          alternateName: [...BRAND_ALTERNATE_NAMES],
           url: BRAND.domain,
-          logo: `${BRAND.domain}/brand/emblem.png`,
+          logo: OFFICIAL_LOGO_URL,
           founder: [
             { "@type": "Person", name: "Ibrahim Nasser", jobTitle: "Co-Founder & CTO" },
             { "@type": "Person", name: "Amr Atef", jobTitle: "Co-Founder & Backend Lead" },
@@ -54,23 +72,10 @@ export default function AboutPage() {
           ],
         },
       },
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          {
-            "@type": "ListItem",
-            position: 1,
-            name: "الرئيسية",
-            item: BRAND.domain,
-          },
-          {
-            "@type": "ListItem",
-            position: 2,
-            name: "عن متحكم",
-            item: `${BRAND.domain}/about`,
-          },
-        ],
-      },
+      buildBreadcrumbSchema([
+        { name: "الرئيسية", item: BRAND.domain },
+        { name: "عن متحكم", item: `${BRAND.domain}/about` },
+      ]),
     ],
   };
 

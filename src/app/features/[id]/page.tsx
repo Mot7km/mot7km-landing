@@ -40,6 +40,13 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   return {
     title: titles[id] || "Mot7km Features",
     description: descriptions[id] || "Discover the powerful features of Mot7km.",
+    robots: {
+      index: false,
+      follow: false,
+    },
+    alternates: {
+      canonical: "https://mot7km.store/features",
+    },
     openGraph: {
       title: titles[id],
       description: descriptions[id],
