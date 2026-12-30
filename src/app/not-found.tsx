@@ -6,7 +6,8 @@ import { ArrowLeft, Home } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 export default function NotFound() {
-  const { t } = useTranslation();
+  const { i18n } = useTranslation();
+  const isRtl = !i18n.language?.startsWith("en");
 
   return (
     <div className="min-h-[100dvh] w-full bg-background flex items-center justify-center px-4 py-12 relative overflow-hidden">
@@ -61,7 +62,7 @@ export default function NotFound() {
             transition={{ delay: 0.4, duration: 0.5 }}
             className="mt-6 text-2xl sm:text-3xl font-bold text-white"
           >
-            {t("notFound.title")}
+            {isRtl ? "الصفحة غير موجودة" : "Page Not Found"}
           </motion.h1>
 
           <motion.p
@@ -70,7 +71,9 @@ export default function NotFound() {
             transition={{ delay: 0.6, duration: 0.5 }}
             className="mt-3 text-white/60 text-base sm:text-lg max-w-md mx-auto"
           >
-            {t("notFound.description")}
+            {isRtl
+              ? "الرابط اللي فتحته مش متاح حالياً — ارجع للرئيسية أو استعرض النماذج الحيّة."
+              : "The page you are looking for is unavailable. Head back home or explore live menus."}
           </motion.p>
 
           <motion.div
@@ -84,14 +87,14 @@ export default function NotFound() {
               className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-primary to-primary-light hover:to-accent text-white font-semibold transition-all duration-300 shadow-[0_0_15px_rgba(22,131,199,0.3)] hover:shadow-[0_0_25px_rgba(22,131,199,0.5)] hover:-translate-y-0.5"
             >
               <Home size={18} />
-              {t("notFound.goHome")}
+              {isRtl ? "العودة للرئيسية" : "Back to Home"}
             </Link>
             <Link
               href="/demo"
               className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/5 hover:bg-white/10 text-white/80 hover:text-white transition-all duration-300 border border-white/10 hover:border-white/20"
             >
               <ArrowLeft size={18} />
-              {t("notFound.contactSupport")}
+              {isRtl ? "استعرض النماذج" : "Live Demos"}
             </Link>
           </motion.div>
         </motion.div>
@@ -103,7 +106,8 @@ export default function NotFound() {
           transition={{ delay: 1, duration: 0.5 }}
           className="mt-6 text-white/30 text-sm"
         >
-          &copy; {new Date().getFullYear()} Mot7km. {t("notFound.rights")}
+          &copy; {new Date().getFullYear()} Mot7km.{" "}
+          {isRtl ? "جميع الحقوق محفوظة." : "All rights reserved."}
         </motion.p>
       </div>
     </div>

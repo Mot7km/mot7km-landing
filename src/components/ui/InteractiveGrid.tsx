@@ -40,11 +40,23 @@ export default function InteractiveGrid({
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
+    const canHover = window.matchMedia(
+      "(hover: hover) and (pointer: fine)"
+    ).matches;
+
+    // On touch/mobile or reduced-motion devices, skip the 60fps canvas loop & ResizeObserver
+    // entirely — Mot7kmBackground already renders the crisp pure-CSS 80px blueprint grid.
+    if (!canHover || prefersReducedMotion) {
+      return;
+    }
 
     let width = 0;
     let height = 0;
     let dpr = 1;
     let animationFrameId = 0;
+    let initRafId = 0;
+    let cachedRect: DOMRect | null = null;
+    let rectDirty = true;
 
     // Smoothly lerped pointer for silky spotlight
     const target = { x: -9999, y: -9999, active: false };
@@ -69,31 +81,56 @@ export default function InteractiveGrid({
       }
     };
 
-    const resize = () => {
-      const parent = canvas.parentElement;
-      if (!parent) return;
-      const rect = parent.getBoundingClientRect();
+    const applySize = (nextWidth: number, nextHeight: number) => {
+      if (nextWidth <= 0 || nextHeight <= 0) return;
       dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = rect.width;
-      height = rect.height;
+      width = nextWidth;
+      height = nextHeight;
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       canvas.style.width = `${width}px`;
       canvas.style.height = `${height}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      if (beams.length === 0 && width > 0 && height > 0) {
+      rectDirty = true;
+      if (beams.length === 0) {
         seedBeams();
       }
     };
 
-    resize();
-    const resizeObserver = new ResizeObserver(resize);
+    const getCanvasRect = () => {
+      if (rectDirty || !cachedRect) {
+        cachedRect = canvas.getBoundingClientRect();
+        rectDirty = false;
+      }
+      return cachedRect;
+    };
+
+    const markRectDirty = () => {
+      rectDirty = true;
+    };
+
+    // Defer initial geometric read to next animation frame to avoid mount forced reflow
+    const resizeObserver = new ResizeObserver((entries) => {
+      const entry = entries[0];
+      if (!entry) return;
+      applySize(entry.contentRect.width, entry.contentRect.height);
+    });
     if (canvas.parentElement) {
       resizeObserver.observe(canvas.parentElement);
     }
 
+    initRafId = requestAnimationFrame(() => {
+      const parent = canvas.parentElement;
+      if (!parent) return;
+      const rect = parent.getBoundingClientRect();
+      cachedRect = rect;
+      rectDirty = false;
+      applySize(rect.width, rect.height);
+    });
+
     const handlePointerMove = (e: PointerEvent) => {
-      const rect = canvas.getBoundingClientRect();
+      if (e.pointerType === "touch") return;
+      const rect = getCanvasRect();
       const x = e.clientX - rect.left;
       const y = e.clientY - rect.top;
       if (x >= 0 && x <= rect.width && y >= 0 && y <= rect.height) {
@@ -110,8 +147,8 @@ export default function InteractiveGrid({
     };
 
     const handlePointerDown = (e: PointerEvent) => {
-      if (prefersReducedMotion) return;
-      const rect = canvas.getBoundingClientRect();
+      if (e.pointerType === "touch") return;
+      const rect = getCanvasRect();
       const x = e.clientX - rect.left;
       const y = e.clientY - rect.top;
       if (x >= 0 && x <= rect.width && y >= 0 && y <= rect.height) {
@@ -121,6 +158,7 @@ export default function InteractiveGrid({
 
     window.addEventListener("pointermove", handlePointerMove, { passive: true });
     window.addEventListener("pointerdown", handlePointerDown, { passive: true });
+    window.addEventListener("scroll", markRectDirty, { passive: true });
 
     const render = () => {
       ctx.clearRect(0, 0, width, height);
@@ -311,10 +349,12 @@ export default function InteractiveGrid({
     animationFrameId = requestAnimationFrame(render);
 
     return () => {
+      cancelAnimationFrame(initRafId);
       cancelAnimationFrame(animationFrameId);
       resizeObserver.disconnect();
       window.removeEventListener("pointermove", handlePointerMove);
       window.removeEventListener("pointerdown", handlePointerDown);
+      window.removeEventListener("scroll", markRectDirty);
     };
   }, [cellSize, forceDark]);
 

@@ -4,6 +4,9 @@ import { useState, useMemo, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
+import { ensureFullTranslations } from "@/lib/i18nBundles";
+
+ensureFullTranslations();
 import {
   ShieldCheck,
   FileText,

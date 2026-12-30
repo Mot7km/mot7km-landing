@@ -3,6 +3,9 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useTranslation } from "react-i18next";
+import { ensureFullTranslations } from "@/lib/i18nBundles";
+
+ensureFullTranslations();
 import Image from "next/image";
 import Link from "next/link";
 import { FeaturePageData } from "@/data/featurePages";
