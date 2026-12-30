@@ -152,6 +152,11 @@ export default function FAQ() {
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={handleSupportClick}
+                      aria-label={
+                        isRtl
+                          ? `اسأل فريق متحكم عبر واتساب ${BRAND.whatsappDisplay}`
+                          : `Ask Mot7km support on WhatsApp ${BRAND.whatsappDisplay}`
+                      }
                       className="inline-flex items-center gap-2 h-10 px-4 rounded-xl bg-[var(--whatsapp-green)]/14 hover:bg-[var(--whatsapp-green)]/22 border border-[var(--whatsapp-green)]/35 text-xs font-bold text-[var(--color-whatsapp)] transition-colors"
                     >
                       <MessageCircle size={14} aria-hidden="true" />

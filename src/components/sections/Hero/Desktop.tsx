@@ -229,12 +229,7 @@ export default function HeroDesktop() {
           </div>
 
           {/* END COLUMN (7 cols): Expansive Unobstructed 3-Layer 3D Depth Studio Stage */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.14, ease: EASE_OUT_EXPO }}
-            className="col-span-7 relative"
-          >
+          <div className="col-span-7 relative">
             <div
               className="relative w-full max-w-[66rem] mx-auto pt-2 pb-12 xl:pb-16"
               style={{ perspective: "1400px" }}
@@ -285,6 +280,7 @@ export default function HeroDesktop() {
                   width={1280}
                   height={800}
                   loading="eager"
+                  fetchPriority="high"
                   sizes="(max-width: 1439px) 48vw, 960px"
                   className="w-full h-auto drop-shadow-[0_32px_70px_rgba(2,6,23,0.92)]"
                 />
@@ -358,7 +354,7 @@ export default function HeroDesktop() {
                 />
               </div>
             </div>
-          </motion.div>
+          </div>
         </div>
       </ResponsiveContainer>
     </div>

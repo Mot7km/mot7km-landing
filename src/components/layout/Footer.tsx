@@ -338,6 +338,11 @@ export default function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={handleWhatsAppClick}
+              aria-label={
+                isRtl
+                  ? `تواصل مباشر مع متحكم عبر واتساب ${BRAND.whatsappDisplay}`
+                  : `Direct WhatsApp contact with Mot7km ${BRAND.whatsappDisplay}`
+              }
               className="inline-flex items-center gap-2 min-h-[40px] px-4 rounded-full bg-[var(--whatsapp-green)]/12 hover:bg-[var(--whatsapp-green)]/20 border border-[var(--whatsapp-green)]/32 text-xs font-semibold text-[var(--color-whatsapp)] transition-all hover-elevate"
             >
               <MessageCircle size={14} className="shrink-0" aria-hidden="true" />
