@@ -29,7 +29,7 @@ import ScrollHorizonDivider from "@/components/ui/ScrollHorizonDivider";
 import LtrNumber from "@/components/ui/LtrNumber";
 import { BRAND, buildWhatsAppUrl } from "@/lib/constants";
 import { getActiveRefCode } from "@/lib/attribution";
-import { generateQrMatrix } from "@/lib/qr";
+import { generateQrMatrix, qrMatrixToPath } from "@/lib/qr";
 import { useViewport } from "@/lib/responsive/useViewport";
 
 const EASE_OUT_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
@@ -139,10 +139,14 @@ const BRAND_PRESETS = [
 ] as const;
 
 function StandeeQrSvg({ label }: { label: string }) {
-  const matrix = useMemo(() => generateQrMatrix(BRAND.menuDomain), []);
-  const size = matrix.length;
-  const quiet = 2;
-  const total = size + quiet * 2;
+  const { total, pathData } = useMemo(() => {
+    const matrix = generateQrMatrix(BRAND.menuDomain);
+    const quiet = 2;
+    return {
+      total: matrix.length + quiet * 2,
+      pathData: qrMatrixToPath(matrix, quiet),
+    };
+  }, []);
 
   return (
     <svg
@@ -153,20 +157,7 @@ function StandeeQrSvg({ label }: { label: string }) {
       shapeRendering="crispEdges"
     >
       <rect width={total} height={total} fill="#FFFFFF" />
-      {matrix.map((row, r) =>
-        row.map((dark, c) =>
-          dark ? (
-            <rect
-              key={`${r}-${c}`}
-              x={c + quiet}
-              y={r + quiet}
-              width={1}
-              height={1}
-              fill="#050914"
-            />
-          ) : null
-        )
-      )}
+      <path d={pathData} fill="#050914" />
     </svg>
   );
 }
@@ -952,20 +943,25 @@ export default function HowItWorks() {
                 </div>
 
                 {/* Console Footer Bar */}
-                <div className="relative z-10 px-5 py-3.5 border-t border-white/[0.07] bg-white/[0.015] flex items-center justify-between gap-3">
-                  <div className="flex items-center gap-1.5">
+                <div className="relative z-10 px-5 py-2 border-t border-white/[0.07] bg-white/[0.015] flex items-center justify-between gap-3">
+                  <div className="flex items-center">
                     {STEPS.map((st, idx) => (
                       <button
                         key={st.num}
                         type="button"
                         onClick={() => setActiveStep(idx)}
                         aria-label={isRtl ? st.titleAr : st.titleEn}
-                        className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                          idx === activeStep
-                            ? "w-7 bg-[var(--mot7km-glow)]"
-                            : "w-1.5 bg-white/[0.18] hover:bg-white/[0.38]"
-                        }`}
-                      />
+                        className="group/dot min-w-[28px] min-h-[28px] inline-flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--mot7km-glow)] rounded-full"
+                      >
+                        <span
+                          aria-hidden="true"
+                          className={`h-1.5 rounded-full transition-all duration-300 ${
+                            idx === activeStep
+                              ? "w-7 bg-[var(--mot7km-glow)]"
+                              : "w-1.5 bg-white/[0.24] group-hover/dot:bg-white/[0.45]"
+                          }`}
+                        />
+                      </button>
                     ))}
                   </div>
 

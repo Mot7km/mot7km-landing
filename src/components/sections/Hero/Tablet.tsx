@@ -39,9 +39,8 @@ export default function HeroTablet() {
           </motion.div>
 
           <motion.h1
-            initial={{ opacity: 0, y: 12 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.42, delay: 0.05, ease: EASE_OUT_EXPO }}
             className={`font-display font-extrabold text-[clamp(2.25rem,4.5vw,2.85rem)] heading-metallic mb-4 max-w-[18ch] ${
               isRtl
                 ? "leading-[1.24] tracking-normal"
@@ -117,12 +116,7 @@ export default function HeroTablet() {
           </div>
 
           {/* Crisp 2-layer Tablet Stage (No Pointer Parallax Thrashing) */}
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.18, ease: EASE_OUT_EXPO }}
-            className="relative w-full max-w-[680px] mx-auto pb-10"
-          >
+          <div className="relative w-full max-w-[680px] mx-auto pb-10">
             <div
               aria-hidden="true"
               className="pointer-events-none absolute -inset-6 z-0"
@@ -141,7 +135,7 @@ export default function HeroTablet() {
               }
               width={1280}
               height={800}
-              priority
+              loading="eager"
               sizes="(max-width: 1023px) 86vw, 680px"
               className="relative z-10 w-[90%] mx-auto h-auto drop-shadow-[0_28px_60px_rgba(2,6,23,0.92)]"
             />
@@ -156,7 +150,7 @@ export default function HeroTablet() {
                 }
                 width={600}
                 height={1200}
-                priority
+                loading="eager"
                 sizes="(max-width: 1023px) 24vw, 175px"
                 className="w-full h-auto drop-shadow-[0_24px_48px_rgba(2,6,23,0.96)]"
               />
@@ -172,7 +166,7 @@ export default function HeroTablet() {
                 }
                 width={600}
                 height={1200}
-                priority
+                loading="eager"
                 sizes="(max-width: 1023px) 22vw, 162px"
                 className="w-full h-auto drop-shadow-[0_24px_48px_rgba(2,6,23,0.96)]"
               />
@@ -185,7 +179,7 @@ export default function HeroTablet() {
               transition={{ duration: 0.85, delay: 0.3, ease: EASE_OUT_EXPO }}
               className="pointer-events-none absolute bottom-2 inset-x-4 h-px bg-gradient-to-r from-transparent via-[#38BDF8]/60 to-transparent shadow-[0_0_16px_rgba(56,189,248,0.5)] origin-center z-0"
             />
-          </motion.div>
+          </div>
         </div>
       </ResponsiveContainer>
     </div>

@@ -66,7 +66,7 @@ export default function FeaturesTablet() {
                   </span>
                   <LtrNumber
                     className={`text-[11px] font-bold ${
-                      active ? "text-[var(--sky-soft)]" : "text-[var(--text-subtle)]"
+                      active ? "text-[var(--sky-soft)]" : "text-[var(--text-muted)]"
                     }`}
                   >
                     {ch.num}

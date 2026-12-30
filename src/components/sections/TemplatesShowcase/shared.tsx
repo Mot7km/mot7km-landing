@@ -12,7 +12,7 @@ import {
   ArrowRight,
 } from "lucide-react";
 import { LIVE_TEMPLATES } from "@/lib/constants";
-import { generateQrMatrix } from "@/lib/qr";
+import { generateQrMatrix, qrMatrixToPath } from "@/lib/qr";
 import LtrNumber from "@/components/ui/LtrNumber";
 
 export const EASE_OUT_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
@@ -52,10 +52,14 @@ export function QrSvg({
   label: string;
   sizeClass?: string;
 }) {
-  const matrix = useMemo(() => generateQrMatrix(url), [url]);
-  const size = matrix.length;
-  const quiet = 2;
-  const total = size + quiet * 2;
+  const { total, pathData } = useMemo(() => {
+    const matrix = generateQrMatrix(url);
+    const quiet = 2;
+    return {
+      total: matrix.length + quiet * 2,
+      pathData: qrMatrixToPath(matrix, quiet),
+    };
+  }, [url]);
 
   return (
     <svg
@@ -66,20 +70,7 @@ export function QrSvg({
       shapeRendering="crispEdges"
     >
       <rect width={total} height={total} fill="#FFFFFF" />
-      {matrix.map((row, r) =>
-        row.map((dark, c) =>
-          dark ? (
-            <rect
-              key={`${r}-${c}`}
-              x={c + quiet}
-              y={r + quiet}
-              width={1}
-              height={1}
-              fill="#050914"
-            />
-          ) : null
-        )
-      )}
+      <path d={pathData} fill="#050914" />
     </svg>
   );
 }

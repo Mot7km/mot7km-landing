@@ -211,11 +211,6 @@ export default function Pricing() {
     [0, 1],
     prefersReducedMotion ? [0, 0] : [22, 0]
   );
-  const gridOpacity = useTransform(
-    smoothEnter,
-    [0, 0.5, 1],
-    prefersReducedMotion ? [1, 1, 1] : [0.45, 0.9, 1]
-  );
 
   const handlePlanClick = useCallback(
     (message: string) => (event: MouseEvent<HTMLAnchorElement>) => {
@@ -391,7 +386,7 @@ export default function Pricing() {
             ========================================================= */}
         <motion.div
           ref={cardsRef}
-          style={{ y: gridY, opacity: gridOpacity }}
+          style={{ y: gridY }}
           className="grid grid-cols-1 lg:grid-cols-3 gap-5 xl:gap-6 items-stretch mb-10 will-change-transform"
         >
           {PRICING_PLANS.map((plan) => {
@@ -602,8 +597,8 @@ export default function Pricing() {
                       : "Founding 30 — 665 EGP/mo"
                     : isStarter
                     ? isRtl
-                      ? "جرّب 14 يوم مجاناً"
-                      : "Try 14 Days Free"
+                      ? "جرّب الأساسية 14 يوم"
+                      : "Try Starter 14 Days"
                     : isRtl
                     ? "ابدأ مجاناً"
                     : "Start Free"}

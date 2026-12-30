@@ -39,9 +39,8 @@ export default function HeroMobile() {
           </motion.div>
 
           <motion.h1
-            initial={{ opacity: 0, y: 12 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, delay: 0.04, ease: EASE_OUT_EXPO }}
             className={`font-display font-extrabold text-[clamp(1.65rem,6.8vw,2.3rem)] heading-metallic mb-3 ${
               isRtl
                 ? "leading-[1.24] tracking-normal"
@@ -116,12 +115,7 @@ export default function HeroMobile() {
           </motion.div>
 
           {/* Compact Phone-Pair Showcase tuned for 375x667 above-the-fold presence */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.18, ease: EASE_OUT_EXPO }}
-            className="relative w-full max-w-[340px] mob-lg:max-w-[390px] sm:max-w-[460px] mx-auto"
-          >
+          <div className="relative w-full max-w-[340px] mob-lg:max-w-[390px] sm:max-w-[460px] mx-auto">
             <div
               aria-hidden="true"
               className="pointer-events-none absolute -inset-4 z-0"
@@ -137,10 +131,11 @@ export default function HeroMobile() {
                   ? "منيو QR للعميل وتطبيق مالك المطعم من متحكم"
                   : "Mot7km customer QR menu and owner mobile app preview"
               }
-              width={900}
-              height={700}
-              priority
-              sizes="(max-width: 479px) 90vw, 460px"
+              width={1080}
+              height={960}
+              loading="eager"
+              fetchPriority="high"
+              sizes="(max-width: 413px) 340px, (max-width: 479px) 390px, 460px"
               className="relative z-10 w-full h-auto drop-shadow-[0_24px_50px_rgba(2,6,23,0.9)]"
             />
             <motion.div
@@ -150,7 +145,7 @@ export default function HeroMobile() {
               transition={{ duration: 0.8, delay: 0.28, ease: EASE_OUT_EXPO }}
               className="pointer-events-none absolute -bottom-1 inset-x-4 h-px bg-gradient-to-r from-transparent via-[#38BDF8]/60 to-transparent shadow-[0_0_14px_rgba(56,189,248,0.48)] origin-center z-0"
             />
-          </motion.div>
+          </div>
         </div>
       </ResponsiveContainer>
     </div>

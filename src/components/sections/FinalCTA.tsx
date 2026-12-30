@@ -25,16 +25,20 @@ import {
 } from "lucide-react";
 import { BRAND, buildWhatsAppUrl } from "@/lib/constants";
 import { getActiveRefCode } from "@/lib/attribution";
-import { generateQrMatrix } from "@/lib/qr";
+import { generateQrMatrix, qrMatrixToPath } from "@/lib/qr";
 import LtrNumber from "@/components/ui/LtrNumber";
 import SpotlightCard from "@/components/ui/SpotlightCard";
 import { ResponsiveContainer } from "@/components/responsive/ResponsiveContainer";
 
 function LaunchQrSvg({ url, label }: { url: string; label: string }) {
-  const matrix = useMemo(() => generateQrMatrix(url), [url]);
-  const size = matrix.length;
-  const quiet = 2;
-  const total = size + quiet * 2;
+  const { total, pathData } = useMemo(() => {
+    const matrix = generateQrMatrix(url);
+    const quiet = 2;
+    return {
+      total: matrix.length + quiet * 2,
+      pathData: qrMatrixToPath(matrix, quiet),
+    };
+  }, [url]);
 
   return (
     <svg
@@ -45,20 +49,7 @@ function LaunchQrSvg({ url, label }: { url: string; label: string }) {
       shapeRendering="crispEdges"
     >
       <rect width={total} height={total} fill="#FFFFFF" />
-      {matrix.map((row, r) =>
-        row.map((dark, c) =>
-          dark ? (
-            <rect
-              key={`${r}-${c}`}
-              x={c + quiet}
-              y={r + quiet}
-              width={1}
-              height={1}
-              fill="#050914"
-            />
-          ) : null
-        )
-      )}
+      <path d={pathData} fill="#050914" />
     </svg>
   );
 }

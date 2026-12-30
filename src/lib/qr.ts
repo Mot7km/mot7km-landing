@@ -243,3 +243,26 @@ export function generateQrMatrix(text: string): boolean[][] {
 
   return grid.map((row) => row.map((cell) => Boolean(cell)));
 }
+
+/**
+ * Merges all dark QR modules into a single SVG path `d` attribute,
+ * collapsing 300+ `<rect>` nodes into 1 element with zero hairline seams.
+ */
+export function qrMatrixToPath(matrix: boolean[][], quiet = 2): string {
+  const parts: string[] = [];
+  for (let r = 0; r < matrix.length; r++) {
+    const row = matrix[r];
+    let c = 0;
+    while (c < row.length) {
+      if (!row[c]) {
+        c++;
+        continue;
+      }
+      const start = c;
+      while (c < row.length && row[c]) c++;
+      const runWidth = c - start;
+      parts.push(`M${start + quiet} ${r + quiet}h${runWidth}v1h-${runWidth}z`);
+    }
+  }
+  return parts.join("");
+}

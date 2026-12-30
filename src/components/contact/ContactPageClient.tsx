@@ -23,7 +23,7 @@ import { ResponsiveContainer } from "@/components/responsive/ResponsiveContainer
 import LtrNumber from "@/components/ui/LtrNumber";
 import { BRAND, buildWhatsAppUrl } from "@/lib/constants";
 import { getActiveRefCode } from "@/lib/attribution";
-import { generateQrMatrix } from "@/lib/qr";
+import { generateQrMatrix, qrMatrixToPath } from "@/lib/qr";
 
 const EASE_OUT_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
@@ -66,13 +66,14 @@ const TOPICS = [
 ] as const;
 
 function WhatsAppQrSvg({ label }: { label: string }) {
-  const matrix = useMemo(
-    () => generateQrMatrix(`https://wa.me/${BRAND.whatsappNumber}`),
-    []
-  );
-  const size = matrix.length;
-  const quiet = 2;
-  const total = size + quiet * 2;
+  const { total, pathData } = useMemo(() => {
+    const matrix = generateQrMatrix(`https://wa.me/${BRAND.whatsappNumber}`);
+    const quiet = 2;
+    return {
+      total: matrix.length + quiet * 2,
+      pathData: qrMatrixToPath(matrix, quiet),
+    };
+  }, []);
 
   return (
     <svg
@@ -83,20 +84,7 @@ function WhatsAppQrSvg({ label }: { label: string }) {
       shapeRendering="crispEdges"
     >
       <rect width={total} height={total} fill="#FFFFFF" />
-      {matrix.map((row, r) =>
-        row.map((dark, c) =>
-          dark ? (
-            <rect
-              key={`${r}-${c}`}
-              x={c + quiet}
-              y={r + quiet}
-              width={1}
-              height={1}
-              fill="#050914"
-            />
-          ) : null
-        )
-      )}
+      <path d={pathData} fill="#050914" />
     </svg>
   );
 }

@@ -284,7 +284,7 @@ export default function HeroDesktop() {
                   }
                   width={1280}
                   height={800}
-                  priority
+                  loading="eager"
                   sizes="(max-width: 1439px) 48vw, 960px"
                   className="w-full h-auto drop-shadow-[0_32px_70px_rgba(2,6,23,0.92)]"
                 />
@@ -310,7 +310,7 @@ export default function HeroDesktop() {
                   }
                   width={600}
                   height={1200}
-                  priority
+                  loading="eager"
                   sizes="(max-width: 1439px) 14vw, 280px"
                   className="w-full h-auto drop-shadow-[0_28px_55px_rgba(2,6,23,0.96)]"
                 />
@@ -334,7 +334,7 @@ export default function HeroDesktop() {
                   }
                   width={600}
                   height={1200}
-                  priority
+                  loading="eager"
                   sizes="(max-width: 1439px) 13vw, 260px"
                   className="w-full h-auto drop-shadow-[0_28px_55px_rgba(2,6,23,0.96)]"
                 />

@@ -300,20 +300,25 @@ function FeatureShowcaseAct({
               </div>
             </div>
 
-            <div className="px-6 py-3 border-t border-white/[0.07] bg-white/[0.015] flex items-center justify-between gap-3 relative z-10">
-              <div className="flex items-center gap-1.5">
+            <div className="px-6 py-2 border-t border-white/[0.07] bg-white/[0.015] flex items-center justify-between gap-3 relative z-10">
+              <div className="flex items-center">
                 {chapters.map((ch, idx) => (
                   <button
                     key={ch.id}
                     type="button"
                     onClick={() => selectChapter(idx)}
                     aria-label={isRtl ? ch.titleAr : ch.titleEn}
-                    className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                      idx === activeIndex
-                        ? "w-7 bg-[var(--mot7km-glow)]"
-                        : "w-1.5 bg-white/[0.16] hover:bg-white/[0.35]"
-                    }`}
-                  />
+                    className="group/dot min-w-[28px] min-h-[28px] inline-flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--mot7km-glow)] rounded-full"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className={`h-1.5 rounded-full transition-all duration-300 ${
+                        idx === activeIndex
+                          ? "w-7 bg-[var(--mot7km-glow)]"
+                          : "w-1.5 bg-white/[0.24] group-hover/dot:bg-white/[0.45]"
+                      }`}
+                    />
+                  </button>
                 ))}
               </div>
 
