@@ -85,6 +85,7 @@ export default function Footer() {
   const allowSpotlight = canHover && allowMotion;
 
   const [copiedHandle, setCopiedHandle] = useState(false);
+  const [isMarkHovered, setIsMarkHovered] = useState(false);
 
   const footerRef = useRef<HTMLElement>(null);
   const monumentRef = useRef<HTMLDivElement>(null);
@@ -375,10 +376,11 @@ export default function Footer() {
               type="button"
               onClick={handleScrollTop}
               aria-label={isRtl ? "العودة لأعلى الصفحة" : "Back to top"}
-              className="group inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/[0.04] hover:bg-[var(--brand-ocean)]/35 border border-white/[0.12] hover:border-[var(--mot7km-glow)]/55 text-[var(--text-secondary)] hover:text-white transition-all active:scale-95 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--mot7km-glow)]"
+              className="group inline-flex items-center justify-center gap-1.5 min-h-[40px] px-3.5 rounded-full bg-white/[0.04] hover:bg-[var(--brand-ocean)]/35 border border-white/[0.12] hover:border-[var(--mot7km-glow)]/55 text-xs font-semibold text-[var(--text-secondary)] hover:text-white transition-all active:scale-95 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--mot7km-glow)]"
             >
+              <span>{isRtl ? "أعلى الصفحة" : "Top"}</span>
               <ArrowUp
-                size={15}
+                size={14}
                 className="transition-transform duration-200 group-hover:-translate-y-0.5"
                 aria-hidden="true"
               />
@@ -482,23 +484,43 @@ export default function Footer() {
               {isRtl ? "الصفحات" : "Product"}
             </h3>
             <ul className="space-y-2.5">
-              {productLinks.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    onClick={link.href === "/" ? handleGoToHero : undefined}
-                    className="group inline-flex items-center gap-2 text-sm text-[var(--text-muted)] hover:text-white transition-all duration-200 hover:translate-x-1 rtl:hover:-translate-x-1"
-                  >
-                    <span
-                      aria-hidden="true"
-                      className="w-1.5 h-1.5 rounded-full bg-[var(--mot7km-glow)] opacity-0 scale-50 group-hover:opacity-100 group-hover:scale-100 transition-all duration-200 shrink-0"
-                    />
-                    <span className="-ms-3.5 group-hover:ms-0 transition-[margin] duration-200">
-                      {isRtl ? link.labelAr : link.labelEn}
-                    </span>
-                  </Link>
-                </li>
-              ))}
+              {productLinks.map((link) => {
+                const isActive =
+                  link.href === "/"
+                    ? pathname === "/"
+                    : pathname === link.href ||
+                      pathname.startsWith(`${link.href}/`);
+                return (
+                  <li key={link.href}>
+                    <Link
+                      href={link.href}
+                      aria-current={isActive ? "page" : undefined}
+                      onClick={link.href === "/" ? handleGoToHero : undefined}
+                      className={`group inline-flex items-center gap-2 text-sm transition-all duration-200 hover:translate-x-1 rtl:hover:-translate-x-1 ${
+                        isActive
+                          ? "text-white font-semibold"
+                          : "text-[var(--text-muted)] hover:text-white"
+                      }`}
+                    >
+                      <span
+                        aria-hidden="true"
+                        className={`w-1.5 h-1.5 rounded-full bg-[var(--mot7km-glow)] transition-all duration-200 shrink-0 ${
+                          isActive
+                            ? "opacity-100 scale-100 shadow-[0_0_8px_rgba(56,189,248,0.85)]"
+                            : "opacity-0 scale-50 group-hover:opacity-100 group-hover:scale-100"
+                        }`}
+                      />
+                      <span
+                        className={`transition-[margin] duration-200 ${
+                          isActive ? "ms-0" : "-ms-3.5 group-hover:ms-0"
+                        }`}
+                      >
+                        {isRtl ? link.labelAr : link.labelEn}
+                      </span>
+                    </Link>
+                  </li>
+                );
+              })}
             </ul>
           </motion.div>
 
@@ -514,22 +536,40 @@ export default function Footer() {
               {isRtl ? "الدعم والقانوني" : "Company & Legal"}
             </h3>
             <ul className="space-y-2.5">
-              {companyLegalLinks.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="group inline-flex items-center gap-2 text-sm text-[var(--text-muted)] hover:text-white transition-all duration-200 hover:translate-x-1 rtl:hover:-translate-x-1"
-                  >
-                    <span
-                      aria-hidden="true"
-                      className="w-1.5 h-1.5 rounded-full bg-[var(--mot7km-glow)] opacity-0 scale-50 group-hover:opacity-100 group-hover:scale-100 transition-all duration-200 shrink-0"
-                    />
-                    <span className="-ms-3.5 group-hover:ms-0 transition-[margin] duration-200">
-                      {isRtl ? link.labelAr : link.labelEn}
-                    </span>
-                  </Link>
-                </li>
-              ))}
+              {companyLegalLinks.map((link) => {
+                const isActive =
+                  pathname === link.href ||
+                  pathname.startsWith(`${link.href}/`);
+                return (
+                  <li key={link.href}>
+                    <Link
+                      href={link.href}
+                      aria-current={isActive ? "page" : undefined}
+                      className={`group inline-flex items-center gap-2 text-sm transition-all duration-200 hover:translate-x-1 rtl:hover:-translate-x-1 ${
+                        isActive
+                          ? "text-white font-semibold"
+                          : "text-[var(--text-muted)] hover:text-white"
+                      }`}
+                    >
+                      <span
+                        aria-hidden="true"
+                        className={`w-1.5 h-1.5 rounded-full bg-[var(--mot7km-glow)] transition-all duration-200 shrink-0 ${
+                          isActive
+                            ? "opacity-100 scale-100 shadow-[0_0_8px_rgba(56,189,248,0.85)]"
+                            : "opacity-0 scale-50 group-hover:opacity-100 group-hover:scale-100"
+                        }`}
+                      />
+                      <span
+                        className={`transition-[margin] duration-200 ${
+                          isActive ? "ms-0" : "-ms-3.5 group-hover:ms-0"
+                        }`}
+                      >
+                        {isRtl ? link.labelAr : link.labelEn}
+                      </span>
+                    </Link>
+                  </li>
+                );
+              })}
             </ul>
           </motion.div>
 
@@ -615,7 +655,11 @@ export default function Footer() {
         >
           <div
             onPointerMove={handleWordmarkPointerMove}
-            className="group/mark relative inline-flex items-center justify-center gap-[clamp(0.75rem,2.4vw,2.5rem)] select-none px-8 sm:px-14 py-2 sm:py-3"
+            onPointerEnter={() => setIsMarkHovered(true)}
+            onPointerLeave={() => setIsMarkHovered(false)}
+            onClick={handleScrollTop}
+            title={isRtl ? "العودة لأعلى الصفحة" : "Back to top"}
+            className="group/mark relative inline-flex items-center justify-center gap-[clamp(0.75rem,2.4vw,2.5rem)] select-none px-8 sm:px-14 py-2 sm:py-3 cursor-pointer"
             dir="ltr"
             style={{
               perspective: "900px",
@@ -742,13 +786,15 @@ export default function Footer() {
             className="h-px w-full max-w-[62rem] mx-auto bg-gradient-to-r from-transparent via-[#38BDF8]/65 to-transparent shadow-[0_0_22px_rgba(56,189,248,0.6)] origin-center"
           />
 
-          {/* Subtle Mirrored Obsidian Glass Floor Reflection (Aligned with Wordmark) */}
+          {/* Subtle Mirrored Obsidian Glass Floor Reflection (Synced to Hover + Emblem) */}
           <motion.div
             initial={allowMotion ? { opacity: 0 } : false}
-            animate={showMonument ? { opacity: 0.11 } : { opacity: 0 }}
+            animate={{
+              opacity: showMonument ? (isMarkHovered ? 0.21 : 0.1) : 0,
+            }}
             transition={{
-              duration: 0.65,
-              delay: showMonument ? 0.42 : 0,
+              duration: isMarkHovered ? 0.35 : 0.65,
+              delay: showMonument && !isMarkHovered ? 0.2 : 0,
               ease: EASE_OUT_EXPO,
             }}
             dir="ltr"
@@ -761,9 +807,13 @@ export default function Footer() {
             }}
           >
             <div className="inline-flex items-start justify-center gap-[clamp(0.75rem,2.4vw,2.5rem)]">
-              <span
-                aria-hidden="true"
-                className="w-[clamp(2.8rem,9.5vw,9.5rem)] shrink-0"
+              <Image
+                src="/assets/logo/mot7km_logo%20(2).png"
+                alt=""
+                width={180}
+                height={180}
+                loading="lazy"
+                className="w-[clamp(2.8rem,9.5vw,9.5rem)] h-[clamp(2.8rem,9.5vw,9.5rem)] object-contain scale-y-[-1] -translate-y-[22%] opacity-45 shrink-0"
               />
               <span className="font-latin font-extrabold tracking-[-0.045em] leading-[0.8] text-[clamp(3.1rem,11.8vw,11.8rem)] text-[#BAE6FD] scale-y-[-1] -translate-y-[18%]">
                 {BRAND.nameEn}

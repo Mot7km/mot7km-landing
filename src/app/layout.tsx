@@ -162,10 +162,10 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-full flex flex-col font-sans bg-transparent text-text-primary overflow-x-clip pt-[64px] md:pt-[72px] selection:bg-[var(--mot7km-glow)]/25 selection:text-white">
-        <ScrollProgressBar />
         <Mot7kmBackground mode="fixed" />
         <I18nProvider>
           <AttributionProvider>
+            <ScrollProgressBar />
             <Navbar />
             {children}
           </AttributionProvider>
