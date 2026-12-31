@@ -1,12 +1,12 @@
-# Adaptive Architecture Reference (Next.js App Router + React 19)
+# Adaptive Architecture Reference (Next.js App Router + React 19 — v2.0)
 
-Production-ready TypeScript blueprints for the 3-class × 5-sub-tier viewport layer, SSR-safe hydration, and the folder-per-adaptive-component convention.
+Production-ready TypeScript blueprints for the 3-class × 5-sub-tier viewport layer, short-height detection, SSR-safe hydration, folder-per-adaptive-component patterns, and the Interactive Dual-Pane Workbench pattern.
 
 ---
 
 ## 1. `src/lib/responsive/breakpoints.ts`
 
-Single source of truth for device classes, sub-tiers, media queries, and pure helpers.
+Single source of truth for device classes, sub-tiers, media queries (including `3440px` 4K and `max-height: 760px`), and pure helpers.
 
 ```ts
 export type DeviceClass = "mobile" | "tablet" | "desktop";
@@ -22,6 +22,7 @@ export interface ViewportSnapshot {
   pointer: PointerType;
   canHover: boolean;
   isTouch: boolean;
+  isShortViewport: boolean;
   orientation: Orientation;
   reducedMotion: boolean;
 }
@@ -57,8 +58,8 @@ export const VIEWPORT_RANGES: ReadonlyArray<{
   { device: "desktop", tier: "sm", min: 1024, max: 1279 },
   { device: "desktop", tier: "md", min: 1280, max: 1439 },
   { device: "desktop", tier: "lg", min: 1440, max: 1919 }, // Primary anchor
-  { device: "desktop", tier: "xl", min: 1920, max: 2559 }, // FHD / UW
-  { device: "desktop", tier: "xxl", min: 2560, max: Number.POSITIVE_INFINITY }, // QHD / 4K UHD
+  { device: "desktop", tier: "xl", min: 1920, max: 2559 }, // FHD / Entry UW
+  { device: "desktop", tier: "xxl", min: 2560, max: Number.POSITIVE_INFINITY }, // 2K / 4K UHD
 ];
 
 export const TIER_ORDER: Record<ScaleTier, number> = {
@@ -98,6 +99,7 @@ export const SERVER_VIEWPORT_SNAPSHOT: ViewportSnapshot = {
   pointer: "fine",
   canHover: true,
   isTouch: false,
+  isShortViewport: false,
   orientation: "landscape",
   reducedMotion: false,
 };
@@ -118,6 +120,8 @@ export const BOUNDARY_MEDIA_QUERIES: readonly string[] = [
   "(min-width: 1440px)",
   "(min-width: 1920px)",
   "(min-width: 2560px)",
+  "(min-width: 3440px)",
+  "(max-height: 760px)",
   "(hover: hover) and (pointer: fine)",
   "(pointer: coarse)",
   "(orientation: portrait)",
@@ -129,10 +133,10 @@ export const BOUNDARY_MEDIA_QUERIES: readonly string[] = [
 
 ## 2. `src/lib/responsive/useViewport.ts`
 
-Uses React 18/19 `useSyncExternalStore` + `window.matchMedia` boundary listeners.
+Uses React 18/19 `useSyncExternalStore` + `window.matchMedia` boundary listeners:
 - Zero per-pixel resize re-renders.
 - Hydration-safe (`getServerSnapshot` returns deterministic constant).
-- Caches snapshot object until a value actually changes (prevents infinite loops in `useSyncExternalStore`).
+- Tracks `isShortViewport` (`max-height: 760px`) for laptop & short-phone vertical tuning.
 
 ```ts
 "use client";
@@ -155,6 +159,7 @@ function computeSnapshot(): ViewportSnapshot {
   const { device, tier, key } = resolveDeviceAndTier(window.innerWidth);
   const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   const isTouch = window.matchMedia("(pointer: coarse)").matches;
+  const isShortViewport = window.matchMedia("(max-height: 760px)").matches;
   const orientation = window.matchMedia("(orientation: portrait)").matches
     ? "portrait"
     : "landscape";
@@ -168,6 +173,7 @@ function computeSnapshot(): ViewportSnapshot {
     cachedSnapshot.pointer === pointer &&
     cachedSnapshot.canHover === canHover &&
     cachedSnapshot.isTouch === isTouch &&
+    cachedSnapshot.isShortViewport === isShortViewport &&
     cachedSnapshot.orientation === orientation &&
     cachedSnapshot.reducedMotion === reducedMotion
   ) {
@@ -181,6 +187,7 @@ function computeSnapshot(): ViewportSnapshot {
     pointer,
     canHover,
     isTouch,
+    isShortViewport,
     orientation,
     reducedMotion,
   };
@@ -215,7 +222,6 @@ export function useViewport(): ViewportSnapshot {
   );
 }
 
-/** Tracks hydration completion safely without flash bugs on Tier 3 dynamic switches */
 export function useHasMounted(): boolean {
   return useSyncExternalStore(
     () => () => {},
@@ -229,175 +235,16 @@ export function useHasMounted(): boolean {
 
 ## 3. `src/components/responsive/AdaptiveSwitch.tsx`
 
-Two distinct primitives matching **Tier 2 (above-the-fold CSS-slot)** and **Tier 3 (below-the-fold dynamic code-split)**.
-
-```tsx
-"use client";
-
-import type { ReactNode } from "react";
-import { useHasMounted, useViewport } from "@/lib/responsive/useViewport";
-
-interface AdaptiveSlotProps {
-  mobile: ReactNode;
-  tablet?: ReactNode;
-  desktop: ReactNode;
-  className?: string;
-}
-
-/**
- * TIER 2 — CSS-Slot Adaptive (Recommended for Navbar, Hero, above-the-fold).
- * - Renders full SSR HTML with zero hydration mismatch and zero CLS flash.
- * - Falls back `tablet` to `desktop` if not provided.
- * - Keep slots lightweight (avoid double-mounting heavy canvas/scroll trees).
- */
-export function CssAdaptiveSlot({
-  mobile,
-  tablet,
-  desktop,
-  className = "",
-}: AdaptiveSlotProps) {
-  return (
-    <div className={className || undefined}>
-      <div className="block md:hidden">{mobile}</div>
-      {tablet ? (
-        <>
-          <div className="hidden md:block lg:hidden">{tablet}</div>
-          <div className="hidden lg:block">{desktop}</div>
-        </>
-      ) : (
-        <div className="hidden md:block">{desktop}</div>
-      )}
-    </div>
-  );
-}
-
-interface DynamicAdaptiveSwitchProps extends AdaptiveSlotProps {
-  /** Reserve vertical height during hydration to guarantee CLS = 0 */
-  fallback?: ReactNode;
-  minHeightClass?: string;
-}
-
-/**
- * TIER 3 — Dynamic Runtime Adaptive (Recommended for below-the-fold heavy sections).
- * - Mounts ONLY the active device tree (mobile never executes desktop scroll/3D logic).
- * - Pair with `next/dynamic` imports in the parent folder's `index.tsx` for bundle splitting.
- */
-export function DynamicAdaptiveSwitch({
-  mobile,
-  tablet,
-  desktop,
-  fallback = null,
-  minHeightClass = "min-h-[420px]",
-}: DynamicAdaptiveSwitchProps) {
-  const hasMounted = useHasMounted();
-  const { device } = useViewport();
-
-  if (!hasMounted) {
-    return (
-      <div className={minHeightClass} aria-hidden="true">
-        {fallback}
-      </div>
-    );
-  }
-
-  if (device === "mobile") return <>{mobile}</>;
-  if (device === "tablet") return <>{tablet ?? desktop}</>;
-  return <>{desktop}</>;
-}
-```
+- **`CssAdaptiveSlot` (Tier 2 — Above-the-fold lightweight):** Full SSR HTML, zero CLS flash. Never wrap stateful `<iframe>` or heavy `<canvas>` loops inside it.
+- **`DynamicAdaptiveSwitch` (Tier 3 — Below-the-fold / Stateful Embeds / Heavy Motion):** Mounts strictly ONE active device tree; reserve `minHeightClass` to maintain `CLS === 0`.
 
 ---
 
-## 4. `src/components/responsive/ResponsiveContainer.tsx`
+## 4. Interactive Dual-Pane Workbench Pattern (Controls + Live Preview)
 
-Bounded `rem` container ladder that stays airy on `375px`, crisp on `1440px`, and optically scaled on `4K` (`3840px`).
+Use this architecture for any live sandbox, theme builder, or embedded iframe preview:
 
-```tsx
-import type { HTMLAttributes } from "react";
-
-export type ContainerSize = "narrow" | "default" | "wide" | "stage" | "full";
-
-const SIZE_CLASSES: Record<ContainerSize, string> = {
-  narrow: "max-w-[60rem]",                  // Legal, blog prose, focused forms
-  default: "max-w-[var(--container-max)]",  // Unified rail: 1248px -> 2052px (2K) -> 2478px (4K)
-  wide: "max-w-[var(--container-max)]",     // Unified editorial rail
-  stage: "max-w-[var(--container-max)]",    // Unified editorial rail
-  full: "max-w-full",                       // Full-bleed bands
-};
-
-export interface ResponsiveContainerProps extends HTMLAttributes<HTMLDivElement> {
-  size?: ContainerSize;
-  padded?: boolean;
-}
-
-export function ResponsiveContainer({
-  size = "default",
-  padded = true,
-  className = "",
-  children,
-  ...props
-}: ResponsiveContainerProps) {
-  const paddingClass = padded
-    ? "px-4 mob-lg:px-5 sm:px-6 md:px-7 lg:px-8 xl:px-10"
-    : "";
-
-  return (
-    <div
-      className={`mx-auto w-full ${SIZE_CLASSES[size]} ${paddingClass} ${className}`.trim()}
-      {...props}
-    >
-      {children}
-    </div>
-  );
-}
-```
-
----
-
-## 5. Adaptive Folder Template (Tier 3 Example)
-
-```text
-src/components/sections/TemplatesShowcase/
-├── index.tsx      # Orchestrator using next/dynamic + DynamicAdaptiveSwitch
-├── shared.ts      # Template metadata, color tokens, URL builders (zero UI duplication)
-├── Mobile.tsx     # Snap-scroll cards + direct "Open Live Menu" tap CTA (no QR scan!)
-├── Tablet.tsx     # Balanced 2-phone preview + category pills
-└── Desktop.tsx    # 3-phone 3D depth gallery + scannable QR pass
-```
-
-```tsx
-// src/components/sections/TemplatesShowcase/index.tsx
-"use client";
-
-import dynamic from "next/dynamic";
-import { DynamicAdaptiveSwitch } from "@/components/responsive/AdaptiveSwitch";
-
-const Mobile = dynamic(() => import("./Mobile"));
-const Tablet = dynamic(() => import("./Tablet"));
-const Desktop = dynamic(() => import("./Desktop"));
-
-export default function TemplatesShowcase() {
-  return (
-    <DynamicAdaptiveSwitch
-      minHeightClass="min-h-[560px] md:min-h-[640px] lg:min-h-[760px]"
-      mobile={<Mobile />}
-      tablet={<Tablet />}
-      desktop={<Desktop />}
-    />
-  );
-}
-```
-
----
-
-## 6. `next/image` Responsive `sizes` Guide
-
-Always pass accurate `sizes` on `next/image` with `fill` or responsive layouts so mobile devices do not download 4K assets:
-
-| Usage | Recommended `sizes` attribute |
-| :--- | :--- |
-| Full-bleed Hero background | `100vw` |
-| Hero Split Mockup (`5/7` desktop, full mobile) | `(max-width: 767px) 100vw, (max-width: 1023px) 90vw, 58vw` |
-| 3-Column Card Grid (`1 → 2 → 3`) | `(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw` |
-| Phone Mockup Preview | `(max-width: 767px) 82vw, (max-width: 1023px) 44vw, 340px` |
-| Blog Article Cover | `(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 400px` |
+1. **Single-Mount Guarantee:** Orchestrate `Mobile.tsx`, `Tablet.tsx`, and `Desktop.tsx` via `DynamicAdaptiveSwitch` + `next/dynamic` so strictly **one** live `<iframe>` loads.
+2. **State Persistence on Mobile Mode Switch:** Inside `Mobile.tsx`, when switching between `"Preview"` and `"Edit"` tabs, hide the preview wrapper with CSS (`hidden`) instead of unmounting it so the `<iframe>` preserves scroll position and cart state with zero reload.
+3. **Viewport-Clamped Sticky Preview:** Anchor desktop & tablet sticky preview columns at `sticky top-[var(--navbar-clearance)]` and clamp frame height to `h-[clamp(440px,calc(100dvh-var(--navbar-clearance)-7.5rem),620px)]` so the toolbar, bezel, and frame fit simultaneously on `1366×768`, `1440×900`, `2560×1080`, and `3840×2160`.
+4. **Graceful Connection Fallback:** Track `loading | connected | blocked` via `postMessage` handshake (do not blindly clear loading on `iframe.onLoad`) so blocked/offline embeds display a branded recovery UI rather than a browser error icon.

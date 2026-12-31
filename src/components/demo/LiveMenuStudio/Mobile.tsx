@@ -33,7 +33,7 @@ export default function LiveMenuStudioMobile({ isRtl }: { isRtl: boolean }) {
   return (
     <form onSubmit={studio.handleAdoptDesign} className="space-y-4">
       {/* Compact Horizontal Venue Ribbon */}
-      <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+      <div className="flex items-center gap-1.5 overflow-x-auto overscroll-contain no-scrollbar snap-x snap-mandatory pb-0.5">
         {VENUE_PRESETS.map((v) => {
           const selected = studio.venueType === v.id;
           return (
@@ -41,7 +41,7 @@ export default function LiveMenuStudioMobile({ isRtl }: { isRtl: boolean }) {
               key={v.id}
               type="button"
               onClick={() => studio.handleSelectVenue(v.id)}
-              className={`shrink-0 inline-flex items-center gap-1.5 min-h-[40px] px-3 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+              className={`snap-start shrink-0 inline-flex items-center gap-1.5 min-h-[44px] px-3.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
                 selected
                   ? "bg-[var(--brand-ocean)]/42 border border-[#38BDF8]/60 text-white"
                   : "bg-white/[0.04] border border-white/[0.10] text-[var(--text-secondary)]"
@@ -111,7 +111,7 @@ export default function LiveMenuStudioMobile({ isRtl }: { isRtl: boolean }) {
             </span>
           </div>
 
-          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          <div className="flex items-center gap-2 overflow-x-auto overscroll-contain no-scrollbar snap-x snap-mandatory pb-1">
             {ALL_TEMPLATES.map((tpl) => {
               const selected = studio.templateId === tpl.id;
               return (
@@ -120,7 +120,7 @@ export default function LiveMenuStudioMobile({ isRtl }: { isRtl: boolean }) {
                   type="button"
                   onClick={() => studio.setTemplateId(tpl.id)}
                   aria-pressed={selected}
-                  className={`shrink-0 min-h-[48px] px-3 py-2 rounded-xl border text-start transition-all cursor-pointer ${
+                  className={`snap-start shrink-0 min-h-[48px] px-3 py-2 rounded-xl border text-start transition-all cursor-pointer ${
                     selected
                       ? tpl.tier === "pro_brand"
                         ? "bg-[var(--founding-gold)]/16 border-[var(--founding-gold)]/65 text-white"
@@ -156,7 +156,7 @@ export default function LiveMenuStudioMobile({ isRtl }: { isRtl: boolean }) {
         <LivePhoneStage
           studio={studio}
           isRtl={isRtl}
-          frameHeightClass="h-[clamp(440px,62dvh,560px)]"
+          frameHeightClass="h-[clamp(410px,58dvh,540px)]"
           maxWidthClass="max-w-[24.25rem]"
           showPhase2Note
         />

@@ -421,7 +421,8 @@ export default function AboutPageClient() {
                       alt="Mot7km Logo"
                       width={64}
                       height={64}
-                      priority
+                      loading="eager"
+                      fetchPriority="high"
                       className="relative z-10 w-16 h-16 object-contain transition-transform duration-300 ease-out group-hover/lockup:rotate-12 group-hover/lockup:scale-105"
                     />
                   </div>

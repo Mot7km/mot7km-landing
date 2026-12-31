@@ -90,7 +90,7 @@ export default function ContactForm({ type = "contact", className = "" }: Contac
             value={formData.name}
             onChange={(e) => setFormData({ ...formData, name: e.target.value })}
             placeholder={isRtl ? "مثال: إبراهيم ناصر" : "e.g. John Doe"}
-            className="w-full px-4 py-3.5 rounded-xl bg-slate-100/90 dark:bg-white/[0.04] border border-slate-200/80 dark:border-white/10 text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-primary transition-all text-sm font-medium"
+            className="w-full px-4 py-3.5 rounded-xl bg-slate-100/90 dark:bg-white/[0.04] border border-slate-200/80 dark:border-white/10 text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-primary transition-all text-base sm:text-sm font-medium"
           />
         </div>
 
@@ -105,7 +105,7 @@ export default function ContactForm({ type = "contact", className = "" }: Contac
             value={formData.email}
             onChange={(e) => setFormData({ ...formData, email: e.target.value })}
             placeholder="name@company.com"
-            className="w-full px-4 py-3.5 rounded-xl bg-slate-100/90 dark:bg-white/[0.04] border border-slate-200/80 dark:border-white/10 text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-primary transition-all text-sm font-medium"
+            className="w-full px-4 py-3.5 rounded-xl bg-slate-100/90 dark:bg-white/[0.04] border border-slate-200/80 dark:border-white/10 text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-primary transition-all text-base sm:text-sm font-medium"
           />
         </div>
       </div>
@@ -122,7 +122,7 @@ export default function ContactForm({ type = "contact", className = "" }: Contac
             value={formData.phone}
             onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
             placeholder="+966 50 123 4567"
-            className="w-full px-4 py-3.5 rounded-xl bg-slate-100/90 dark:bg-white/[0.04] border border-slate-200/80 dark:border-white/10 text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-primary transition-all text-sm font-medium"
+            className="w-full px-4 py-3.5 rounded-xl bg-slate-100/90 dark:bg-white/[0.04] border border-slate-200/80 dark:border-white/10 text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-primary transition-all text-base sm:text-sm font-medium"
           />
         </div>
 
@@ -134,7 +134,7 @@ export default function ContactForm({ type = "contact", className = "" }: Contac
           <select
             value={formData.businessType}
             onChange={(e) => setFormData({ ...formData, businessType: e.target.value })}
-            className="w-full px-4 py-3.5 rounded-xl bg-slate-100/90 dark:bg-[#0f192e] border border-slate-200/80 dark:border-white/10 text-slate-900 dark:text-white focus:outline-none focus:border-primary transition-all text-sm font-medium"
+            className="w-full px-4 py-3.5 rounded-xl bg-slate-100/90 dark:bg-[#0f192e] border border-slate-200/80 dark:border-white/10 text-slate-900 dark:text-white focus:outline-none focus:border-primary transition-all text-base sm:text-sm font-medium"
           >
             <option value="cafe">{isRtl ? "كافيه / مقهى" : "Café / Coffee Shop"}</option>
             <option value="restaurant">{isRtl ? "مطعم" : "Restaurant"}</option>
@@ -153,7 +153,7 @@ export default function ContactForm({ type = "contact", className = "" }: Contac
           <select
             value={formData.branches}
             onChange={(e) => setFormData({ ...formData, branches: e.target.value })}
-            className="w-full px-4 py-3.5 rounded-xl bg-slate-100/90 dark:bg-[#0f192e] border border-slate-200/80 dark:border-white/10 text-slate-900 dark:text-white focus:outline-none focus:border-primary transition-all text-sm font-medium"
+            className="w-full px-4 py-3.5 rounded-xl bg-slate-100/90 dark:bg-[#0f192e] border border-slate-200/80 dark:border-white/10 text-slate-900 dark:text-white focus:outline-none focus:border-primary transition-all text-base sm:text-sm font-medium"
           >
             <option value="1">{isRtl ? "فرع واحد" : "1 Branch"}</option>
             <option value="2-5">{isRtl ? "من 2 إلى 5 فروع" : "2 - 5 Branches"}</option>
@@ -189,7 +189,7 @@ export default function ContactForm({ type = "contact", className = "" }: Contac
               ? "كيف يمكننا مساعدتك؟"
               : "How can we help you?"
           }
-          className="w-full px-4 py-3.5 rounded-xl bg-slate-100/90 dark:bg-white/[0.04] border border-slate-200/80 dark:border-white/10 text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-primary transition-all text-sm font-medium resize-none"
+          className="w-full px-4 py-3.5 rounded-xl bg-slate-100/90 dark:bg-white/[0.04] border border-slate-200/80 dark:border-white/10 text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-primary transition-all text-base sm:text-sm font-medium resize-none"
         />
       </div>
 

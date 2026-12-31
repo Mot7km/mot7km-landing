@@ -11,6 +11,7 @@ export interface ViewportSnapshot {
   pointer: PointerType;
   canHover: boolean;
   isTouch: boolean;
+  isShortViewport: boolean;
   orientation: Orientation;
   reducedMotion: boolean;
 }
@@ -87,6 +88,7 @@ export const SERVER_VIEWPORT_SNAPSHOT: ViewportSnapshot = {
   pointer: "fine",
   canHover: true,
   isTouch: false,
+  isShortViewport: false,
   orientation: "landscape",
   reducedMotion: false,
 };
@@ -107,6 +109,8 @@ export const BOUNDARY_MEDIA_QUERIES: readonly string[] = [
   "(min-width: 1440px)",
   "(min-width: 1920px)",
   "(min-width: 2560px)",
+  "(min-width: 3440px)",
+  "(max-height: 760px)",
   "(hover: hover) and (pointer: fine)",
   "(pointer: coarse)",
   "(orientation: portrait)",

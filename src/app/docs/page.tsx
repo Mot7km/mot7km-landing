@@ -100,7 +100,7 @@ export default function DocsPage() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder={isRtl ? "ابحث عن موضوع (مثلاً: ربط الطابعة، فتح الوردية، إضافة منتج)..." : "Search articles (e.g. Printer setup, shift close, QR menu)..."}
-              className="w-full bg-transparent border-none outline-none text-sm sm:text-base text-slate-900 dark:text-white px-3 py-3 placeholder:text-slate-400 font-medium"
+              className="w-full bg-transparent border-none outline-none text-base text-slate-900 dark:text-white px-3 py-3 placeholder:text-slate-400 font-medium"
             />
           </div>
         </div>

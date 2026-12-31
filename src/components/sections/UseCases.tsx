@@ -368,7 +368,8 @@ function UseCaseVisual({ useCase, ActiveIcon, t }: any) {
           fill
           sizes="(max-width: 768px) 100vw, 500px"
           className="object-cover object-top opacity-95 group-hover:scale-105 transition-transform duration-500"
-          priority
+          loading="eager"
+          fetchPriority="high"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-60 pointer-events-none" />
       </div>

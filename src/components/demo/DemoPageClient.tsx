@@ -162,7 +162,7 @@ export default function DemoPageClient() {
       {/* =========================================================
           CHAPTER 1: DEDICATED LIVE SANDBOX HERO
           ========================================================= */}
-      <section className="relative pt-14 sm:pt-20 pb-10 sm:pb-12 overflow-x-clip">
+      <section className="relative pt-10 sm:pt-16 pb-8 sm:pb-10 overflow-x-clip">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[92%] max-w-[1060px] h-[420px] -z-10"
@@ -179,7 +179,7 @@ export default function DemoPageClient() {
             transition={{ duration: 0.45, ease: EASE_OUT_EXPO }}
             className="text-center max-w-4xl mx-auto"
           >
-            <div className="inline-flex flex-wrap items-center justify-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.035] border border-white/[0.10] shadow-[inset_0_1px_0_rgba(255,255,255,0.10)] backdrop-blur-md mb-5">
+            <div className="inline-flex flex-wrap items-center justify-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.035] border border-white/[0.10] shadow-[inset_0_1px_0_rgba(255,255,255,0.10)] backdrop-blur-md mb-4 sm:mb-5">
               <QrCode
                 size={13}
                 className="text-[var(--mot7km-glow)] shrink-0"
@@ -196,7 +196,7 @@ export default function DemoPageClient() {
             </div>
 
             <h1
-              className={`font-display font-extrabold text-[clamp(1.85rem,3.6vw,3rem)] heading-metallic mb-4 ${
+              className={`font-display font-extrabold text-[clamp(1.65rem,3.4vw,2.9rem)] heading-metallic text-balance mb-3.5 ${
                 isRtl
                   ? "leading-[1.24] tracking-normal"
                   : "leading-[1.1] tracking-[-0.025em]"
@@ -217,7 +217,7 @@ export default function DemoPageClient() {
               )}
             </h1>
 
-            <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-[1.72] max-w-[58ch] mx-auto mb-7">
+            <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-[1.7] max-w-[56ch] mx-auto mb-6">
               {isRtl
                 ? "اكتب اسم مكانك، ارفع الشعار، اختر ألوانك وأصنافك، وبدّل فوراً بين كل قوالب متحكم الـ 10 بنفس شكل منيو العميل الفعلي 100%."
                 : "Type your venue name, upload your logo, edit dishes and colors, and switch across all 10 real Mot7km templates live."}
@@ -227,21 +227,21 @@ export default function DemoPageClient() {
             <div className="flex flex-wrap items-center justify-center gap-2">
               <a
                 href="#custom-preview"
-                className="inline-flex items-center gap-1.5 min-h-[40px] px-4 rounded-full bg-[var(--brand-ocean)]/28 hover:bg-[var(--brand-ocean)]/42 border border-[#38BDF8]/45 text-xs font-bold text-[#7DD3FC] hover:text-white transition-colors"
+                className="inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-full bg-[var(--brand-ocean)]/28 hover:bg-[var(--brand-ocean)]/42 border border-[#38BDF8]/45 text-xs font-bold text-[#7DD3FC] hover:text-white transition-colors"
               >
                 <Sparkles size={13} aria-hidden="true" />
-                <span>{isRtl ? "معاينة فورية باسم مطعمك (10 قوالب)" : "Live 10-Template Studio"}</span>
+                <span>{isRtl ? "استوديو الـ 10 قوالب لايف" : "Live 10-Template Studio"}</span>
               </a>
               <a
                 href="#sandbox-stage"
-                className="inline-flex items-center gap-1.5 min-h-[40px] px-4 rounded-full bg-white/[0.04] hover:bg-white/[0.09] border border-white/[0.10] text-xs font-semibold text-[var(--text-secondary)] hover:text-white transition-colors"
+                className="inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-full bg-white/[0.04] hover:bg-white/[0.09] border border-white/[0.10] text-xs font-semibold text-[var(--text-secondary)] hover:text-white transition-colors"
               >
                 <Smartphone size={13} className="text-[var(--mot7km-glow)]" aria-hidden="true" />
                 <span>{isRtl ? "منظور العميل والمالك" : "Guest & Owner View"}</span>
               </a>
               <a
                 href="#templates-gallery"
-                className="inline-flex items-center gap-1.5 min-h-[40px] px-4 rounded-full bg-white/[0.04] hover:bg-white/[0.09] border border-white/[0.10] text-xs font-semibold text-[var(--text-secondary)] hover:text-white transition-colors"
+                className="inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-full bg-white/[0.04] hover:bg-white/[0.09] border border-white/[0.10] text-xs font-semibold text-[var(--text-secondary)] hover:text-white transition-colors"
               >
                 <QrCode size={13} className="text-[var(--teal-soft)]" aria-hidden="true" />
                 <span>{isRtl ? "أكواد QR الجاهزة" : "Ready QR Samples"}</span>
@@ -256,11 +256,11 @@ export default function DemoPageClient() {
           ========================================================= */}
       <section
         id="custom-preview"
-        className="relative pb-20 sm:pb-24 overflow-x-clip scroll-mt-20"
+        className="relative pb-16 sm:pb-24 overflow-x-clip scroll-mt-24"
       >
         <ResponsiveContainer size="wide">
-          <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.035] border border-white/[0.10] mb-3.5">
+          <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-9">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.035] border border-white/[0.10] mb-3">
               <Store
                 size={13}
                 className="text-[var(--mot7km-glow)] shrink-0"
@@ -272,7 +272,7 @@ export default function DemoPageClient() {
             </div>
 
             <h2
-              className={`font-display font-extrabold text-[clamp(1.55rem,2.8vw,2.35rem)] heading-metallic mb-2.5 ${
+              className={`font-display font-extrabold text-[clamp(1.45rem,2.6vw,2.25rem)] heading-metallic text-balance mb-2 ${
                 isRtl
                   ? "leading-[1.26] tracking-normal"
                   : "leading-[1.14] tracking-[-0.025em]"
@@ -313,10 +313,10 @@ export default function DemoPageClient() {
         className="relative pb-20 sm:pb-24 overflow-x-clip scroll-mt-20"
       >
         <ResponsiveContainer size="wide">
-          {/* Perspective Switcher Pill */}
+          {/* Perspective Switcher Pill (Overflow-safe on 320px/375px) */}
           <div className="flex justify-center mb-6 sm:mb-8">
             <div
-              className="inline-block rounded-full p-[1px] shadow-[0_14px_38px_rgba(2,6,23,0.65)]"
+              className="w-full sm:w-auto rounded-2xl sm:rounded-full p-[1px] shadow-[0_14px_38px_rgba(2,6,23,0.65)]"
               style={{
                 background:
                   "linear-gradient(180deg, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0.04) 100%)",
@@ -325,7 +325,7 @@ export default function DemoPageClient() {
               <div
                 role="tablist"
                 aria-label={isRtl ? "منظور المعاينة" : "Preview perspective"}
-                className="inline-flex items-center gap-1 p-1.5 rounded-full backdrop-blur-2xl"
+                className="grid grid-cols-2 sm:inline-flex items-center gap-1 p-1.5 rounded-2xl sm:rounded-full backdrop-blur-2xl"
                 style={{
                   background:
                     "linear-gradient(180deg, rgba(14,22,42,0.88) 0%, rgba(6,11,24,0.94) 100%)",
@@ -336,12 +336,16 @@ export default function DemoPageClient() {
                     {
                       id: "guest" as const,
                       icon: Smartphone,
+                      shortAr: "منيو العميل (QR)",
+                      shortEn: "Guest Menu",
                       ar: "تجربة العميل (QR Menu)",
                       en: "Guest View (QR Menu)",
                     },
                     {
                       id: "owner" as const,
                       icon: LayoutDashboard,
+                      shortAr: "لوحة المالك",
+                      shortEn: "Owner Panel",
                       ar: "لوحة المالك وتطبيق الإدارة",
                       en: "Owner Dashboard & App",
                     },
@@ -356,7 +360,7 @@ export default function DemoPageClient() {
                       role="tab"
                       aria-selected={active}
                       onClick={() => setPerspective(tab.id)}
-                      className={`relative inline-flex items-center gap-2 min-h-[42px] px-4 sm:px-5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors cursor-pointer ${
+                      className={`relative inline-flex items-center justify-center gap-1.5 sm:gap-2 min-h-[44px] px-3 sm:px-5 rounded-xl sm:rounded-full text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
                         active
                           ? "text-white"
                           : "text-[var(--text-muted)] hover:text-white"
@@ -370,7 +374,7 @@ export default function DemoPageClient() {
                             stiffness: 420,
                             damping: 34,
                           }}
-                          className="absolute inset-0 rounded-full ring-1 ring-inset ring-[#38BDF8]/45 shadow-[inset_0_1px_0_rgba(255,255,255,0.22)]"
+                          className="absolute inset-0 rounded-xl sm:rounded-full ring-1 ring-inset ring-[#38BDF8]/45 shadow-[inset_0_1px_0_rgba(255,255,255,0.22)]"
                           style={{
                             background:
                               "linear-gradient(135deg, rgba(16,107,163,0.48) 0%, rgba(24,138,194,0.28) 100%)",
@@ -382,7 +386,10 @@ export default function DemoPageClient() {
                         className="relative z-10 shrink-0"
                         aria-hidden="true"
                       />
-                      <span className="relative z-10">
+                      <span className="relative z-10 sm:hidden truncate">
+                        {isRtl ? tab.shortAr : tab.shortEn}
+                      </span>
+                      <span className="relative z-10 hidden sm:inline whitespace-nowrap">
                         {isRtl ? tab.ar : tab.en}
                       </span>
                     </button>
@@ -506,24 +513,32 @@ export default function DemoPageClient() {
                               )}
                             </div>
 
-                            <div className="w-full max-w-lg rounded-2xl bg-[#040813]/78 backdrop-blur-md border border-white/[0.10] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] p-4 flex flex-col sm:flex-row items-center gap-5">
-                              <QrSvg
-                                url={activeTemplate.url}
-                                label={
-                                  isRtl
-                                    ? `كود QR لمعاينة منيو ${activeTemplate.sampleBrandAr}`
-                                    : `QR code for ${activeTemplate.sampleBrandEn} live menu`
-                                }
-                              />
+                            <div className="w-full max-w-lg rounded-2xl bg-[#040813]/78 backdrop-blur-md border border-white/[0.10] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] p-4 flex flex-col md:flex-row items-center gap-4 md:gap-5">
+                              {/* Adaptive: hide scan-on-same-screen QR on mobile; show on Tablet/Desktop */}
+                              <div className="hidden md:block shrink-0">
+                                <QrSvg
+                                  url={activeTemplate.url}
+                                  label={
+                                    isRtl
+                                      ? `كود QR لمعاينة منيو ${activeTemplate.sampleBrandAr}`
+                                      : `QR code for ${activeTemplate.sampleBrandEn} live menu`
+                                  }
+                                />
+                              </div>
 
-                              <div className="flex flex-col items-center sm:items-start gap-2 flex-1 min-w-0 text-center sm:text-start">
+                              <div className="flex flex-col items-center md:items-start gap-2 flex-1 min-w-0 w-full text-center md:text-start">
                                 <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--sky-soft)]">
                                   <Smartphone
                                     size={13.5}
                                     className="shrink-0"
                                     aria-hidden="true"
                                   />
-                                  <span>
+                                  <span className="md:hidden">
+                                    {isRtl
+                                      ? "جرّب المنيو الحيّ مباشرة على موبايلك"
+                                      : "Open the live menu directly on your phone"}
+                                  </span>
+                                  <span className="hidden md:inline">
                                     {isRtl
                                       ? "امسح الكود بكاميرا موبايلك"
                                       : "Scan with your phone camera"}
@@ -534,12 +549,12 @@ export default function DemoPageClient() {
                                   {activeTemplate.url.replace("https://", "")}
                                 </LtrNumber>
 
-                                <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 mt-1">
+                                <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center md:justify-start gap-2 mt-1 w-full md:w-auto">
                                   <a
                                     href={activeTemplate.url}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-2 min-h-[40px] px-4 rounded-xl btn-primary btn-shimmer font-display font-bold text-xs whitespace-nowrap"
+                                    className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-xl btn-primary btn-shimmer font-display font-bold text-xs whitespace-nowrap"
                                   >
                                     <span>
                                       {isRtl
@@ -556,7 +571,7 @@ export default function DemoPageClient() {
                                   <button
                                     type="button"
                                     onClick={handleCopyTemplateUrl}
-                                    className="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 rounded-xl bg-white/[0.045] hover:bg-white/[0.10] border border-white/[0.12] text-xs font-semibold text-[var(--text-secondary)] hover:text-white transition-colors cursor-pointer"
+                                    className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 rounded-xl bg-white/[0.045] hover:bg-white/[0.10] border border-white/[0.12] text-xs font-semibold text-[var(--text-secondary)] hover:text-white transition-colors cursor-pointer"
                                   >
                                     {copiedUrl ? (
                                       <>
@@ -605,12 +620,12 @@ export default function DemoPageClient() {
                             aria-label={
                               isRtl ? "القالب السابق" : "Previous template"
                             }
-                            className="w-8 h-8 rounded-full bg-white/[0.04] hover:bg-white/[0.11] border border-white/[0.10] flex items-center justify-center text-[var(--text-secondary)] hover:text-white transition-colors cursor-pointer"
+                            className="min-w-[44px] min-h-[44px] sm:min-w-[40px] sm:min-h-[40px] rounded-full bg-white/[0.04] hover:bg-white/[0.11] border border-white/[0.10] flex items-center justify-center text-[var(--text-secondary)] hover:text-white transition-colors cursor-pointer"
                           >
                             {isRtl ? (
-                              <ChevronRight size={14} />
+                              <ChevronRight size={15} />
                             ) : (
-                              <ChevronLeft size={14} />
+                              <ChevronLeft size={15} />
                             )}
                           </button>
                           <button
@@ -619,12 +634,12 @@ export default function DemoPageClient() {
                             aria-label={
                               isRtl ? "القالب التالي" : "Next template"
                             }
-                            className="w-8 h-8 rounded-full bg-white/[0.04] hover:bg-white/[0.11] border border-white/[0.10] flex items-center justify-center text-[var(--text-secondary)] hover:text-white transition-colors cursor-pointer"
+                            className="min-w-[44px] min-h-[44px] sm:min-w-[40px] sm:min-h-[40px] rounded-full bg-white/[0.04] hover:bg-white/[0.11] border border-white/[0.10] flex items-center justify-center text-[var(--text-secondary)] hover:text-white transition-colors cursor-pointer"
                           >
                             {isRtl ? (
-                              <ChevronLeft size={14} />
+                              <ChevronLeft size={15} />
                             ) : (
-                              <ChevronRight size={14} />
+                              <ChevronRight size={15} />
                             )}
                           </button>
                         </div>
@@ -799,12 +814,12 @@ export default function DemoPageClient() {
                           })}
                         </div>
 
-                        <div className="flex flex-wrap items-center gap-2.5 pt-2">
+                        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 pt-2">
                           <a
                             href={BRAND.adminDomain}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-2 min-h-[44px] px-5 rounded-xl btn-primary btn-shimmer font-display font-bold text-xs sm:text-sm whitespace-nowrap"
+                            className="inline-flex items-center justify-center gap-2 min-h-[46px] px-5 rounded-xl btn-primary btn-shimmer font-display font-bold text-xs sm:text-sm whitespace-nowrap"
                           >
                             <span>
                               {isRtl
@@ -819,7 +834,7 @@ export default function DemoPageClient() {
                             target="_blank"
                             rel="noopener noreferrer"
                             onClick={handleTrialClick}
-                            className="inline-flex items-center gap-2 min-h-[44px] px-5 rounded-xl btn-secondary font-display font-semibold text-xs sm:text-sm whitespace-nowrap"
+                            className="inline-flex items-center justify-center gap-2 min-h-[46px] px-5 rounded-xl btn-secondary font-display font-semibold text-xs sm:text-sm whitespace-nowrap"
                           >
                             <span>
                               {isRtl
@@ -832,7 +847,7 @@ export default function DemoPageClient() {
 
                       {/* Official web-assets Owner Dashboard + Mobile App Stage */}
                       <div className="lg:col-span-7 relative pb-8 sm:pb-10">
-                        <div className="relative z-10 w-[88%] sm:w-[86%] mx-auto">
+                        <div className="relative z-10 w-[92%] sm:w-[86%] mx-auto">
                           <Image
                             src="/hero-admin-dashboard.webp"
                             alt={
@@ -847,7 +862,7 @@ export default function DemoPageClient() {
                           />
                         </div>
 
-                        <div className="hidden sm:block absolute bottom-2 end-2 w-[26%] max-w-[165px] z-20">
+                        <div className="hidden sm:block absolute bottom-2 end-2 w-[26%] max-w-[10.5rem] z-20">
                           <Image
                             src="/templates/app-dashboard.webp"
                             alt={
@@ -888,7 +903,7 @@ export default function DemoPageClient() {
         <ResponsiveContainer size="wide">
           <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
             <h2
-              className={`font-display font-extrabold text-[clamp(1.65rem,3vw,2.5rem)] heading-metallic mb-3.5 ${
+              className={`font-display font-extrabold text-[clamp(1.55rem,3vw,2.5rem)] heading-metallic text-balance mb-3.5 ${
                 isRtl
                   ? "leading-[1.26] tracking-normal"
                   : "leading-[1.12] tracking-[-0.025em]"
@@ -959,7 +974,7 @@ export default function DemoPageClient() {
                         />
                         <span>{isRtl ? tpl.nameAr : tpl.nameEn}</span>
                       </span>
-                      <LtrNumber className="text-[var(--text-subtle)]">
+                      <LtrNumber className="text-[var(--text-muted)]">
                         {isRtl ? tpl.layoutAr : tpl.layoutEn}
                       </LtrNumber>
                     </div>
@@ -982,11 +997,11 @@ export default function DemoPageClient() {
                     </ul>
                   </div>
 
-                  <div className="relative z-10 pt-3 border-t border-white/[0.08] flex items-center justify-between gap-2">
+                  <div className="relative z-10 pt-2.5 border-t border-white/[0.08] flex items-center justify-between gap-2">
                     <button
                       type="button"
                       onClick={() => selectTemplateAndScroll(idx)}
-                      className="text-xs font-semibold text-[var(--sky-soft)] hover:text-white transition-colors cursor-pointer"
+                      className="min-h-[40px] inline-flex items-center text-xs font-semibold text-[var(--sky-soft)] hover:text-white transition-colors cursor-pointer"
                     >
                       {isRtl ? "معاينة فوق" : "Preview above"}
                     </button>
@@ -994,7 +1009,7 @@ export default function DemoPageClient() {
                       href={tpl.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-xs font-display font-bold text-white hover:text-[var(--sky-soft)] transition-colors"
+                      className="min-h-[40px] inline-flex items-center gap-1 text-xs font-display font-bold text-white hover:text-[var(--sky-soft)] transition-colors"
                     >
                       <span>{isRtl ? "افتح النموذج" : "Open Live"}</span>
                       <ExternalLink size={12} aria-hidden="true" />

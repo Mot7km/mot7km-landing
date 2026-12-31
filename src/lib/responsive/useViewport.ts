@@ -18,6 +18,7 @@ function computeSnapshot(): ViewportSnapshot {
   const { device, tier, key } = resolveDeviceAndTier(window.innerWidth);
   const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   const isTouch = window.matchMedia("(pointer: coarse)").matches;
+  const isShortViewport = window.matchMedia("(max-height: 760px)").matches;
   const orientation = window.matchMedia("(orientation: portrait)").matches
     ? "portrait"
     : "landscape";
@@ -31,6 +32,7 @@ function computeSnapshot(): ViewportSnapshot {
     cachedSnapshot.pointer === pointer &&
     cachedSnapshot.canHover === canHover &&
     cachedSnapshot.isTouch === isTouch &&
+    cachedSnapshot.isShortViewport === isShortViewport &&
     cachedSnapshot.orientation === orientation &&
     cachedSnapshot.reducedMotion === reducedMotion
   ) {
@@ -44,6 +46,7 @@ function computeSnapshot(): ViewportSnapshot {
     pointer,
     canHover,
     isTouch,
+    isShortViewport,
     orientation,
     reducedMotion,
   };

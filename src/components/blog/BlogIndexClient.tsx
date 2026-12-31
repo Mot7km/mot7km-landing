@@ -162,7 +162,8 @@ export default function BlogIndexClient() {
                           : featuredArticle.titleEn
                       }
                       fill
-                      priority
+                      loading="eager"
+                      fetchPriority="high"
                       sizes="(max-width: 1023px) 100vw, 58vw"
                       className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                     />

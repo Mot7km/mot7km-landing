@@ -209,7 +209,8 @@ export default function BlogArticleClient({
                   alt={isRtl ? article.titleAr : article.titleEn}
                   width={1200}
                   height={630}
-                  priority
+                  loading="eager"
+                  fetchPriority="high"
                   sizes="(max-width: 1024px) 100vw, 1120px"
                   className="w-full h-full object-cover"
                 />

@@ -679,10 +679,18 @@ html[lang="ar"] .eyebrow-latin {
    ========================================================= */
 :root {
   --container-max: 78rem; /* 1248px @ 16px (Laptop 1280px) */
+  --navbar-clearance: 6.5rem; /* Clears floating navbar on sticky panes */
 }
 
 html {
   font-size: 16px;
+  scrollbar-gutter: stable;
+}
+
+@media (max-height: 760px) and (min-width: 1024px) {
+  :root {
+    --navbar-clearance: 5.5rem;
+  }
 }
 
 @media (min-width: 1440px) {

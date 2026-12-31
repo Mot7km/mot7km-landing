@@ -156,7 +156,8 @@ export function BrandLockup({
           alt="Mot7km Logo"
           width={36}
           height={36}
-          priority
+          loading="eager"
+          fetchPriority="high"
           className={`${
             compact ? "h-7 w-7" : "h-8 lg:h-9 w-8 lg:w-9"
           } object-contain shrink-0 relative z-10 transition-transform duration-300 ease-out group-hover:rotate-12 group-hover:scale-105`}

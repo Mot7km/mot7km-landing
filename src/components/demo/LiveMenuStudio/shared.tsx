@@ -762,7 +762,7 @@ export function BrandEditorFields({
             placeholder={
               isRtl ? studio.activeVenue.sampleAr : studio.activeVenue.sampleEn
             }
-            className="w-full min-h-[44px] px-3.5 rounded-xl bg-[#040813]/85 border border-white/[0.14] text-sm text-white placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--mot7km-glow)] focus:border-transparent"
+            className="w-full min-h-[44px] px-3.5 rounded-xl bg-[#040813]/85 border border-white/[0.14] text-base sm:text-sm text-white placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--mot7km-glow)] focus:border-transparent"
           />
         </div>
 
@@ -782,7 +782,7 @@ export function BrandEditorFields({
             placeholder={
               isRtl ? studio.activeVenue.sloganAr : studio.activeVenue.sloganEn
             }
-            className="w-full min-h-[44px] px-3.5 rounded-xl bg-[#040813]/85 border border-white/[0.14] text-sm text-white placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--mot7km-glow)] focus:border-transparent"
+            className="w-full min-h-[44px] px-3.5 rounded-xl bg-[#040813]/85 border border-white/[0.14] text-base sm:text-sm text-white placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--mot7km-glow)] focus:border-transparent"
           />
         </div>
       </div>
@@ -972,7 +972,7 @@ export function ItemsEditorFields({
         )}
       </div>
 
-      <div className="space-y-2 max-h-[320px] overflow-y-auto pe-1">
+      <div className="space-y-2 max-h-[320px] overflow-y-auto overscroll-contain pe-1">
         {studio.items.map((item, idx) => (
           <div
             key={item.id}
@@ -989,10 +989,10 @@ export function ItemsEditorFields({
                 studio.handleItemChange(item.id, "name", e.target.value)
               }
               aria-label={isRtl ? "اسم الصنف" : "Dish name"}
-              className="flex-1 min-w-0 min-h-[42px] px-2.5 rounded-lg bg-white/[0.04] border border-white/[0.10] text-xs sm:text-sm text-white focus:outline-none focus:ring-2 focus:ring-[var(--mot7km-glow)]"
+              className="flex-1 min-w-0 min-h-[44px] px-2.5 rounded-lg bg-white/[0.04] border border-white/[0.10] text-base sm:text-sm text-white focus:outline-none focus:ring-2 focus:ring-[var(--mot7km-glow)]"
             />
 
-            <div className="relative w-22 sm:w-24 shrink-0">
+            <div className="relative w-24 shrink-0">
               <input
                 type="number"
                 min={0}
@@ -1003,7 +1003,7 @@ export function ItemsEditorFields({
                 }
                 aria-label={isRtl ? "السعر" : "Price"}
                 dir="ltr"
-                className="w-full min-h-[42px] ps-2 pe-7 rounded-lg bg-white/[0.04] border border-white/[0.10] text-xs sm:text-sm font-mono text-white focus:outline-none focus:ring-2 focus:ring-[var(--mot7km-glow)]"
+                className="w-full min-h-[44px] ps-2 pe-7 rounded-lg bg-white/[0.04] border border-white/[0.10] text-base sm:text-sm font-mono text-white focus:outline-none focus:ring-2 focus:ring-[var(--mot7km-glow)]"
               />
               <span className="pointer-events-none absolute inset-y-0 end-2 flex items-center text-[10px] text-[var(--text-muted)]">
                 {studio.previewLocale === "ar" ? "ج.م" : "EGP"}
@@ -1137,7 +1137,7 @@ export function LivePhoneStage({
               onClick={() => studio.setColorMode("light")}
               aria-label={isRtl ? "وضع نهاري للمنيو" : "Light menu preview"}
               aria-pressed={studio.colorMode === "light"}
-              className={`min-w-[34px] min-h-[34px] rounded-md inline-flex items-center justify-center transition-colors cursor-pointer ${
+              className={`min-w-[38px] min-h-[38px] rounded-md inline-flex items-center justify-center transition-colors cursor-pointer ${
                 studio.colorMode === "light"
                   ? "bg-white text-[#050914]"
                   : "text-[var(--text-muted)] hover:text-white"
@@ -1150,7 +1150,7 @@ export function LivePhoneStage({
               onClick={() => studio.setColorMode("dark")}
               aria-label={isRtl ? "وضع ليلي للمنيو" : "Dark menu preview"}
               aria-pressed={studio.colorMode === "dark"}
-              className={`min-w-[34px] min-h-[34px] rounded-md inline-flex items-center justify-center transition-colors cursor-pointer ${
+              className={`min-w-[38px] min-h-[38px] rounded-md inline-flex items-center justify-center transition-colors cursor-pointer ${
                 studio.colorMode === "dark"
                   ? "bg-[var(--brand-ocean)] text-white"
                   : "text-[var(--text-muted)] hover:text-white"
@@ -1171,7 +1171,7 @@ export function LivePhoneStage({
             aria-label={
               isRtl ? "تبديل لغة المنيو المعروض" : "Toggle preview menu language"
             }
-            className="min-h-[38px] px-2.5 rounded-lg bg-white/[0.05] hover:bg-white/[0.10] border border-white/[0.10] text-[11px] font-bold text-white inline-flex items-center gap-1 cursor-pointer"
+            className="min-h-[40px] px-2.5 rounded-lg bg-white/[0.05] hover:bg-white/[0.10] border border-white/[0.10] text-[11px] font-bold text-white inline-flex items-center gap-1 cursor-pointer"
           >
             <Languages
               size={13}

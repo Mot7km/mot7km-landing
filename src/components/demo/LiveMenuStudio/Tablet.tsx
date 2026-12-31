@@ -136,7 +136,7 @@ export default function LiveMenuStudioTablet({ isRtl }: { isRtl: boolean }) {
                     })}
                   </div>
 
-                  <div className="grid grid-cols-2 gap-2 max-h-[430px] overflow-y-auto pe-1">
+                  <div className="grid grid-cols-2 gap-2 max-h-[430px] overflow-y-auto overscroll-contain pe-1">
                     {visibleTemplates.map((tpl) => {
                       const selected = studio.templateId === tpl.id;
                       return (
@@ -209,11 +209,11 @@ export default function LiveMenuStudioTablet({ isRtl }: { isRtl: boolean }) {
           </SpotlightCard>
         </div>
 
-        <div className="col-span-6 sticky top-28 flex justify-center">
+        <div className="col-span-6 sticky top-[var(--navbar-clearance)] flex justify-center">
           <LivePhoneStage
             studio={studio}
             isRtl={isRtl}
-            frameHeightClass="h-[clamp(500px,64dvh,600px)]"
+            frameHeightClass="h-[clamp(440px,calc(100dvh-var(--navbar-clearance)-8.5rem),590px)]"
             maxWidthClass="max-w-[22rem]"
             showPhase2Note={false}
           />
