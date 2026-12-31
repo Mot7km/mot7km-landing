@@ -8,9 +8,9 @@ import {
 import DemoPageClient from "@/components/demo/DemoPageClient";
 
 export const metadata: Metadata = {
-  title: "نماذج حيّة ومعاينة منيو QR تفاعلية",
+  title: "استوديو معاينة منيو QR تفاعلي — جرّب الـ 10 قوالب لايف",
   description:
-    "جرّب 4 نماذج منيو QR حيّة للكافيهات والمخابز والبرجر والمطاعم الفاخرة من متحكم (Mot7km)، واستعرض لوحة تحكم المالك، أو صمّم معاينة فورية باسم مطعمك وألوانه قبل الاشتراك.",
+    "صمّم معاينة حقيقية 100% لمنيو مطعمك أو كافيهك باسم مكانك وشعارك وألوانك، وبدّل فوراً بين كل قوالب متحكم الـ 10 (Free وStarter وPro Brand) مع تجربة السلة ولوحة المالك.",
   keywords: [
     ...BRAND_KEYWORDS,
     "نماذج منيو QR",
@@ -26,9 +26,9 @@ export const metadata: Metadata = {
     canonical: `${BRAND.domain}/demo`,
   },
   openGraph: {
-    title: "نماذج حيّة ومعاينة تفاعلية | متحكم Mot7km",
+    title: "استوديو معاينة منيو QR الحيّ (10 قوالب) | متحكم Mot7km",
     description:
-      "امسح كود QR لأي قالب وجرّب المنيو الحيّ بدون تطبيق، أو اكتب اسم مطعمك وشاهد معاينة فورية بألوان براندك.",
+      "اكتب اسم مطعمك وارفع الشعار وبدّل بين كل الـ 10 قوالب الحقيقية مباشرة على الموبايل وجرّب لوحة المالك قبل الاشتراك.",
     url: `${BRAND.domain}/demo`,
     locale: "ar_EG",
     alternateLocale: ["en_US"],

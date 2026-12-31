@@ -10,6 +10,7 @@ import {
   UtensilsCrossed,
 } from "lucide-react";
 import SpotlightCard from "@/components/ui/SpotlightCard";
+import { TemplateWireframeThumb } from "./TemplateThumbnails";
 import {
   ALL_TEMPLATES,
   BrandEditorFields,
@@ -20,13 +21,20 @@ import {
   tierBadgeStyle,
   tierLabel,
   useLiveMenuStudioState,
+  type ExternalStudioPreset,
 } from "./shared";
 
 type MobileView = "preview" | "customize";
 type CustomizeSubTab = "brand" | "items";
 
-export default function LiveMenuStudioMobile({ isRtl }: { isRtl: boolean }) {
-  const studio = useLiveMenuStudioState(isRtl);
+export default function LiveMenuStudioMobile({
+  isRtl,
+  externalPreset,
+}: {
+  isRtl: boolean;
+  externalPreset?: ExternalStudioPreset | null;
+}) {
+  const studio = useLiveMenuStudioState(isRtl, externalPreset);
   const [mobileView, setMobileView] = useState<MobileView>("preview");
   const [subTab, setSubTab] = useState<CustomizeSubTab>("brand");
 
@@ -60,7 +68,7 @@ export default function LiveMenuStudioMobile({ isRtl }: { isRtl: boolean }) {
         })}
       </div>
 
-      {/* App-Like 2-Mode Switcher (Preview + 10 Templates vs Customize Data) */}
+      {/* App-Like 2-Mode Switcher */}
       <div
         role="tablist"
         aria-label={isRtl ? "وضع المعاينة على الموبايل" : "Mobile studio mode"}
@@ -97,14 +105,22 @@ export default function LiveMenuStudioMobile({ isRtl }: { isRtl: boolean }) {
         </button>
       </div>
 
-      {/* Always keep Phone mounted via CSS hide when customizing so iframe NEVER reloads */}
+      {/* Keep Phone mounted via CSS hide when customizing so iframe NEVER reloads */}
       <div className={mobileView === "preview" ? "space-y-3" : "hidden"}>
-        {/* Thumb-Zone 10-Template Horizontal Swatch Ribbon RIGHT Above the Phone */}
+        {/* Thumb-Zone 10-Template Visual Wireframe Ribbon RIGHT Above the Phone */}
         <div className="space-y-1.5">
           <div className="flex items-center justify-between text-[11px] px-0.5">
             <span className="inline-flex items-center gap-1 font-bold text-[var(--text-secondary)]">
-              <Layers size={12} className="text-[var(--sky-soft)]" aria-hidden="true" />
-              <span>{isRtl ? "بدّل بين القوالب الـ 10 فوراً:" : "Tap any of the 10 templates:"}</span>
+              <Layers
+                size={12}
+                className="text-[var(--sky-soft)]"
+                aria-hidden="true"
+              />
+              <span>
+                {isRtl
+                  ? "بدّل بين القوالب الـ 10 فوراً:"
+                  : "Tap any of the 10 templates:"}
+              </span>
             </span>
             <span className="text-[var(--text-muted)]">
               {isRtl ? "اسحب ←" : "Swipe →"}
@@ -114,13 +130,19 @@ export default function LiveMenuStudioMobile({ isRtl }: { isRtl: boolean }) {
           <div className="flex items-center gap-2 overflow-x-auto overscroll-contain no-scrollbar snap-x snap-mandatory pb-1">
             {ALL_TEMPLATES.map((tpl) => {
               const selected = studio.templateId === tpl.id;
+              const accent =
+                tpl.tier === "pro_brand"
+                  ? "#F3D98B"
+                  : tpl.tier === "starter"
+                    ? "#38BDF8"
+                    : "#94A3B8";
               return (
                 <button
                   key={tpl.id}
                   type="button"
                   onClick={() => studio.setTemplateId(tpl.id)}
                   aria-pressed={selected}
-                  className={`snap-start shrink-0 min-h-[48px] px-3 py-2 rounded-xl border text-start transition-all cursor-pointer ${
+                  className={`snap-start shrink-0 min-h-[54px] px-2.5 py-2 rounded-xl border text-start transition-all cursor-pointer flex items-center gap-2.5 ${
                     selected
                       ? tpl.tier === "pro_brand"
                         ? "bg-[var(--founding-gold)]/16 border-[var(--founding-gold)]/65 text-white"
@@ -128,25 +150,32 @@ export default function LiveMenuStudioMobile({ isRtl }: { isRtl: boolean }) {
                       : "bg-[#070D1D]/90 border-white/[0.10] text-[var(--text-secondary)]"
                   }`}
                 >
-                  <div className="flex items-center gap-1.5">
-                    {tpl.tier === "pro_brand" && (
-                      <Crown
-                        size={11}
-                        className="text-[var(--founding-gold)] shrink-0"
-                        aria-hidden="true"
-                      />
-                    )}
-                    <span className="font-display font-bold text-xs whitespace-nowrap">
-                      {isRtl ? tpl.nameAr : tpl.nameEn}
+                  <TemplateWireframeThumb
+                    templateId={tpl.id}
+                    accentColor={accent}
+                    active={selected}
+                  />
+                  <div>
+                    <div className="flex items-center gap-1">
+                      {tpl.tier === "pro_brand" && (
+                        <Crown
+                          size={10.5}
+                          className="text-[var(--founding-gold)] shrink-0"
+                          aria-hidden="true"
+                        />
+                      )}
+                      <span className="font-display font-bold text-xs whitespace-nowrap text-white">
+                        {isRtl ? tpl.nameAr : tpl.nameEn}
+                      </span>
+                    </div>
+                    <span
+                      className={`mt-1 inline-block px-1.5 py-0.5 rounded border text-[9.5px] font-bold ${tierBadgeStyle(
+                        tpl.tier
+                      )}`}
+                    >
+                      {tierLabel(tpl.tier, isRtl)}
                     </span>
                   </div>
-                  <span
-                    className={`mt-1 inline-block px-1.5 py-0.5 rounded border text-[9.5px] font-bold ${tierBadgeStyle(
-                      tpl.tier
-                    )}`}
-                  >
-                    {tierLabel(tpl.tier, isRtl)}
-                  </span>
                 </button>
               );
             })}
@@ -156,68 +185,70 @@ export default function LiveMenuStudioMobile({ isRtl }: { isRtl: boolean }) {
         <LivePhoneStage
           studio={studio}
           isRtl={isRtl}
-          frameHeightClass="h-[clamp(410px,58dvh,540px)]"
-          maxWidthClass="max-w-[24.25rem]"
-          showPhase2Note
+          frameless
+          enableTouchScrollGuard
+          showTryHints
         />
       </div>
 
-      {/* Customize Drawer-Style Card */}
+      {/* Customize Card */}
       {mobileView === "customize" && (
-        <SpotlightCard
-          variant="sky"
-          radiusClass="rounded-[22px]"
-          innerRadiusClass="rounded-[20.5px]"
-          innerClassName="p-4 space-y-4"
-        >
-          <div className="relative z-10 space-y-4">
-            <div className="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-[#040813]/85 border border-white/[0.09]">
+        <div className="@container">
+          <SpotlightCard
+            variant="sky"
+            radiusClass="rounded-[22px]"
+            innerRadiusClass="rounded-[20.5px]"
+            innerClassName="p-4 space-y-4"
+          >
+            <div className="relative z-10 space-y-4">
+              <div className="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-[#040813]/85 border border-white/[0.09]">
+                <button
+                  type="button"
+                  onClick={() => setSubTab("brand")}
+                  className={`min-h-[44px] rounded-lg inline-flex items-center justify-center gap-1.5 text-xs font-bold cursor-pointer ${
+                    subTab === "brand"
+                      ? "bg-white/[0.10] text-white"
+                      : "text-[var(--text-secondary)]"
+                  }`}
+                >
+                  <Palette size={13.5} aria-hidden="true" />
+                  <span>{isRtl ? "الهوية والألوان" : "Brand & Colors"}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setSubTab("items")}
+                  className={`min-h-[44px] rounded-lg inline-flex items-center justify-center gap-1.5 text-xs font-bold cursor-pointer ${
+                    subTab === "items"
+                      ? "bg-white/[0.10] text-white"
+                      : "text-[var(--text-secondary)]"
+                  }`}
+                >
+                  <UtensilsCrossed size={13.5} aria-hidden="true" />
+                  <span>{isRtl ? "أصنافك وأسعارك" : "Your Dishes"}</span>
+                </button>
+              </div>
+
+              {subTab === "brand" ? (
+                <BrandEditorFields studio={studio} isRtl={isRtl} />
+              ) : (
+                <ItemsEditorFields studio={studio} isRtl={isRtl} />
+              )}
+
               <button
                 type="button"
-                onClick={() => setSubTab("brand")}
-                className={`min-h-[42px] rounded-lg inline-flex items-center justify-center gap-1.5 text-xs font-bold cursor-pointer ${
-                  subTab === "brand"
-                    ? "bg-white/[0.10] text-white"
-                    : "text-[var(--text-secondary)]"
-                }`}
+                onClick={() => setMobileView("preview")}
+                className="w-full min-h-[48px] rounded-xl btn-primary font-display font-bold text-xs inline-flex items-center justify-center gap-2 cursor-pointer"
               >
-                <Palette size={13.5} aria-hidden="true" />
-                <span>{isRtl ? "الهوية والألوان" : "Brand & Colors"}</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setSubTab("items")}
-                className={`min-h-[42px] rounded-lg inline-flex items-center justify-center gap-1.5 text-xs font-bold cursor-pointer ${
-                  subTab === "items"
-                    ? "bg-white/[0.10] text-white"
-                    : "text-[var(--text-secondary)]"
-                }`}
-              >
-                <UtensilsCrossed size={13.5} aria-hidden="true" />
-                <span>{isRtl ? "أصنافك وأسعارك" : "Your Dishes"}</span>
+                <Smartphone size={15} aria-hidden="true" />
+                <span>
+                  {isRtl
+                    ? "شاهد تعديلاتك في المعاينة الحية"
+                    : "See Live Changes Now"}
+                </span>
               </button>
             </div>
-
-            {subTab === "brand" ? (
-              <BrandEditorFields studio={studio} isRtl={isRtl} />
-            ) : (
-              <ItemsEditorFields studio={studio} isRtl={isRtl} />
-            )}
-
-            <button
-              type="button"
-              onClick={() => setMobileView("preview")}
-              className="w-full min-h-[46px] rounded-xl btn-primary font-display font-bold text-xs inline-flex items-center justify-center gap-2 cursor-pointer"
-            >
-              <Smartphone size={15} aria-hidden="true" />
-              <span>
-                {isRtl
-                  ? "شاهد تعديلاتك على الموبايل الآن"
-                  : "See Live Changes on Phone"}
-              </span>
-            </button>
-          </div>
-        </SpotlightCard>
+          </SpotlightCard>
+        </div>
       )}
 
       <ConversionActions studio={studio} isRtl={isRtl} stacked />

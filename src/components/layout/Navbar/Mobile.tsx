@@ -138,7 +138,7 @@ export default function NavbarMobile() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -8, scale: 0.98 }}
               transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-              className="pointer-events-auto absolute top-[68px] inset-x-3 mob-lg:inset-x-4 bg-[#0A1124]/96 backdrop-blur-xl border border-white/[0.12] shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_24px_60px_rgba(2,6,23,0.85)] rounded-[22px] p-4 pb-safe flex flex-col gap-3 z-50 overflow-y-auto max-h-[calc(100dvh-84px)]"
+              className="pointer-events-auto absolute top-[68px] inset-x-3 mob-lg:inset-x-4 bg-[#0A1124]/96 backdrop-blur-xl border border-white/[0.12] shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_24px_60px_rgba(2,6,23,0.85)] rounded-[22px] p-4 pb-safe flex flex-col gap-3 z-50 overflow-y-auto overscroll-contain max-h-[calc(100dvh_-_84px)]"
             >
               <div className="flex flex-col gap-1">
                 {NAV_LINKS.map((item, idx) => {

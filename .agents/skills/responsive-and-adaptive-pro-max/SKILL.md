@@ -1,10 +1,10 @@
 ---
 name: responsive-and-adaptive-pro-max
-description: "Production-grade Responsive and Adaptive UI architecture (v2.0) for React, Next.js App Router, and Tailwind CSS v4 covering 320px/375px (iPhone 7) through 3840px (4K UHD) across BOTH width and viewport height. Defines a 3-class × 5-sub-tier viewport layer, short-height discipline (1366×768 & 2560×1080), CSS Container Queries (@container), orphan-free grid symmetry, interactive dual-pane workbench adaptive patterns, folder-per-adaptive-component conventions, SSR-safe hydration, Core Web Vitals coupling, RTL/LTR logical styling, and a 12-rule static auditor."
+description: "Production-grade Responsive and Adaptive UI architecture (v2.1) for React, Next.js App Router, and Tailwind CSS v4 covering 320px/375px (iPhone 7) through 3840px (4K UHD) across BOTH width and viewport height. Defines a 3-class × 5-sub-tier viewport layer, short-height discipline (1366×768 & 2560×1080), CSS Container Queries (@container), orphan-free grid symmetry, interactive dual-pane workbench adaptive patterns, folder-per-adaptive-component conventions, SSR-safe hydration, Core Web Vitals coupling, RTL/LTR logical styling, and a 13-rule static auditor."
 license: MIT
 metadata:
   author: mot7km-team
-  version: "2.0.0"
+  version: "2.1.0"
   integrates: "frontend-design, nextjs-best-practices, tailwind-design-system, web-design-guidelines"
 ---
 
@@ -82,7 +82,7 @@ Copy-ready TypeScript implementations for `breakpoints.ts`, `useViewport.ts`, `A
 
 ## v2.0 Production Layout Rules (Battle-Tested)
 
-1. **Height-Safe Sticky & Navbar Clearance:** Never hardcode `h-[680px]` or `top-20` on sticky sidebars/previews. Always anchor sticky panes at `top-[var(--navbar-clearance)]` (`>= navbarHeight + 1.5rem`) and clamp height to `h-[clamp(minPx, calc(100dvh - var(--navbar-clearance) - 6.5rem), maxPx)]` so the entire sticky block + toolbar stays visible on `1366×768`, `1440×900`, `2560×1080`, and `4K`.
+1. **Height-Safe Sticky & Navbar Clearance:** Never hardcode `h-[680px]` or `top-20` on sticky sidebars/previews, and never write unspaced `calc(100dvh-8rem)` inside Tailwind arbitrary brackets (browsers discard `calc()` without spaces around `+`/`-`). Always anchor sticky panes at `top-[var(--navbar-clearance)]` (`>= navbarHeight + 1.5rem`) and prefer semantic CSS custom properties in `globals.css` (e.g. `--phone-w` / `--phone-h` media-query matrix) or properly spaced `calc(100dvh_-_var(--navbar-clearance)_-_6.5rem)` so the entire sticky block + dock stays visible on `1280×720`, `1366×768`, `1440×900`, `2560×1080`, and `4K`.
 2. **Orphan-Free Grid Symmetry:** Match desktop/tablet grid column counts to card cardinality (`3 items → grid-cols-3`, `4 items → grid-cols-2` or `grid-cols-4`, `6 items → grid-cols-2 lg:grid-cols-3`), or wrap the card container with `@container` (`@[34rem]:grid-cols-3`) so cards never dangle alone on an orphan row.
 3. **Interactive Dual-Pane Workbench (Controls + Live Preview):**
    - Always mount via **Tier 3 (`DynamicAdaptiveSwitch`)** so strictly ONE `<iframe>`/`<canvas>` exists in the DOM.
@@ -103,7 +103,7 @@ Copy-ready TypeScript implementations for `breakpoints.ts`, `useViewport.ts`, `A
 2. **Install Foundation Layer:** Configure `@source "../";`, `@theme` breakpoints, `--container-max`, `--navbar-clearance`, `scrollbar-gutter: stable`, and 2K/4K optical root scaling (`16px → 17px → 19px → 21px`) in `globals.css`, plus `src/lib/responsive/{breakpoints,useViewport}.ts` and `src/components/responsive/{AdaptiveSwitch,ResponsiveContainer}.tsx`.
 3. **Upgrade Responsive Primitives:** Replace ad-hoc `max-w-*`, `h-screen`, `overflow-x-hidden` on sticky parents, tiny tap targets, and `text-sm` mobile inputs with compliant v2.0 primitives.
 4. **Build Adaptive Folders:** Refactor Tier 2 & Tier 3 sections into `<ComponentName>/{index,shared,Mobile,Tablet,Desktop}.tsx`, giving each device genuinely better UX (direct tap links on mobile instead of dead scan-QR boxes; thumb-zone ribbons above live previews).
-5. **Verify Across All Viewports:** Run the 12-rule static auditor, `tsc --noEmit`, production build, and verify the 12-viewport matrix in [references/qa-verification-matrix.md](./references/qa-verification-matrix.md) (`320px` through `3840×2160` 4K, including `1366×768` and `2560×1080`, in both AR RTL and EN LTR).
+5. **Verify Across All Viewports:** Run the 13-rule static auditor, `tsc --noEmit`, production build, and verify the 12-viewport matrix in [references/qa-verification-matrix.md](./references/qa-verification-matrix.md) (`320px` through `3840×2160` 4K, including `1366×768` and `2560×1080`, in both AR RTL and EN LTR).
 
 ## Strict Anti-Patterns
 
@@ -121,7 +121,7 @@ Copy-ready TypeScript implementations for `breakpoints.ts`, `useViewport.ts`, `A
 
 ## Validation & Tooling
 
-- **Deterministic 12-rule static audit:** Run [scripts/audit_responsive.py](./scripts/audit_responsive.py):
+- **Deterministic 13-rule static audit:** Run [scripts/audit_responsive.py](./scripts/audit_responsive.py):
   ```bash
   python <skill-dir>/scripts/audit_responsive.py src
   python <skill-dir>/scripts/audit_responsive.py src --strict

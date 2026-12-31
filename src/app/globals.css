@@ -679,7 +679,7 @@ html[lang="ar"] .eyebrow-latin {
    ========================================================= */
 :root {
   --container-max: 78rem; /* 1248px @ 16px (Laptop 1280px) */
-  --navbar-clearance: 6.5rem; /* Clears floating navbar on sticky panes */
+  --navbar-clearance: 6.25rem; /* 100px @ 16px — cleanly clears fixed floating navbar */
 }
 
 html {
@@ -687,9 +687,103 @@ html {
   scrollbar-gutter: stable;
 }
 
-@media (max-height: 760px) and (min-width: 1024px) {
+@media (max-height: 810px) and (min-width: 1024px) {
   :root {
-    --navbar-clearance: 5.5rem;
+    --navbar-clearance: 5.75rem;
+  }
+}
+
+/* =========================================================
+   Live Menu Studio — Native Multi-Viewport Phone Sizing Matrix
+   Unscaled 1:1 native viewport dimensions (zero transform blur)
+   ========================================================= */
+.studio-phone-stage {
+  --phone-w: 375px;
+  --phone-h: clamp(520px, 64dvh, 640px);
+}
+
+.studio-phone-frame {
+  width: min(100%, calc(var(--phone-w) + 20px));
+}
+
+.studio-phone-screen {
+  width: 100%;
+  height: var(--phone-h);
+}
+
+.studio-mobile-live-screen {
+  width: 100%;
+  height: clamp(440px, 65dvh, 560px);
+}
+
+/* Tablet Wide (900px – 1023px) */
+@media (min-width: 900px) and (max-width: 1023.98px) {
+  .studio-phone-stage {
+    --phone-w: 348px;
+    --phone-h: clamp(460px, calc(100dvh - var(--navbar-clearance) - 130px), 600px);
+  }
+}
+
+/* Compact Desktop (1024px – 1279px) */
+@media (min-width: 1024px) {
+  .studio-phone-stage {
+    --phone-w: 356px;
+    --phone-h: clamp(450px, calc(100dvh - var(--navbar-clearance) - 130px), 610px);
+  }
+}
+
+/* Design Anchor Desktop (1280px – 1919px, e.g. 1440×900) */
+@media (min-width: 1280px) {
+  .studio-phone-stage {
+    --phone-w: 375px;
+    --phone-h: clamp(520px, calc(100dvh - var(--navbar-clearance) - 132px), 655px);
+  }
+}
+
+/* Full HD Desktop (1920px – 2559px, e.g. 1920×1080) */
+@media (min-width: 1920px) and (min-height: 920px) {
+  .studio-phone-stage {
+    --phone-w: 390px;
+    --phone-h: clamp(610px, calc(100dvh - var(--navbar-clearance) - 140px), 730px);
+  }
+}
+
+/* 2K Ultrawide Short+Wide (2560×1080) */
+@media (min-width: 2560px) and (min-height: 920px) and (max-height: 1150px) {
+  .studio-phone-stage {
+    --phone-w: 394px;
+    --phone-h: clamp(610px, calc(100dvh - var(--navbar-clearance) - 148px), 735px);
+  }
+}
+
+/* QHD / 2K Tall (2560×1440) */
+@media (min-width: 2560px) and (min-height: 1151px) {
+  .studio-phone-stage {
+    --phone-w: 406px;
+    --phone-h: clamp(680px, calc(100dvh - var(--navbar-clearance) - 156px), 785px);
+  }
+}
+
+/* 4K UHD & 3440×1440+ */
+@media (min-width: 3440px) and (min-height: 1350px) {
+  .studio-phone-stage {
+    --phone-w: 414px;
+    --phone-h: clamp(720px, calc(100dvh - var(--navbar-clearance) - 165px), 820px);
+  }
+}
+
+/* Short-Viewport Height Protection Caps (768p & 720p laptops, regardless of width) */
+@media (min-width: 1024px) and (max-height: 810px) {
+  .studio-phone-stage {
+    --phone-w: 356px;
+    --phone-h: clamp(440px, calc(100dvh - var(--navbar-clearance) - 126px), 555px);
+  }
+}
+
+@media (min-width: 1024px) and (max-height: 740px) {
+  .studio-phone-stage {
+    --phone-w: 344px;
+    --phone-h: clamp(420px, calc(100dvh - var(--navbar-clearance) - 126px), 510px);
   }
 }
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Read-only static auditor (v2.0 — 12 rules) for Responsive & Adaptive UI anti-patterns.
+Read-only static auditor (v2.1 — 13 rules) for Responsive & Adaptive UI anti-patterns.
 Part of the responsive-and-adaptive-pro-max skill.
 
 Usage:
@@ -20,6 +20,7 @@ Checks (.ts, .tsx, .css):
     - MOBILE_INPUT_ZOOM:       text input/select/textarea using text-xs/text-sm without text-base on mobile
     - UNCLAMPED_STICKY_HEIGHT: hardcoded tall height h-[650px..999px] inside a file with sticky positioning
     - RAW_WINDOW_WIDTH:        inline `typeof window !== ... window.innerWidth` ternary in JSX render
+    - CALC_MISSING_SPACES:     calc(...) binary `+`/`-` missing spaces (or `_` in Tailwind arbitrary classes)
   INFO (advisory; fail `--strict-info`):
     - OVERFLOW_X:              overflow-x-hidden (prefer overflow-x-clip)
     - PHYSICAL_RTL_CLASS:      physical ml-/mr-/pl-/pr-/text-left/text-right (prefer logical ms-/me-/ps-/pe-/text-start/text-end)
@@ -77,6 +78,38 @@ RE_TINY_BOX = re.compile(
 RE_SAFE_MIN_TARGET = re.compile(
     r"min-h-\[(?:3[8-9]|4\d)px\]|min-w-\[(?:3[8-9]|4\d)px\]|min-h-1[01]"
 )
+RE_CALC_START = re.compile(r"\bcalc\(")
+RE_CSS_CUSTOM_PROP = re.compile(r"--[a-zA-Z0-9-]+")
+RE_UNSPACED_CALC_LEFT = re.compile(
+    r"(?:[0-9%]|px|rem|em|vh|vw|svh|dvh|lvh|cqi|ch|VAR|\))[+-]"
+)
+RE_UNSPACED_CALC_RIGHT = re.compile(
+    r"(?:[0-9%]|px|rem|em|vh|vw|svh|dvh|lvh|cqi|ch|VAR|\))[\s_]+[+-](?:[0-9.(]|VAR)"
+)
+
+
+def iter_calc_expressions(line: str):
+    """Yields inner bodies of balanced `calc(...)` expressions on a line."""
+    n = len(line)
+    for m in RE_CALC_START.finditer(line):
+        i = m.end()
+        depth = 1
+        while i < n and depth > 0:
+            if line[i] == "(":
+                depth += 1
+            elif line[i] == ")":
+                depth -= 1
+            i += 1
+        if depth == 0:
+            yield line[m.end() : i - 1]
+
+
+def has_unspaced_calc_operator(calc_body: str) -> bool:
+    """Returns True if a binary + or - inside calc(...) lacks surrounding spaces (or Tailwind `_`)."""
+    masked = RE_CSS_CUSTOM_PROP.sub("VAR", calc_body)
+    return bool(
+        RE_UNSPACED_CALC_LEFT.search(masked) or RE_UNSPACED_CALC_RIGHT.search(masked)
+    )
 
 
 def iter_jsx_opening_tags(content: str):
@@ -220,6 +253,17 @@ def scan_file(file_path: Path, base_dir: Path) -> List[Finding]:
                 )
             )
 
+        if any(has_unspaced_calc_operator(expr) for expr in iter_calc_expressions(line)):
+            findings.append(
+                Finding(
+                    rel,
+                    idx,
+                    "CALC_MISSING_SPACES",
+                    "WARN",
+                    "CSS calc() requires spaces around `+` and `-` (use `_` inside Tailwind arbitrary values, or define a CSS variable in globals.css).",
+                )
+            )
+
         if file_path.suffix == ".tsx" and RE_PHYSICAL_RTL.search(line):
             findings.append(
                 Finding(
@@ -288,7 +332,7 @@ def scan_file(file_path: Path, base_dir: Path) -> List[Finding]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Read-only responsive & adaptive static auditor (v2.0)."
+        description="Read-only responsive & adaptive static auditor (v2.1)."
     )
     parser.add_argument("target", help="Directory to scan (e.g. src)")
     parser.add_argument(
